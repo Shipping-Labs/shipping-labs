@@ -4,236 +4,189 @@ export const aiDevelopmentMeta = {
 	navTitle: 'AI Development',
 	seoTitle: 'AI Development Services | Shipping Labs',
 	metaDescription:
-		'Custom AI features and products on your data — scoped in writing, built for production, code in your repo. No magic demos that die in staging.',
+		'Custom AI for business teams: answers from your documents, automation for repetitive work, and features your customers actually use — scoped clearly and delivered in your accounts.',
 };
 
 export const aiDevelopmentHero = {
-	eyebrow: 'AI & DATA',
+	eyebrow: 'AI DEVELOPMENT',
 	h1: 'AI that ships in your product — not in a slide deck.',
 	lede:
-		'We design and build AI features people actually use: search, classification, drafting, forecasting — wired into your app with tests, access control, and a bill you can explain to finance.',
-	sub:
-		'If the only proof is a notebook, we will say so. If the data is messy, we start there. You keep the repository.',
+		'We build AI features for operators and product teams: drafting replies from your material, sorting work into queues, surfacing forecasts, and handing everything over in accounts you control.',
+	sub: 'If a pilot would not survive your real data or approvals, we will say that upfront.',
 };
 
-export const aiCapabilities = [
+export type ProblemId = 'invoices' | 'claims' | 'demand' | 'answers' | 'churn';
+
+export const aiProblems: Array<{
+	id: ProblemId;
+	title: string;
+	summary: string;
+}> = [
+	{ id: 'invoices', title: 'Invoices take hours to re-type', summary: 'Line items land in your system instead of a spreadsheet marathon.' },
+	{ id: 'claims', title: 'Claims pile up in the inbox', summary: 'Straightforward cases move quickly; exceptions get a human pair of eyes.' },
+	{ id: 'demand', title: 'Forecasts live in guesswork', summary: 'Demand curves your planners can challenge in a meeting, not magic numbers.' },
+	{ id: 'answers', title: 'Staff answer the same questions', summary: 'Answers grounded in your policies and product material — with review before send.' },
+	{ id: 'churn', title: 'At-risk accounts surface too late', summary: 'Signals while your team can still make a call, not after renewal day.' },
+];
+
+export const aiJourneySteps = [
 	{
-		id: 'product',
-		label: 'AI product builds',
-		prompt: 'We need a new product with AI at the core — where do we start?',
-		answer:
-			'We map the decision the model supports, pick the smallest model that clears your bar, and ship APIs plus an admin path so your team can run it without calling us for every tweak.',
+		title: 'Written brief',
+		customerGets: 'A one-page scope: who uses it, what “good” looks like, and what is out of bounds.',
 	},
 	{
-		id: 'integrate',
-		label: 'Feature integration',
-		prompt: 'Can we add summarization inside our existing app?',
-		answer:
-			'Yes — usually behind a feature flag, with logging and spend caps. We integrate with your auth and release process instead of bolting on a second product.',
+		title: 'Data checklist',
+		customerGets: 'A plain list of what we need from you, what we can start without, and who approves access.',
 	},
 	{
-		id: 'predict',
-		label: 'Predictive models',
-		prompt: 'We have years of records — can we predict churn or demand?',
-		answer:
-			'Sometimes. We audit labels and leakage first. If the signal is real, we train and surface scores where planners already work — not in a dashboard nobody opens.',
+		title: 'Clickable prototype',
+		customerGets: 'A working sample on your data so leaders can click through before major spend.',
 	},
 	{
-		id: 'automate',
-		label: 'Process automation',
-		prompt: 'Can AI read documents and route tickets?',
-		answer:
-			'For structured-ish docs, often yes — with human review on edge cases. We automate the boring pass; humans keep judgement calls.',
+		title: 'Live feature',
+		customerGets: 'The feature in your app with approvals, logging, and a rollback plan.',
 	},
 	{
-		id: 'gen',
-		label: 'Generative features',
-		prompt: 'Drafting from our own content — without hallucinating our brand?',
-		answer:
-			'Ground responses in your corpus, add guardrails, and log prompts. We treat “sounds plausible” as a failure mode, not a feature.',
+		title: 'Health review',
+		customerGets: 'A recurring check on quality, cost, and whether the feature still earns its keep.',
 	},
 ];
 
-export const aiBento = [
+export const aiFitQuestions = [
 	{
-		num: '01',
-		title: 'Scope the decision',
-		body: 'Name the user, the action, and what “good enough” means — before anyone says “fine-tune.”',
-	},
-	{
-		num: '02',
-		title: 'Prototype on real rows',
-		body: 'A thin vertical slice on production-shaped data. If it fails, we fail cheap.',
-	},
-	{
-		num: '03',
-		title: 'Production wiring',
-		body: 'APIs, queues, fallbacks, observability — the unglamorous work demos skip.',
-	},
-	{
-		num: '04',
-		title: 'Run without surprise bills',
-		body: 'Token spend, batch jobs, and GPU hours show up in plain language — not on the invoice as a mystery.',
-	},
-];
-
-export const aiStages = [
-	{
-		code: 'discover',
-		title: 'Discovery',
-		body: 'Problem, metric, constraints. NDA before sensitive data moves.',
-		next: 'out → data_audit()',
-	},
-	{
-		code: 'audit',
-		title: 'Data audit',
-		body: 'Quality, access, labels. Gaps become a checklist — not a blame session.',
-		next: 'out → prototype()',
-	},
-	{
-		code: 'proto',
-		title: 'Prototype',
-		body: 'Working model on your sample. Go / no-go with evidence.',
-		next: 'out → production_build()',
-	},
-	{
-		code: 'ship',
-		title: 'Production build',
-		body: 'Integrations, tests, monitoring. Staging you can click through.',
-		next: 'out → operate()',
-	},
-	{
-		code: 'run',
-		title: 'Operate',
-		body: 'Drift, regressions, small improvements — under a support mode you choose.',
-		next: 'out → handover_or_retain()',
-	},
-];
-
-export const aiPromises = [
-	{
-		check: 'Built to deploy',
-		meaning: 'Repos, env vars, and CI hooks are part of delivery — not a separate “DevOps phase” we invent later.',
-	},
-	{
-		check: 'You own the work',
-		meaning: 'Code, prompts, and pipelines land in accounts you control. We are not a hostage situation.',
-	},
-	{
-		check: 'Honest feasibility',
-		meaning: 'If the data cannot support the story yet, we will tell you what to collect — and what cheaper option might work today.',
-	},
-	{
-		check: 'Humans in the loop',
-		meaning: 'High-stakes calls stay reviewable. Automation handles volume; people keep authority.',
-	},
-];
-
-export const aiFieldNotes = [
-	{
-		id: 'partner',
-		title: 'How to pick an AI partner without getting dazzled',
-		body: [
-			'Ask what happens when the model is wrong in production — not just what accuracy looked like in a notebook.',
-			'Ask who owns retraining, spend monitoring, and incident response after launch.',
-			'Ask for a written scope that names out-of-scope items. Magic disappears when “also classify images” shows up on week six.',
+		id: 'outcome',
+		prompt: 'Can you name the business outcome you want in one sentence?',
+		options: [
+			{ value: 'yes', label: 'Yes — we know the metric' },
+			{ value: 'partial', label: 'Roughly — still aligning internally' },
+			{ value: 'no', label: 'Not yet' },
 		],
-		prompt: '→ What metric would make us comfortable shipping this to real users?',
 	},
 	{
-		id: 'custom',
-		title: 'Custom build vs. hosted APIs',
-		body: [
-			'Hosted models are fast to try and often the right first move.',
-			'Custom training earns its keep when you need tighter control, private deployment, or features off-the-shelf tools cannot reach.',
-			'We mix both without ideology — the goal is a feature that survives legal and finance review.',
+		id: 'data',
+		prompt: 'Can we access sample data that looks like production?',
+		options: [
+			{ value: 'yes', label: 'Yes, or we can get it quickly' },
+			{ value: 'limited', label: 'Some, with privacy limits' },
+			{ value: 'no', label: 'Not at the moment' },
 		],
-		prompt: '→ Where must data stay, and what happens to cost if usage doubles?',
 	},
 	{
-		id: 'stall',
-		title: 'Why AI pilots stall',
-		body: [
-			'Pilots stall when no one owns the business metric, when data access takes longer than modeling, or when security meets the project for the first time at go-live.',
-			'We pull security, ops, and domain folks in early enough to be annoying — which is earlier than you think.',
+		id: 'owner',
+		prompt: 'Who signs off when the AI disagrees with a person?',
+		options: [
+			{ value: 'yes', label: 'We have a named owner' },
+			{ value: 'unsure', label: 'We are figuring that out' },
+			{ value: 'no', label: 'Nobody yet' },
 		],
-		prompt: '→ Who signs off when the model disagrees with a human?',
+	},
+	{
+		id: 'timeline',
+		prompt: 'What is your timeline?',
+		options: [
+			{ value: 'now', label: 'We need movement this quarter' },
+			{ value: 'soon', label: 'Planning for the next few months' },
+			{ value: 'explore', label: 'Exploring — no hard date' },
+		],
+	},
+] as const;
+
+export const aiEditorial = [
+	{
+		id: 'pick-partner',
+		question: 'How do I choose a team without getting sold a demo?',
+		paragraphs: [
+			'Ask what happens when the feature is wrong in front of a customer — not just how accurate a test looked in a lab.',
+			'Ask who monitors cost and quality after launch, and what you receive at handover.',
+			'Ask for a written scope with an explicit “not included” list so scope creep shows up early.',
+		],
+	},
+	{
+		id: 'build-vs-buy',
+		question: 'Should we customize or use an off-the-shelf tool?',
+		paragraphs: [
+			'Off-the-shelf wins when your problem looks like everyone else’s and speed matters more than fine control.',
+			'Custom work earns its place when the decision depends on your data, your approvals, or how the feature sits inside your product.',
+			'Many engagements blend both: buy the heavy lifting, customize where you differentiate.',
+		],
+	},
+	{
+		id: 'pilots-stall',
+		question: 'Why do AI pilots stall before go-live?',
+		paragraphs: [
+			'No owner for the business metric, slow data access, or security seeing the project for the first time at launch.',
+			'Fixing that is boring project management: name the owner, agree review steps, and pilot on data that looks like Tuesday — not a cleaned spreadsheet from last year.',
+		],
 	},
 ];
 
-export const aiScenarios = [
+export const aiToolGroups = [
 	{
-		slug: 'forecast',
-		title: 'Demand forecasting',
-		cmd: 'shipping-labs run --scenario demand-forecast',
-		body: 'Scores weekly demand per SKU so planners stop guessing in spreadsheets — with a backtest you can argue about in a meeting.',
+		benefit: 'Understands your documents and data',
+		tools: ['Python', 'Hugging Face', 'LangChain', 'PostgreSQL'],
 	},
 	{
-		slug: 'triage',
-		title: 'Claims triage',
-		cmd: 'shipping-labs run --scenario claims-triage',
-		body: 'Routes straight-through approvals and flags exceptions for humans — not the other way around.',
+		benefit: 'Fits inside your product',
+		tools: ['React', 'Node.js', 'FastAPI'],
 	},
 	{
-		slug: 'extract',
-		title: 'Invoice extraction',
-		cmd: 'shipping-labs run --scenario invoice-extract',
-		body: 'Pulls line items into your ERP-shaped JSON, with confidence thresholds instead of silent lies.',
-	},
-	{
-		slug: 'churn',
-		title: 'Churn signals',
-		cmd: 'shipping-labs run --scenario churn-signal',
-		body: 'Surfaces accounts that need a conversation while your CS team still has time to have one.',
-	},
-	{
-		slug: 'vision',
-		title: 'Visual QA',
-		cmd: 'shipping-labs run --scenario visual-qa',
-		body: 'Catches defect patterns on a line where humans are tired and cameras are not.',
+		benefit: 'Runs in your environment',
+		tools: ['Docker', 'AWS', 'Google Cloud', 'Azure'],
 	},
 ];
 
-export const aiStack = [
-	'Python',
-	'FastAPI',
-	'PostgreSQL',
-	'PyTorch / TensorFlow',
-	'Hugging Face',
-	'LangChain',
-	'Node.js',
-	'React',
-	'Docker',
-	'AWS / GCP / Azure',
-];
-
-export const aiPairings = [
-	{ to: '/services/machine-learning-development', label: 'Machine Learning Development', tag: 'AI & DATA' },
-	{ to: '/services/generative-ai-development', label: 'Generative AI Development', tag: 'AI & DATA' },
-	{ to: '/services/rag-development', label: 'RAG Development', tag: 'AI & DATA' },
-	{ to: '/services/ai-consulting', label: 'AI Consulting', tag: 'STRATEGY' },
-	{ to: '/calculators/ai-roi-calculator', label: 'AI ROI calculator', tag: 'TOOL' },
+export const aiWhereNext = [
+	{
+		goal: 'Add AI to a product you already run',
+		links: [
+			{ to: '/services/ai-integration', label: 'AI integration' },
+			{ to: '/services/generative-ai-development', label: 'Generative AI development' },
+			{ to: '/services/rag-development', label: 'Answers from your documents' },
+		],
+	},
+	{
+		goal: 'Build something new around AI',
+		links: [
+			{ to: '/services/machine-learning-development', label: 'Machine learning development' },
+			{ to: '/services/ai-consulting', label: 'AI consulting' },
+		],
+	},
+	{
+		goal: 'Pressure-test the business case',
+		links: [{ to: '/calculators/ai-roi-calculator', label: 'AI ROI calculator (example scenarios)' }],
+	},
 ];
 
 export const aiFaqs: CatalogFaq[] = [
 	{
 		q: 'How much does AI development cost?',
-		a: 'It depends on scope, data readiness, integrations, and how production-hardened the first release must be. We give planning bands on /pricing; a written scope turns a band into a quote — not the other way around.',
+		a: 'It depends on how much we build, how messy the data is, and how many systems connect. We start with a conversation and a written scope — not a surprise invoice.',
 	},
 	{
 		q: 'How long until we see something real?',
-		a: 'A focused prototype is usually weeks, not quarters — if data access does not become a side quest. We milestone so you see working software early.',
+		a: 'A clickable prototype usually comes early. Production depends on approvals and data access more than model training.',
 	},
 	{
-		q: 'Do we need perfect data?',
-		a: 'No — but we need honest data. Many features start with pre-trained models plus a modest evaluation set. Custom models need enough trustworthy history; we tell you which camp you are in before a big build.',
+		q: 'Do we need perfect data first?',
+		a: 'No — but we need honest data. We tell you what is enough to start and what would waste your budget.',
 	},
 	{
 		q: 'How do you handle privacy?',
-		a: 'NDA on request, least-privilege access, and deployment options that keep sensitive payloads in your cloud. We do not ship your records to third-party APIs without an explicit decision.',
+		a: 'NDA on request, least-privilege access, and deployment in your cloud when required. We do not move sensitive content without a clear decision.',
 	},
 	{
 		q: 'What happens after launch?',
-		a: 'You can run it yourself, retain us for monitoring and iteration, or mix both. Support mode is spelled out in the scope — not assumed.',
+		a: 'You can run it yourself, keep us for reviews and improvements, or mix both — spelled out in the scope.',
 	},
 ];
+
+export function buildAiFitContactMessage(answers: Record<string, string>, suggestion: string): string {
+	const lines = [
+		'AI fit check (from /services/ai-development):',
+		`Suggestion: ${suggestion}`,
+		'',
+		'My answers:',
+		...aiFitQuestions.map(q => `- ${q.prompt} → ${answers[q.id] ?? '—'}`),
+	];
+	return lines.join('\n');
+}

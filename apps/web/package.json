@@ -49,6 +49,7 @@
 		"embla-carousel-react": "^8.6.0",
 		"express": "^5.2.1",
 		"framer-motion": "^11.15.0",
+		"gsap": "^3.12.7",
 		"input-otp": "^1.4.2",
 		"ipaddr.js": "^1.9.1",
 		"isbot": "^5.2.1",

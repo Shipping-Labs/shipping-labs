@@ -1,4 +1,5 @@
 import { ArrowUpRight, Check } from 'lucide-react';
+import { useSearchParams } from 'react-router';
 import { useFormSubmission } from '@/hooks/use-form-submission';
 import { pocketbaseClient } from '@/lib/pocketbase-client';
 import { planningBands } from '@/data/catalog';
@@ -17,6 +18,9 @@ const buildTypes = [
 ];
 
 export function InquiryForm() {
+	const [searchParams] = useSearchParams();
+	const presetMessage = searchParams.get('message') ?? '';
+	const presetBuild = searchParams.get('build_type') ?? '';
 	const form = useFormSubmission({
 		submit: (_values, data) => pocketbaseClient.collection('inquiries').create(data),
 	});
@@ -93,7 +97,12 @@ export function InquiryForm() {
 						</label>
 						<label>
 							What you want built
-							<select name="build_type" defaultValue="" required aria-invalid={Boolean(form.fieldErrors.build_type)}>
+							<select
+								name="build_type"
+								defaultValue={presetBuild}
+								required
+								aria-invalid={Boolean(form.fieldErrors.build_type)}
+							>
 								<option value="" disabled>
 									Select a type
 								</option>
@@ -125,6 +134,7 @@ export function InquiryForm() {
 							<textarea
 								name="message"
 								rows={5}
+								defaultValue={presetMessage}
 								placeholder="A few lines about the product, who it is for, and what you want the first version to do."
 								maxLength={4000}
 								required
