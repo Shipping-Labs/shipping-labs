@@ -49,29 +49,35 @@ export function AiFitCheck() {
 	}, [answers, complete, result.title]);
 
 	return (
-		<section className="cxp-band-dark cxp-wrap" id="is-ai-right">
+		<section className="cxp-band-dark cxp-wrap cxp-fit-section" id="is-ai-right">
 			<p className="eyebrow">IS AI RIGHT FOR YOU?</p>
 			<h2 className="cxp-h2">Four honest questions.</h2>
 			<div className="cxp-fit">
 				<div className="cxp-fit-questions">
-					{aiFitQuestions.map(q => (
-						<fieldset key={q.id} className="cxp-fit-q">
-							<legend>{q.prompt}</legend>
-							<div className="cxp-fit-options">
-								{q.options.map(opt => (
-									<label key={opt.value}>
-										<input
-											type="radio"
-											name={q.id}
-											value={opt.value}
-											checked={answers[q.id] === opt.value}
-											onChange={() => setAnswers(a => ({ ...a, [q.id]: opt.value }))}
-										/>
-										<span>{opt.label}</span>
-									</label>
-								))}
+					{aiFitQuestions.map((q, qi) => (
+						<div key={q.id} className="cxp-fit-q">
+							<p className="cxp-fit-legend">
+								<span className="cxp-fit-num">{qi + 1}</span>
+								{q.prompt}
+							</p>
+							<div className="cxp-fit-chips" role="radiogroup" aria-label={q.prompt}>
+								{q.options.map(opt => {
+									const selected = answers[q.id] === opt.value;
+									return (
+										<button
+											key={opt.value}
+											type="button"
+											role="radio"
+											aria-checked={selected}
+											className={selected ? 'on' : undefined}
+											onClick={() => setAnswers(a => ({ ...a, [q.id]: opt.value }))}
+										>
+											{opt.label}
+										</button>
+									);
+								})}
 							</div>
-						</fieldset>
+						</div>
 					))}
 				</div>
 				<aside className={`cxp-fit-result cxp-fit-result--${result.tone}`} aria-live="polite">
