@@ -1,0 +1,169 @@
+import servicesJson from './services.json';
+import industriesJson from './industries.json';
+import solutionsJson from './solutions.json';
+import digitalTransformationJson from './digital-transformation.json';
+import hireJson from './hire.json';
+import technologiesJson from './technologies.json';
+import caseStudiesJson from './case-studies.json';
+import indexesJson from './indexes.json';
+
+export type CatalogFaq = { q: string; a: string };
+export type CatalogBenefit = { title: string; body: string };
+export type CatalogStep = { title: string; body: string };
+
+export type CatalogContentSubsection = {
+	heading: string;
+	paragraphs: string[];
+	items: string[];
+};
+
+export type CatalogContentSection = {
+	id: string;
+	heading: string;
+	kind: string;
+	paragraphs: string[];
+	items: string[];
+	subsections: CatalogContentSubsection[];
+};
+
+export type CatalogPage = {
+	path: string;
+	slug: string;
+	kind: string;
+	navTitle: string;
+	h1: string;
+	angle: string;
+	cover?: string;
+	coverItems?: string[];
+	faqsTheme?: string;
+	seoTitle: string;
+	metaDescription: string;
+	internalLinks?: string[];
+	exampleBuilds?: string;
+	definition?: string;
+	benefits?: CatalogBenefit[];
+	process?: CatalogStep[];
+	useCases?: string[];
+	deliverables?: string[];
+	stack?: string[];
+	faqs?: CatalogFaq[];
+	cluster?: string;
+	clusterAnchor?: string;
+	overview?: string;
+	contentSource?: string;
+	/** When set, detail route uses a bespoke experience instead of DetailView. */
+	experienceId?: string;
+	contentSections?: CatalogContentSection[];
+	extra?: Record<string, string>;
+};
+
+export type CaseStudy = {
+	path: string;
+	slug: string;
+	kind: string;
+	navTitle: string;
+	h1: string;
+	angle: string;
+	seoTitle: string;
+	metaDescription: string;
+	summary: string;
+	tech: string[];
+	outcome: string;
+	clientPlaceholder: string;
+	internalLinks: string[];
+	contentSource?: string;
+};
+
+export const services = servicesJson as CatalogPage[];
+export const industries = industriesJson as CatalogPage[];
+export const solutions = solutionsJson as CatalogPage[];
+export const digitalTransformation = digitalTransformationJson as CatalogPage[];
+export const hire = hireJson as CatalogPage[];
+export const technologies = technologiesJson as CatalogPage[];
+export const caseStudies = caseStudiesJson as CaseStudy[];
+export const indexes = indexesJson as {
+	serviceClusters: Array<{
+		label: string;
+		anchor: string;
+		items: Array<{ title: string; path: string; angle: string }>;
+	}>;
+	counts: Record<string, number>;
+};
+
+const bySlug = <T extends { slug: string }>(items: T[]) =>
+	Object.fromEntries(items.map(item => [item.slug, item])) as Record<string, T>;
+
+export const serviceBySlug = bySlug(services);
+export const industryBySlug = bySlug(industries);
+export const solutionBySlug = bySlug(solutions);
+export const digitalTransformationBySlug = bySlug(digitalTransformation);
+export const hireBySlug = bySlug(hire);
+export const technologyBySlug = bySlug(technologies);
+export const caseStudyBySlug = bySlug(caseStudies);
+
+/** Catalog detail paths safe for XML sitemap (original copy only). */
+export function indexableCatalogDetailPaths(): string[] {
+	const indexable = (pages: CatalogPage[]) =>
+		pages.filter(p => p.contentSource !== 'nexzem-import').map(p => p.path);
+	const cases = caseStudies
+		.filter(p => p.contentSource !== 'nexzem-import')
+		.map(p => p.path);
+	return [
+		...indexable(services),
+		...indexable(industries),
+		...indexable(solutions),
+		...indexable(digitalTransformation),
+		...indexable(hire),
+		...indexable(technologies),
+		...cases,
+	];
+}
+
+export function allCatalogPaths(): string[] {
+	return [
+		...services.map(p => p.path),
+		...industries.map(p => p.path),
+		...solutions.map(p => p.path),
+		...digitalTransformation.map(p => p.path),
+		...hire.map(p => p.path),
+		...technologies.map(p => p.path),
+		...caseStudies.map(p => p.path),
+		'/industries',
+		'/solutions',
+		'/hire-developers',
+		'/technologies',
+		'/digital-transformation',
+		'/case-studies',
+		'/faq',
+		'/refund-policy',
+		'/privacy-policy',
+		'/terms-and-conditions',
+		'/sitemap',
+		'/calculators',
+		'/app-cost-calculator',
+		'/calculators/mvp-timeline-estimator',
+		'/calculators/ai-roi-calculator',
+		'/calculators/cloud-cost-savings-calculator',
+		'/calculators/dev-team-cost-calculator',
+		'/free-website-audit',
+		'/about',
+		'/careers',
+		'/portfolio',
+		'/privacy',
+		'/terms',
+	];
+}
+
+export const trustPromises = [
+	'NDA on request',
+	'You own the IP and the repository',
+	'Reply within one business day',
+	'Written estimate within 48 hours of enough detail',
+];
+
+export const planningBands = [
+	{ range: '$10k–$25k', label: 'A focused first version' },
+	{ range: '$25k–$50k', label: 'A broader product' },
+	{ range: '$50k–$100k', label: 'A product with more than one surface' },
+	{ range: '$100k+', label: 'A phased platform' },
+];

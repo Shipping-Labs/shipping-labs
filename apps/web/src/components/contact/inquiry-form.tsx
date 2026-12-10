@@ -1,0 +1,175 @@
+import { ArrowUpRight, Check } from 'lucide-react';
+import { useFormSubmission } from '@/hooks/use-form-submission';
+import { pocketbaseClient } from '@/lib/pocketbase-client';
+import { planningBands } from '@/data/catalog';
+
+const buildTypes = [
+	'Web app',
+	'Mobile app',
+	'Website',
+	'AI feature or automation',
+	'Marketplace or eCommerce',
+	'SaaS platform',
+	'Design only',
+	'Growth / SEO / marketing',
+	'Dedicated developer or team',
+	'Not sure yet',
+];
+
+export function InquiryForm() {
+	const form = useFormSubmission({
+		submit: (_values, data) => pocketbaseClient.collection('inquiries').create(data),
+	});
+	const fieldError = (name: string) =>
+		form.fieldErrors[name] ? <span className="field-error">{form.fieldErrors[name]}</span> : null;
+
+	return (
+		<section className="contact-section">
+			<div className="contact-aside">
+				<span className="micro-label">START A CONVERSATION</span>
+				<h2>
+					Tell us what
+					<br />
+					you’re working on.
+				</h2>
+				<p>
+					Share who the product is for, what the first version should do, and your planning band if you have one. NDA on request.
+				</p>
+				<div className="aside-note">
+					<span className="tiny-square" />
+					<p>We reply within one business day. A written estimate typically follows within 48 hours of enough detail.</p>
+				</div>
+			</div>
+			<div className="form-column">
+				{form.isSuccess ? (
+					<div className="success-message" role="status">
+						<Check size={28} />
+						<h2>Inquiry sent.</h2>
+						<p>Thank you. We’ll review your message and reply within one business day.</p>
+						<button className="text-link" type="button" onClick={form.reset}>
+							Send another inquiry <ArrowUpRight size={16} />
+						</button>
+					</div>
+				) : (
+					<form onSubmit={form.onSubmit}>
+						<input {...form.honeypotProps} />
+						<div className="form-grid">
+							<label>
+								Name
+								<input
+									name="name"
+									autoComplete="name"
+									placeholder="Your name"
+									maxLength={120}
+									required
+									aria-invalid={Boolean(form.fieldErrors.name)}
+								/>
+								{fieldError('name')}
+							</label>
+							<label>
+								Email
+								<input
+									name="email"
+									type="email"
+									autoComplete="email"
+									placeholder="you@company.com"
+									maxLength={254}
+									required
+									aria-invalid={Boolean(form.fieldErrors.email)}
+								/>
+								{fieldError('email')}
+							</label>
+						</div>
+						<label>
+							Company or product name (optional)
+							<input
+								name="company"
+								autoComplete="organization"
+								placeholder="Company or product"
+								maxLength={200}
+								aria-invalid={Boolean(form.fieldErrors.company)}
+							/>
+							{fieldError('company')}
+						</label>
+						<label>
+							What you want built
+							<select name="build_type" defaultValue="" required aria-invalid={Boolean(form.fieldErrors.build_type)}>
+								<option value="" disabled>
+									Select a type
+								</option>
+								{buildTypes.map(value => (
+									<option key={value} value={value}>
+										{value}
+									</option>
+								))}
+							</select>
+							{fieldError('build_type')}
+						</label>
+						<label>
+							Budget band
+							<select name="budget_band" defaultValue="" required aria-invalid={Boolean(form.fieldErrors.budget_band)}>
+								<option value="" disabled>
+									Select a planning band
+								</option>
+								{planningBands.map(band => (
+									<option key={band.range} value={band.range}>
+										{band.range} — {band.label}
+									</option>
+								))}
+								<option value="Not sure yet">Not sure yet</option>
+							</select>
+							{fieldError('budget_band')}
+						</label>
+						<label>
+							Short message
+							<textarea
+								name="message"
+								rows={5}
+								placeholder="A few lines about the product, who it is for, and what you want the first version to do."
+								maxLength={4000}
+								required
+								aria-invalid={Boolean(form.fieldErrors.message)}
+							/>
+							{fieldError('message')}
+						</label>
+						<div className="form-grid">
+							<label>
+								How should we reply? (optional)
+								<select name="reply_preference" defaultValue="">
+									<option value="">Either</option>
+									<option value="Email">Email</option>
+									<option value="WhatsApp">WhatsApp [PLACEHOLDER: WhatsApp number]</option>
+								</select>
+							</label>
+							<label className="checkbox-label">
+								<input name="nda_requested" type="checkbox" value="yes" />
+								I would like an NDA before we go into detail.
+							</label>
+						</div>
+						<div className="form-submit">
+							<p>The form is used only to reply to your inquiry.</p>
+							<button className="button primary" type="submit" disabled={form.isSubmitting}>
+								{form.isSubmitting ? 'Sending…' : 'Book a consultation'}
+								<ArrowUpRight size={18} />
+							</button>
+						</div>
+						{form.isError && (
+							<p className="field-error" role="alert">
+								{form.errorStatus === 429
+									? 'Too many attempts. Please wait a few minutes and try again.'
+									: 'Your inquiry could not be sent. Check the fields and your connection, then try again.'}
+							</p>
+						)}
+					</form>
+				)}
+				<p className="contact-alternative">
+					No public phone number. You can also DM{' '}
+					<a href="https://instagram.com/shipping.labs" target="_blank" rel="noreferrer">
+						@shipping.labs
+					</a>{' '}
+					on Instagram.
+				</p>
+			</div>
+		</section>
+	);
+}

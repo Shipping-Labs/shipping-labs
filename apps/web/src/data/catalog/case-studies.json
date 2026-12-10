@@ -1,0 +1,102 @@
+[
+  {
+    "path": "/case-studies/alien-hospital-website",
+    "slug": "alien-hospital-website",
+    "kind": "case-study",
+    "navTitle": "Alien Hospital",
+    "h1": "A clear, mobile-friendly website for Alien Hospital",
+    "angle": "How Shipping Labs designed and built a visually appealing, user-friendly website for Alien Hospital so patients can find departments, doctors and contacts easily.",
+    "seoTitle": "Alien Hospital Case Study | Shipping Labs",
+    "metaDescription": "How Shipping Labs designed and built a visually appealing, user-friendly website for Alien Hospital so patients can find departments, doctors and contacts easily.",
+    "summary": "How Shipping Labs designed and built a visually appealing, user-friendly website for Alien Hospital so patients can find departments, doctors and contacts easily.",
+    "tech": [
+      "HTML5",
+      "JavaScript",
+      "PHP",
+      "MySQL"
+    ],
+    "outcome": "Patients and their families usually visit a hospital website with a simple goal: find the right department, check which doctors are available, or get a phone number and directions. If that information is hard to find, especially on a phone, they call the front desk instead or go elsewhere.",
+    "clientPlaceholder": "Alien Hospital",
+    "internalLinks": [
+      "/case-studies",
+      "/contact",
+      "/services"
+    ],
+    "contentSource": "nexzem-import"
+  },
+  {
+    "path": "/case-studies/garhwal-mobile-ecommerce-app",
+    "slug": "garhwal-mobile-ecommerce-app",
+    "kind": "case-study",
+    "navTitle": "Garhwal Mobile",
+    "h1": "An Android shopping app for Garhwal Mobile",
+    "angle": "How Shipping Labs built an eCommerce Android app for Garhwal Mobile with a product catalogue, cart and checkout, order tracking and an admin panel to manage products.",
+    "seoTitle": "Garhwal Mobile Case Study | Shipping Labs",
+    "metaDescription": "How Shipping Labs built an eCommerce Android app for Garhwal Mobile with a product catalogue, cart and checkout, order tracking and an admin panel to manage products.",
+    "summary": "How Shipping Labs built an eCommerce Android app for Garhwal Mobile with a product catalogue, cart and checkout, order tracking and an admin panel to manage products.",
+    "tech": [
+      "Android",
+      "Kotlin",
+      "PHP",
+      "MySQL"
+    ],
+    "outcome": "Garhwal Mobile wanted to reach customers beyond its physical store and give them a convenient way to shop from their phones. Most of its customers use Android devices, so a native shopping experience on Android was the natural starting point.",
+    "clientPlaceholder": "Garhwal Mobile",
+    "internalLinks": [
+      "/case-studies",
+      "/contact",
+      "/services"
+    ],
+    "contentSource": "nexzem-import"
+  },
+  {
+    "path": "/case-studies/min-patna-college-website",
+    "slug": "min-patna-college-website",
+    "kind": "case-study",
+    "navTitle": "MIN Patna",
+    "h1": "A course-focused website for MIN Patna's nursing college",
+    "angle": "How Shipping Labs built a website for MIN Patna, a nursing and paramedical college, with clear course pages, admission details and enquiry forms for applicants.",
+    "seoTitle": "MIN Patna Case Study | Shipping Labs",
+    "metaDescription": "How Shipping Labs built a website for MIN Patna, a nursing and paramedical college, with clear course pages, admission details and enquiry forms for applicants.",
+    "summary": "How Shipping Labs built a website for MIN Patna, a nursing and paramedical college, with clear course pages, admission details and enquiry forms for applicants.",
+    "tech": [
+      "HTML5",
+      "JavaScript",
+      "PHP",
+      "MySQL"
+    ],
+    "outcome": "Students choosing a nursing or paramedical course compare several colleges before applying, and their parents are often part of that decision. They want to see which courses are offered, eligibility, the admission process and what the campus offers, without having to call for every detail.",
+    "clientPlaceholder": "MIN Patna",
+    "internalLinks": [
+      "/case-studies",
+      "/contact",
+      "/services"
+    ],
+    "contentSource": "nexzem-import"
+  },
+  {
+    "path": "/case-studies/rewati-hitech-website",
+    "slug": "rewati-hitech-website",
+    "kind": "case-study",
+    "navTitle": "Rewati Hitech",
+    "h1": "A professional website for Rewati Hitech's white labeling business",
+    "angle": "How Shipping Labs built a website for Rewati Hitech's white labeling business, with clear service pages, a product showcase and enquiry forms for new partners.",
+    "seoTitle": "Rewati Hitech Case Study | Shipping Labs",
+    "metaDescription": "How Shipping Labs built a website for Rewati Hitech's white labeling business, with clear service pages, a product showcase and enquiry forms for new partners.",
+    "summary": "How Shipping Labs built a website for Rewati Hitech's white labeling business, with clear service pages, a product showcase and enquiry forms for new partners.",
+    "tech": [
+      "HTML5",
+      "JavaScript",
+      "PHP",
+      "MySQL"
+    ],
+    "outcome": "A white labeling business sells to other businesses, and those buyers want to understand the product range, how the white label process works, and whether the company is a reliable long-term partner before they make contact.",
+    "clientPlaceholder": "Rewati Hitech",
+    "internalLinks": [
+      "/case-studies",
+      "/contact",
+      "/services"
+    ],
+    "contentSource": "nexzem-import"
+  }
+]

@@ -1,0 +1,21 @@
+export { socialImage as socialImageSafe } from '@/data/site';
+export {
+	serviceBySlug,
+	industryBySlug,
+	solutionBySlug,
+	digitalTransformationBySlug,
+	hireBySlug,
+	technologyBySlug,
+	caseStudyBySlug,
+	services,
+	industries,
+	solutions,
+	digitalTransformation,
+	hire,
+	technologies,
+	caseStudies,
+	indexes,
+	allCatalogPaths,
+	planningBands,
+	trustPromises,
+} from '@/data/catalog';
