@@ -1,11 +1,13 @@
 /**
  * Hostinger Node.js entry: must call listen() within ~3s (no require.main guard).
- * React Router’s built server/index.js only exports Express + realtime — server.ts is not loadable via require().
+ * Starts PocketBase locally and proxies /api/pb → PocketBase HTTP API.
  */
 import compression from 'compression';
 import express from 'express';
 import morgan from 'morgan';
-import { createServer } from 'node:http';
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import http, { createServer } from 'node:http';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -13,22 +15,112 @@ const appRoot = path.dirname(fileURLToPath(import.meta.url));
 const buildDirectory = path.join(appRoot, 'dist/apps/web');
 const clientDirectory = path.join(buildDirectory, 'client');
 const serverEntry = pathToFileURL(path.join(buildDirectory, 'server/index.js')).href;
+const pbCwd = path.join(appRoot, 'apps/pocketbase');
+const pbBin = path.join(pbCwd, 'pocketbase');
 
 const port = Number(process.env.PORT ?? 3000);
 const host = process.env.HOST ?? '::';
+const pocketbaseHost = process.env.POCKETBASE_HOST ?? '127.0.0.1';
+const pocketbasePort = Number(process.env.POCKETBASE_PORT ?? 8090);
+const pocketbaseDataDir =
+	process.env.POCKETBASE_DATA_DIR ??
+	(process.env.NODE_ENV === 'production' ? '/data' : path.join(pbCwd, 'pb_data'));
 
 process.env.NODE_ENV ??= 'production';
+process.env.POCKETBASE_URL ??= `http://${pocketbaseHost}:${pocketbasePort}`;
 
 const app = express();
 const httpServer = createServer(app);
 
 app.disable('x-powered-by');
 
+/** @type {import('node:child_process').ChildProcess | null} */
+let pocketbaseProcess = null;
+
+function startPocketBase() {
+	if (!fs.existsSync(pbBin)) {
+		console.warn('[hostinger] PocketBase binary missing — run `node scripts/ensure-pocketbase.mjs` at build time');
+		return;
+	}
+
+	fs.mkdirSync(pocketbaseDataDir, { recursive: true });
+
+	pocketbaseProcess = spawn(
+		pbBin,
+		[
+			'serve',
+			`--http=${pocketbaseHost}:${pocketbasePort}`,
+			`--dir=${pocketbaseDataDir}`,
+			'--migrationsDir=./pb_migrations',
+			'--hooksDir=./pb_hooks',
+			'--hooksWatch=false',
+			'--encryptionEnv=PB_ENCRYPTION_KEY',
+		],
+		{ cwd: pbCwd, env: process.env, stdio: ['ignore', 'pipe', 'pipe'] },
+	);
+
+	pocketbaseProcess.stdout?.on('data', chunk => {
+		console.log(`[pocketbase] ${chunk.toString().trimEnd()}`);
+	});
+	pocketbaseProcess.stderr?.on('data', chunk => {
+		console.error(`[pocketbase] ${chunk.toString().trimEnd()}`);
+	});
+	pocketbaseProcess.on('exit', code => {
+		console.error(`[pocketbase] process exited with code ${code ?? 'null'}`);
+		pocketbaseProcess = null;
+	});
+
+	console.log(`[hostinger] pocketbase starting at http://${pocketbaseHost}:${pocketbasePort} (data: ${pocketbaseDataDir})`);
+}
+
+function stopPocketBase() {
+	if (pocketbaseProcess && !pocketbaseProcess.killed) {
+		pocketbaseProcess.kill('SIGTERM');
+	}
+}
+
+function proxyPocketBase(req, res) {
+	const targetPath = req.originalUrl.replace(/^\/api\/pb/, '') || '/';
+
+	const upstream = http.request(
+		{
+			hostname: pocketbaseHost,
+			port: pocketbasePort,
+			path: targetPath,
+			method: req.method,
+			headers: {
+				...req.headers,
+				host: `${pocketbaseHost}:${pocketbasePort}`,
+			},
+		},
+		proxyRes => {
+			res.writeHead(proxyRes.statusCode ?? 502, proxyRes.headers);
+			proxyRes.pipe(res);
+		},
+	);
+
+	upstream.on('error', error => {
+		console.error('[hostinger] pocketbase proxy error', error);
+		if (!res.headersSent) {
+			res.status(502).type('text/plain').send('Inquiry service unavailable. Try again in a moment.');
+		}
+	});
+
+	req.pipe(upstream);
+}
+
+// PocketBase can boot in parallel; Hostinger only requires the HTTP server to listen quickly.
+startPocketBase();
+
 httpServer.listen(port, host, () => {
 	console.log(`[hostinger] listening on http://${host}:${port}`);
 });
 
 const { app: reactRouterApp, realtime } = await import(serverEntry);
+
+app.use('/api/pb', (req, res) => {
+	proxyPocketBase(req, res);
+});
 
 app.use(compression());
 app.use('/assets', express.static(path.join(clientDirectory, 'assets'), { immutable: true, maxAge: '1y' }));
@@ -37,6 +129,11 @@ app.use(morgan('tiny'));
 app.use(reactRouterApp);
 
 httpServer.on('upgrade', (request, socket, head) => {
+	if (request.url?.startsWith('/api/pb/')) {
+		socket.end('HTTP/1.1 404 Not Found\r\nConnection: close\r\n\r\n');
+		return;
+	}
+
 	try {
 		if (!realtime.handleUpgrade({ request, socket, head })) {
 			socket.end('HTTP/1.1 404 Not Found\r\nConnection: close\r\n\r\n');
@@ -49,6 +146,7 @@ httpServer.on('upgrade', (request, socket, head) => {
 
 for (const signal of ['SIGTERM', 'SIGINT']) {
 	process.once(signal, () => {
+		stopPocketBase();
 		realtime.close({ reason: 'server stopping' });
 		httpServer.close();
 		httpServer.closeAllConnections();

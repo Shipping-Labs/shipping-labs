@@ -27,7 +27,19 @@ export function InquiryForm({ embedded = false }: { embedded?: boolean }) {
 		(intent === 'question' ? 'I have a question before booking a call:\n\n' : '');
 	const presetBuild = searchParams.get('build_type') ?? '';
 	const form = useFormSubmission({
-		submit: (_values, data) => pocketbaseClient.collection('inquiries').create(data),
+		submit: (_values, formData) => {
+			const record: Record<string, unknown> = {};
+			for (const [key, value] of formData.entries()) {
+				if (typeof value !== 'string') continue;
+				if (key === 'nda_requested') {
+					record.nda_requested = value === 'yes';
+					continue;
+				}
+				if (value === '' && (key === 'company' || key === 'reply_preference')) continue;
+				record[key] = value;
+			}
+			return pocketbaseClient.collection('inquiries').create(record);
+		},
 	});
 	const fieldError = (name: string) =>
 		form.fieldErrors[name] ? <span className="field-error">{form.fieldErrors[name]}</span> : null;

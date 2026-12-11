@@ -1,6 +1,6 @@
 import PocketBase, { type SendOptions } from 'pocketbase';
 
-const POCKETBASE_API_URL = '/hcgi/platform';
+const POCKETBASE_API_URL = import.meta.env.VITE_POCKETBASE_URL ?? '/api/pb';
 
 const pocketbaseClient = new PocketBase(POCKETBASE_API_URL);
 

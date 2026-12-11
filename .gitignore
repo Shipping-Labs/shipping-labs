@@ -10,6 +10,7 @@ dist/
 .DS_Store
 apps/pocketbase/pb_data/
 apps/pocketbase/pocketbase
+apps/pocketbase/pocketbase_*.zip
 vault/sessions/
 vault/temp/SESSION_JOURNAL.md
 export.zip
