@@ -213,8 +213,24 @@ button.button { font: inherit; cursor: pointer; color: inherit; }
 form label { display: flex; flex-direction: column; gap: 10px; font-size: 12px; font-weight: 500; margin-bottom: 24px; }
 input,select,textarea { width: 100%; border: 1px solid var(--line); background: var(--surface); color: var(--white); padding: 14px 15px; border-radius: 4px; font-size: 12px; outline-offset: 2px; }
 input,select { min-height: 49px; } textarea { resize: vertical; min-height: 130px; }
+input[type='checkbox'],
+input[type='radio'] {
+	width: 18px;
+	height: 18px;
+	min-height: 18px;
+	margin: 0;
+	padding: 0;
+	flex: 0 0 18px;
+	accent-color: var(--indigo);
+	cursor: pointer;
+}
 input::placeholder,textarea::placeholder { color: #6f7482; }
 input:focus,select:focus,textarea:focus { border-color: var(--indigo); }
+input[type='checkbox']:focus,
+input[type='radio']:focus {
+	outline: 2px solid var(--cyan);
+	outline-offset: 2px;
+}
 .form-submit { display: flex; align-items: center; justify-content: space-between; gap: 20px; }.form-submit p { color: var(--subtle); font-size: 10px; }.form-submit .button { min-width: 125px; justify-content: space-between; }
 .field-error { color: #ff9c9c; font-size: 11px; line-height: 1.7; }
 form > .field-error { margin-top: 20px; }
@@ -460,7 +476,33 @@ html { scroll-behavior: smooth; }
 .calculator-grid label { display: flex; flex-direction: column; gap: 8px; font-size: 12px; color: var(--subtle); }
 .calculator-grid input, .calculator-grid select, .calculator-grid textarea { background: var(--surface); border: 1px solid var(--line); color: var(--white); padding: 12px 14px; border-radius: 4px; }
 .calculator-result { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
-.checkbox-label { flex-direction: row !important; align-items: center; gap: 10px !important; font-size: 12px !important; color: var(--white) !important; }
+.checkbox-label {
+	flex-direction: row !important;
+	align-items: flex-start !important;
+	gap: 10px !important;
+	font-size: 12px !important;
+	font-weight: 400 !important;
+	line-height: 1.5 !important;
+	color: var(--subtle) !important;
+	margin-bottom: 0 !important;
+}
+.checkbox-label input[type='checkbox'] {
+	margin-top: 2px;
+}
+.home-inquiry-form .form-grid .checkbox-label {
+	grid-column: 1 / -1;
+	max-width: 42ch;
+}
+.home-inquiry-form .form-submit {
+	flex-wrap: wrap;
+	margin-top: 20px;
+	padding-top: 20px;
+	border-top: 1px solid var(--line);
+}
+.home-inquiry-form .form-submit p {
+	flex: 1 1 200px;
+	max-width: 28ch;
+}
 .contact-next-list { margin: 20px 0 0; padding-left: 18px; color: var(--subtle); font-size: 14px; line-height: 1.9; }
 .nav-mega-wrap { position: relative; }
 .nav-mega-trigger { display: inline-flex; align-items: center; gap: 5px; background: transparent; border: 0; color: var(--subtle); font-size: 12px; font-weight: 500; padding: 12px 0; cursor: pointer; position: relative; }

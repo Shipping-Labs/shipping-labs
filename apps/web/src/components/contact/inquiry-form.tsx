@@ -129,20 +129,18 @@ export function InquiryForm({ embedded = false }: { embedded?: boolean }) {
 							/>
 							{fieldError('message')}
 						</label>
-						<div className="form-grid">
-							<label>
-								How should we reply? (optional)
-								<select name="reply_preference" defaultValue="">
-									<option value="">Either</option>
-									<option value="Email">Email</option>
-									<option value="WhatsApp">WhatsApp [PLACEHOLDER: WhatsApp number]</option>
-								</select>
-							</label>
-							<label className="checkbox-label">
-								<input name="nda_requested" type="checkbox" value="yes" />
-								I would like an NDA before we go into detail.
-							</label>
-						</div>
+						<label>
+							How should we reply? (optional)
+							<select name="reply_preference" defaultValue="">
+								<option value="">Either</option>
+								<option value="Email">Email</option>
+								<option value="WhatsApp">WhatsApp [PLACEHOLDER: WhatsApp number]</option>
+							</select>
+						</label>
+						<label className="checkbox-label">
+							<input name="nda_requested" type="checkbox" value="yes" />
+							<span>I would like an NDA before we go into detail.</span>
+						</label>
 						<div className="form-submit">
 							<p>The form is used only to reply to your inquiry.</p>
 							<button className="button primary" type="submit" disabled={form.isSubmitting}>
