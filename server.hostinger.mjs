@@ -60,25 +60,43 @@ function startPocketBase() {
 		return;
 	}
 
+	try {
+		fs.chmodSync(pbBin, 0o755);
+		fs.accessSync(pbBin, fs.constants.X_OK);
+	} catch (error) {
+		console.error('[hostinger] PocketBase binary is not executable — inquiries API disabled', error);
+		return;
+	}
+
 	const pocketbaseDataDir = resolvePocketBaseDataDir();
 	if (!pocketbaseDataDir) {
 		console.error('[hostinger] no writable PocketBase data directory — inquiries API disabled');
 		return;
 	}
 
-	pocketbaseProcess = spawn(
-		pbBin,
-		[
-			'serve',
-			`--http=${pocketbaseHost}:${pocketbasePort}`,
-			`--dir=${pocketbaseDataDir}`,
-			'--migrationsDir=./pb_migrations',
-			'--hooksDir=./pb_hooks',
-			'--hooksWatch=false',
-			'--encryptionEnv=PB_ENCRYPTION_KEY',
-		],
-		{ cwd: pbCwd, env: process.env, stdio: ['ignore', 'pipe', 'pipe'] },
-	);
+	try {
+		pocketbaseProcess = spawn(
+			pbBin,
+			[
+				'serve',
+				`--http=${pocketbaseHost}:${pocketbasePort}`,
+				`--dir=${pocketbaseDataDir}`,
+				'--migrationsDir=./pb_migrations',
+				'--hooksDir=./pb_hooks',
+				'--hooksWatch=false',
+				'--encryptionEnv=PB_ENCRYPTION_KEY',
+			],
+			{ cwd: pbCwd, env: process.env, stdio: ['ignore', 'pipe', 'pipe'] },
+		);
+	} catch (error) {
+		console.error('[hostinger] PocketBase failed to spawn', error);
+		return;
+	}
+
+	pocketbaseProcess.on('error', error => {
+		console.error('[hostinger] PocketBase process error', error);
+		pocketbaseProcess = null;
+	});
 
 	pocketbaseProcess.stdout?.on('data', chunk => {
 		console.log(`[pocketbase] ${chunk.toString().trimEnd()}`);

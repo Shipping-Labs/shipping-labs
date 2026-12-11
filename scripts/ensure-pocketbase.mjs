@@ -59,7 +59,9 @@ async function tryDownload(version) {
 
 	await pipeline(response.body, createWriteStream(zipPath));
 	execFileSync('unzip', ['-o', zipPath, 'pocketbase', '-d', pbDir], { stdio: 'inherit' });
+	// Hostinger publish can drop the execute bit; enforce on every build.
 	chmodSync(binPath, 0o755);
+	execFileSync('chmod', ['+x', binPath], { stdio: 'inherit' });
 	console.log(`[ensure-pocketbase] installed pocketbase v${version}`);
 	return true;
 }
