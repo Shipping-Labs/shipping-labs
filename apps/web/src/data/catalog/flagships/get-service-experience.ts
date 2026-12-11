@@ -1,0 +1,93 @@
+import type { CatalogPage } from '@/data/catalog';
+import { clusterKeyFromLabel, clusterTemplate } from '@/data/catalog/flagships/cluster-templates';
+import {
+	CHATBOT_DELIVERY_BENTO,
+	CHATBOT_JOURNEY_STEPS,
+	MVP_DELIVERY_BENTO,
+	MVP_JOURNEY_STEPS,
+} from '@/data/catalog/flagships/chatbot-mvp-flagship';
+import {
+	DESIGN_EXPERIENCE_BY_SLUG,
+	DESIGN_SERVICE_SLUGS,
+} from '@/data/catalog/flagships/design-experience-data';
+import { serviceSlugCopy } from '@/data/catalog/flagships/service-copy';
+import type { ServiceExperienceConfig } from '@/data/catalog/flagships/service-experience-types';
+
+function labelFromPath(path: string): string {
+	const slug = path.split('/').filter(Boolean).pop() ?? path;
+	return slug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+}
+
+function whereNextForPage(page: CatalogPage) {
+	const related = (page.internalLinks ?? [])
+		.filter(href => href.startsWith('/services/') && href !== page.path)
+		.slice(0, 3)
+		.map(to => ({ to, label: labelFromPath(to) }));
+
+	return [
+		...(related.length
+			? [{ goal: 'Related services', links: related }]
+			: []),
+		{
+			goal: 'Next step',
+			links: [
+				{ to: '/contact', label: 'Contact' },
+				{ to: '/services', label: 'All services' },
+			],
+		},
+	];
+}
+
+export function getServiceExperience(page: CatalogPage): ServiceExperienceConfig | null {
+	const copy = serviceSlugCopy(page.slug);
+	if (!copy) return null;
+
+	const clusterKey = clusterKeyFromLabel(page.cluster);
+	const template = clusterTemplate(clusterKey);
+
+	const isDesign = DESIGN_SERVICE_SLUGS.has(page.slug);
+	const isChatbot = page.slug === 'ai-chatbot-development';
+	const isMvp = page.slug === 'mvp-development';
+
+	const journey =
+		isChatbot
+			? {
+					eyebrow: 'FROM BOT DESIGN TO LIVE',
+					h2: 'How we ship chatbots',
+					lede: 'Channel, content, handoff, pilot, launch—each step has an owner and a written done-state.',
+					steps: CHATBOT_JOURNEY_STEPS,
+				}
+			: isMvp
+				? {
+						eyebrow: 'FROM SCOPE TO LAUNCH',
+						h2: 'How we ship an MVP',
+						lede: 'Written v1, production repo, analytics, and a demo that survives investor scrutiny.',
+						steps: MVP_JOURNEY_STEPS,
+					}
+				: template.journey;
+
+	return {
+		slug: page.slug,
+		variant: isDesign ? 'design' : 'default',
+		problemDemo: isChatbot ? 'chatbot' : isMvp ? 'mvp' : undefined,
+		meta: copy.meta,
+		hero: copy.hero,
+		problemsEyebrow: copy.problemsEyebrow,
+		problemsH2: copy.problemsH2,
+		problems: copy.problems,
+		journey,
+		deliveryBento: isChatbot ? CHATBOT_DELIVERY_BENTO : isMvp ? MVP_DELIVERY_BENTO : template.deliveryBento,
+		readiness: template.readiness,
+		faqs: copy.faqs,
+		whereNext: whereNextForPage(page),
+		finalCta: template.finalCta,
+	};
+}
+
+export function hasCatalogServiceExperience(slug: string): boolean {
+	return Boolean(serviceSlugCopy(slug));
+}
+
+export function getDesignExperienceData(slug: string) {
+	return DESIGN_EXPERIENCE_BY_SLUG[slug];
+}

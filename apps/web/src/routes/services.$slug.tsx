@@ -1,16 +1,34 @@
-import { data } from 'react-router';
+import { data, redirect } from 'react-router';
 import type { Route } from './+types/services.$slug';
 import { seo } from '@/lib/seo';
 import { CATALOG_ORIGINAL_SOURCE, catalogDetailJsonLd, catalogDetailNoindex } from '@/lib/catalog-seo';
 import { serviceBySlug, socialImageSafe } from '@/data/catalog-routes';
 import { DetailView } from '@/components/catalog/detail-view';
 import { AiDevelopmentExperience } from '@/components/catalog-experience/ai-development-page';
-import { aiDevelopmentMeta } from '@/data/catalog/flagships/ai-development';
+import { DesignServiceExperience } from '@/components/catalog-experience/design-service-experience';
+import { GenericServiceExperience } from '@/components/catalog-experience/generic-service-experience';
+import {
+	AI_AUTOMATION_STUDIO_SLUG,
+	aiDevelopmentMeta,
+	aiFaqs,
+} from '@/data/catalog/flagships/ai-development';
+import {
+	getDesignExperienceData,
+	getServiceExperience,
+	hasCatalogServiceExperience,
+} from '@/data/catalog/flagships/get-service-experience';
+
+const LEGACY_AI_DEVELOPMENT_SLUG = 'ai-development';
+
+function isAiAutomationStudio(slug: string) {
+	return slug === AI_AUTOMATION_STUDIO_SLUG;
+}
 
 export function meta({ matches, location, loaderData: pageData }: Route.MetaArgs) {
 	const page = pageData?.page;
+	const experience = pageData?.experience;
 	if (!page) return [{ title: 'Service | Shipping Labs' }];
-	if (page.slug === 'ai-development') {
+	if (isAiAutomationStudio(page.slug)) {
 		const m = aiDevelopmentMeta;
 		return seo(
 			{ matches, location },
@@ -24,7 +42,26 @@ export function meta({ matches, location, loaderData: pageData }: Route.MetaArgs
 					navTitle: m.navTitle,
 					seoTitle: m.seoTitle,
 					metaDescription: m.metaDescription,
-					faqs: m.faqs,
+					faqs: aiFaqs,
+					contentSource: CATALOG_ORIGINAL_SOURCE,
+				}),
+			},
+		);
+	}
+	if (experience) {
+		return seo(
+			{ matches, location },
+			{
+				title: experience.meta.seoTitle,
+				description: experience.meta.metaDescription,
+				image: socialImageSafe,
+				noindex: catalogDetailNoindex(page),
+				jsonLd: catalogDetailJsonLd({
+					...page,
+					navTitle: experience.meta.navTitle,
+					seoTitle: experience.meta.seoTitle,
+					metaDescription: experience.meta.metaDescription,
+					faqs: experience.faqs,
 					contentSource: CATALOG_ORIGINAL_SOURCE,
 				}),
 			},
@@ -43,15 +80,31 @@ export function meta({ matches, location, loaderData: pageData }: Route.MetaArgs
 }
 
 export function loader({ params }: Route.LoaderArgs) {
-	const page = serviceBySlug[params.slug ?? ''];
+	const slug = params.slug ?? '';
+	if (slug === LEGACY_AI_DEVELOPMENT_SLUG) {
+		throw redirect(`/services/${AI_AUTOMATION_STUDIO_SLUG}`, 301);
+	}
+	const page = serviceBySlug[slug];
 	if (!page) throw data('Not Found', { status: 404 });
-	return { page };
+	const experience =
+		!isAiAutomationStudio(slug) && hasCatalogServiceExperience(slug)
+			? getServiceExperience(page)
+			: null;
+	const designExperience =
+		experience?.variant === 'design' ? getDesignExperienceData(slug) : null;
+	return { page, experience, designExperience };
 }
 
 export default function ServiceDetailPage({ loaderData }: Route.ComponentProps) {
-	const page = loaderData.page;
-	if (page.slug === 'ai-development') {
+	const { page, experience, designExperience } = loaderData;
+	if (isAiAutomationStudio(page.slug)) {
 		return <AiDevelopmentExperience />;
+	}
+	if (experience?.variant === 'design' && designExperience) {
+		return <DesignServiceExperience config={experience} design={designExperience} />;
+	}
+	if (experience) {
+		return <GenericServiceExperience config={experience} />;
 	}
 	return <DetailView page={page} parent={{ label: 'Services', to: '/services' }} />;
 }
