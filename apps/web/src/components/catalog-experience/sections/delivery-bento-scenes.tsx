@@ -1,0 +1,1 @@
+export { DeliveryBentoScene } from '@/components/studio-bento/delivery-bento-scenes';
