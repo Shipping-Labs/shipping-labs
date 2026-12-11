@@ -13,7 +13,7 @@ export function meta({ matches, location }: Route.MetaArgs) {
 		{
 			title: 'Book a Consultation | Shipping Labs',
 			description:
-				'Tell Shipping Labs what you want to build, who it is for, and your planning band. We reply within one business day. A written estimate follows when the scope is clear.',
+				'Tell Shipping Labs what you want to build and who it is for. We reply within one business day. A written estimate follows when the scope is clear.',
 			image: socialImage,
 		},
 	);
@@ -51,9 +51,7 @@ export default function ContactPage() {
 							</a>
 							.
 						</p>
-						<p className="section-copy">
-							Address: [PLACEHOLDER: public office address — proposed: Mira Bhayandar, Mumbai, India; confirm before publishing]
-						</p>
+						<p className="section-copy">Address: {studioContact.addressDisplay}</p>
 						<Link className="text-link" to="/free-website-audit">
 							Free website audit
 						</Link>

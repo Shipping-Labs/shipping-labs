@@ -20,7 +20,7 @@ export function meta({ matches, location }: Route.MetaArgs) {
 const sections = [
 	{
 		title: 'Who we are',
-		body: `Shipping Labs is a software and product engineering studio. Legal entity: [PLACEHOLDER: legal entity name]. Address: [PLACEHOLDER: public office address — proposed: Mira Bhayandar, Mumbai, India; confirm before publishing]. Contact: ${studioContact.email}. Phone: ${studioContact.phoneDisplay}.`,
+		body: `Shipping Labs is a software and product engineering studio. Legal entity: [PLACEHOLDER: legal entity name]. Address: ${studioContact.addressDisplay}. Contact: ${studioContact.email}. Phone: ${studioContact.phoneDisplay}.`,
 	},
 	{
 		title: 'What this policy covers',

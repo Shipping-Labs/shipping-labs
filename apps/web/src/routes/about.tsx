@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import type { Route } from './+types/about';
 import { seo } from '@/lib/seo';
-import { socialImage } from '@/data/site';
+import { socialImage, studioContact } from '@/data/site';
 import { PageIntro } from '@/components/page-intro';
 import { FaqList } from '@/components/catalog/faq-list';
 import { TrustBar } from '@/components/catalog/trust-bar';
@@ -29,7 +29,7 @@ const principles = [
 const faqs = [
 	{
 		q: 'Where is the team located, and how do time zones work?',
-		a: 'The studio is based in India — [PLACEHOLDER: public office address — proposed: Mira Bhayandar, Mumbai, India; confirm before publishing]. We work with teams worldwide and agree overlap windows in writing.',
+		a: `The studio is based in India — ${studioContact.addressDisplay}. We work with teams worldwide and agree overlap windows in writing.`,
 	},
 	{
 		q: 'Who writes the code?',
@@ -63,7 +63,7 @@ export default function AboutPage() {
 							Shipping Labs helps startups and businesses go from an idea to a launched, scalable product — with one accountable team covering strategy, design, engineering, quality, launch and growth.
 						</p>
 						<p className="section-copy">
-							Studio base: [PLACEHOLDER: public office address — proposed: Mira Bhayandar, Mumbai, India; confirm before publishing]. Years in operation: [PLACEHOLDER: years in operation — proposed: 8; confirm before publishing]. Founder name: [PLACEHOLDER: founder name for the About page, if it should be public].
+							Studio base: {studioContact.addressDisplay}. Years in operation: [PLACEHOLDER: years in operation — proposed: 8; confirm before publishing]. Founder name: [PLACEHOLDER: founder name for the About page, if it should be public].
 						</p>
 					</div>
 					<div className="stats-grid">

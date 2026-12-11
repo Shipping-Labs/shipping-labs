@@ -5,7 +5,7 @@ import { Hero } from '@/components/home/hero';
 import { ServiceList } from '@/components/services/service-list';
 import { StudioBentoSection } from '@/components/home/studio-bento-section';
 import { ProjectSteps } from '@/components/process/project-steps';
-import { PlanningBands } from '@/components/pricing/planning-bands';
+import { HomeContactSection } from '@/components/home/home-contact-section';
 import { Reveal } from '@/components/home/reveal';
 import { MotionConfig } from 'framer-motion';
 
@@ -24,7 +24,7 @@ export default function HomePage() {
 					<ProjectSteps preview landing />
 				</Reveal>
 				<Reveal>
-					<PlanningBands preview landing />
+					<HomeContactSection />
 				</Reveal>
 			</div>
 		</MotionConfig>

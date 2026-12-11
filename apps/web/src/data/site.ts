@@ -29,6 +29,7 @@ export const studioContact = {
 	email: 'helllo@shipping-labs.in',
 	phone: '+91 8431739461',
 	phoneDisplay: '+91 84317 39461',
+	addressDisplay: 'Andheri, Mumbai, Maharashtra, India',
 } as const;
 
 export const services = [

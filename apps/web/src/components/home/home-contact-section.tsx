@@ -1,0 +1,68 @@
+import { motion, useReducedMotion } from 'framer-motion';
+import { InquiryForm } from '@/components/contact/inquiry-form';
+import { studioContact } from '@/data/site';
+import { mailtoHref, telHref } from '@/lib/contact-links';
+import { HOME_CONTACT_SECTION_ID } from '@/components/home/home-contact-link';
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+export function HomeContactSection() {
+	const reduceMotion = useReducedMotion();
+
+	return (
+		<section id={HOME_CONTACT_SECTION_ID} className="section home-contact-band">
+			<div className="home-contact-ambient" aria-hidden>
+				<span className="home-contact-orb home-contact-orb--indigo" />
+				<span className="home-contact-orb home-contact-orb--cyan" />
+				<span className="home-contact-grid" />
+			</div>
+
+			<div className="home-contact-layout">
+				<motion.div
+					className="home-contact-intro"
+					initial={reduceMotion ? false : { opacity: 0, y: 22 }}
+					whileInView={{ opacity: 1, y: 0 }}
+					viewport={{ once: true, margin: '-8%' }}
+					transition={{ duration: 0.7, ease: EASE }}
+				>
+					<p className="eyebrow">START A CONVERSATION</p>
+					<h2>
+						Tell us what
+						<br />
+						you&apos;re building.
+					</h2>
+					<p className="home-contact-lede">
+						A few lines about the product, who it&apos;s for, and what the first version should do. We read every
+						message and reply within one business day.
+					</p>
+					<ul className="home-contact-meta">
+						<li>
+							<span className="micro-label">EMAIL</span>
+							<a href={mailtoHref({ email: studioContact.email })}>{studioContact.email}</a>
+						</li>
+						<li>
+							<span className="micro-label">PHONE</span>
+							<a href={telHref(studioContact.phone)}>{studioContact.phoneDisplay}</a>
+						</li>
+						<li>
+							<span className="micro-label">STUDIO</span>
+							<span>{studioContact.addressDisplay}</span>
+						</li>
+					</ul>
+				</motion.div>
+
+				<motion.div
+					className="home-contact-form-wrap"
+					initial={reduceMotion ? false : { opacity: 0, y: 26, scale: 0.985 }}
+					whileInView={{ opacity: 1, y: 0, scale: 1 }}
+					viewport={{ once: true, margin: '-6%' }}
+					transition={{ duration: 0.75, ease: EASE, delay: 0.06 }}
+				>
+					<div className="home-inquiry-form-shell">
+						<InquiryForm embedded />
+					</div>
+				</motion.div>
+			</div>
+		</section>
+	);
+}

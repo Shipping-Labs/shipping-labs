@@ -2,7 +2,6 @@ import { ArrowUpRight, Check } from 'lucide-react';
 import { useSearchParams } from 'react-router';
 import { useFormSubmission } from '@/hooks/use-form-submission';
 import { pocketbaseClient } from '@/lib/pocketbase-client';
-import { planningBands } from '@/data/catalog';
 import { studioContact } from '@/data/site';
 import { mailtoHref, telHref, whatsappUrl } from '@/lib/contact-links';
 
@@ -116,21 +115,6 @@ export function InquiryForm({ embedded = false }: { embedded?: boolean }) {
 							{fieldError('build_type')}
 						</label>
 						<label>
-							Budget band
-							<select name="budget_band" defaultValue="" required aria-invalid={Boolean(form.fieldErrors.budget_band)}>
-								<option value="" disabled>
-									Select a planning band
-								</option>
-								{planningBands.map(band => (
-									<option key={band.range} value={band.range}>
-										{band.range} — {band.label}
-									</option>
-								))}
-								<option value="Not sure yet">Not sure yet</option>
-							</select>
-							{fieldError('budget_band')}
-						</label>
-						<label>
 							Short message
 							<textarea
 								name="message"
@@ -202,7 +186,7 @@ export function InquiryForm({ embedded = false }: { embedded?: boolean }) {
 					you’re working on.
 				</h2>
 				<p>
-					Share who the product is for, what the first version should do, and your planning band if you have one. NDA on request.
+					Share who the product is for and what the first version should do. NDA on request.
 				</p>
 				<div className="aside-note">
 					<span className="tiny-square" />
