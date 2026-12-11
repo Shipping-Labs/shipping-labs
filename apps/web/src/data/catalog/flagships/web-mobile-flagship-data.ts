@@ -5,7 +5,6 @@ export const WEB_MOBILE_FLAGSHIP_SLUGS = new Set([
 	'mobile-app-development',
 	'website-development',
 	'web-application-development',
-	'custom-web-development',
 	'landing-pages',
 ]);
 

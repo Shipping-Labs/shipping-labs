@@ -1,0 +1,35 @@
+---
+description: Flagship catalog offering artifacts — visual, animated, non-repeating (mobile/website bar)
+globs: apps/web/src/components/catalog-experience/**/*{artifact,offering,primitives,growth}*
+alwaysApply: false
+---
+
+# Catalog offering artifacts (reference bar: mobile + website)
+
+When building or updating **flagship catalog** offering panels (phone mockups, browser mockups, hero orbits):
+
+## Visual standard (what impressed the stakeholder)
+
+- **Mini real UIs**, not paragraphs: dashboards, forms, maps with pins, feeds, SERP, funnels, server→CRM sync, chat bubbles, push banners, etc.
+- **Smooth motion** (framer-motion): packets, drivers on maps, typing indicators, progress, subtle pulses—respect `useReducedMotion`.
+- **Fill the frame**: bare stage (`cxp-wm-artifact-stage--bare`), large browser (`cxp-wm-artifact-browser--lg`). Avoid empty chrome with one line of text.
+- **Non-repeating**: each **left offering tab** must look distinct at first glance. Within a tab, each step (if any) must change the scene—not the same dashboard/webhook on every step.
+- Reuse **primitives** (`offering-ui-primitives.tsx`, `growth-ui-primitives.tsx`) and extend with new ones instead of copy-pasting text cards.
+
+## Multi-step flows — only when required
+
+- Use `MobileFlowShell` + `useMobileFlowStep` **only** when the story is genuinely sequential (e.g. ad → UTM → form → CRM).
+- Otherwise: **one rich animated scene** (or light state change on user/tab switch). Do not default to 5 rotating step labels everywhere.
+
+## Implementation habits
+
+- Wire artifacts through `*OfferingArtifact` + offerings section; key `${slug}-${offeringId}` so tab switches remount.
+- Import `catalog-xp.css` on flagship experience pages.
+- Match dark indigo/cyan catalog chrome (`studio-bento-shell--dark` where bento appears).
+- Keep step labels quiet (small); visuals carry the story.
+
+## Reference implementations
+
+- Mobile: `mobile-offering-artifacts.tsx`, `mobile-phone-mockup.tsx`
+- Web: `website-offering-artifacts.tsx`, `webapp-offering-artifacts.tsx`, `landing-offering-artifacts.tsx`, `offering-ui-primitives.tsx`
+- Digital growth: `digital-growth/` (same principles; trim redundant multi-step when refactoring)

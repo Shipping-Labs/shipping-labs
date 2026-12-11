@@ -12,7 +12,7 @@ import { ReadinessSection } from '@/components/catalog-experience/sections/readi
 import { WhereToNextSection } from '@/components/catalog-experience/sections/where-to-next-section';
 import { useCatalogChrome } from '@/components/catalog-experience/use-catalog-chrome';
 import { WebMobileOfferingsSection } from '@/components/catalog-experience/web-mobile/web-mobile-offerings-section';
-import { WebMobileProblemsSection } from '@/components/catalog-experience/web-mobile/web-mobile-problems-section';
+import { WebMobileStallsSection } from '@/components/catalog-experience/web-mobile/web-mobile-stalls-section';
 import { WebMobileTypesGrid } from '@/components/catalog-experience/web-mobile/web-mobile-types-grid';
 import { getWebMobilePageData } from '@/data/catalog/flagships/web-mobile-flagship-data';
 import type { ServiceExperienceConfig } from '@/data/catalog/flagships/service-experience-types';
@@ -82,7 +82,7 @@ export function WebMobileServiceExperience({ config }: { config: ServiceExperien
 
 			<WebMobileOfferingsSection slug={config.slug} data={pageData} />
 			<WebMobileTypesGrid slug={config.slug} data={pageData} />
-			<WebMobileProblemsSection config={config} />
+			<WebMobileStallsSection config={config} ctaLabel={ctaLabel} />
 
 			<JourneyStorySection
 				eyebrow={config.journey.eyebrow}

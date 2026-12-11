@@ -9,7 +9,9 @@ import { DesignServiceExperience } from '@/components/catalog-experience/design-
 import { ChatbotServiceExperience } from '@/components/catalog-experience/chatbot-service-experience';
 import { LegacyModernizationExperience } from '@/components/catalog-experience/legacy/legacy-modernization-experience';
 import { GenericServiceExperience } from '@/components/catalog-experience/generic-service-experience';
+import { DigitalGrowthServiceExperience } from '@/components/catalog-experience/digital-growth/digital-growth-service-experience';
 import { WebMobileServiceExperience } from '@/components/catalog-experience/web-mobile/web-mobile-service-experience';
+import { DIGITAL_GROWTH_FLAGSHIP_SLUGS } from '@/data/catalog/flagships/digital-growth-flagship-data';
 import { WEB_MOBILE_FLAGSHIP_SLUGS } from '@/data/catalog/flagships/web-mobile-flagship-data';
 import {
 	AI_AUTOMATION_STUDIO_SLUG,
@@ -25,6 +27,7 @@ import {
 const LEGACY_AI_DEVELOPMENT_SLUG = 'ai-development';
 const LEGACY_SOFTWARE_MODERNIZATION_SLUG = 'legacy-software-modernization';
 const LEGACY_MODERNIZATION_SLUG = 'legacy-modernization';
+const ARCHIVED_CUSTOM_WEB_SLUG = 'custom-web-development';
 
 function isAiAutomationStudio(slug: string) {
 	return slug === AI_AUTOMATION_STUDIO_SLUG;
@@ -93,6 +96,9 @@ export function loader({ params }: Route.LoaderArgs) {
 	if (slug === LEGACY_SOFTWARE_MODERNIZATION_SLUG) {
 		throw redirect(`/services/${LEGACY_MODERNIZATION_SLUG}`, 301);
 	}
+	if (slug === ARCHIVED_CUSTOM_WEB_SLUG) {
+		throw redirect('/services/web-application-development', 301);
+	}
 	const page = serviceBySlug[slug];
 	if (!page) throw data('Not Found', { status: 404 });
 	const experience =
@@ -120,6 +126,9 @@ export default function ServiceDetailPage({ loaderData }: Route.ComponentProps) 
 	}
 	if (experience && WEB_MOBILE_FLAGSHIP_SLUGS.has(experience.slug)) {
 		return <WebMobileServiceExperience config={experience} />;
+	}
+	if (experience && DIGITAL_GROWTH_FLAGSHIP_SLUGS.has(experience.slug)) {
+		return <DigitalGrowthServiceExperience config={experience} />;
 	}
 	if (experience) {
 		return <GenericServiceExperience config={experience} />;

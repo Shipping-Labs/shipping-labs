@@ -17,6 +17,10 @@ import {
 } from '@/data/catalog/flagships/design-experience-data';
 import { serviceSlugCopy } from '@/data/catalog/flagships/service-copy';
 import {
+	getDigitalGrowthPageData,
+	DIGITAL_GROWTH_FLAGSHIP_SLUGS,
+} from '@/data/catalog/flagships/digital-growth-flagship-data';
+import {
 	getWebMobilePageData,
 	WEB_MOBILE_FLAGSHIP_SLUGS,
 } from '@/data/catalog/flagships/web-mobile-flagship-data';
@@ -59,10 +63,19 @@ export function getServiceExperience(page: CatalogPage): ServiceExperienceConfig
 	const isMvp = page.slug === 'mvp-development';
 	const isLegacy = page.slug === 'legacy-modernization';
 	const isWebMobile = WEB_MOBILE_FLAGSHIP_SLUGS.has(page.slug);
+	const isDigitalGrowth = DIGITAL_GROWTH_FLAGSHIP_SLUGS.has(page.slug);
 	const webMobile = isWebMobile ? getWebMobilePageData(page.slug) : undefined;
+	const digitalGrowth = isDigitalGrowth ? getDigitalGrowthPageData(page.slug) : undefined;
 
 	const journey =
-		isWebMobile && webMobile
+		isDigitalGrowth && digitalGrowth
+			? {
+					eyebrow: digitalGrowth.journeyEyebrow,
+					h2: digitalGrowth.journeyH2,
+					lede: digitalGrowth.journeyLede,
+					steps: digitalGrowth.journeySteps,
+				}
+			: isWebMobile && webMobile
 			? {
 					eyebrow: webMobile.journeyEyebrow,
 					h2: webMobile.journeyH2,
@@ -103,7 +116,9 @@ export function getServiceExperience(page: CatalogPage): ServiceExperienceConfig
 		problems: copy.problems,
 		journey,
 		deliveryBento:
-			isWebMobile && webMobile
+			isDigitalGrowth && digitalGrowth
+				? digitalGrowth.deliveryBento
+				: isWebMobile && webMobile
 				? webMobile.deliveryBento
 				: isLegacy
 					? LEGACY_DELIVERY_BENTO

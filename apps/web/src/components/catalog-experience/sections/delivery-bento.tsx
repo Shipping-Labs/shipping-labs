@@ -16,7 +16,7 @@ export function CatalogDeliveryBento({ items = aiDeliveryBento }: { items?: Stud
 			}
 			lede="Hover a tile—the illustration shifts to what we deliver; the headline and line below stay put."
 			sceneVariant="ops"
-			shellClassName="studio-bento-shell--dark"
+			shellClassName="studio-bento-shell--dark studio-bento-shell--catalog"
 		/>
 	);
 }

@@ -9,6 +9,7 @@ export function StudioBentoSection() {
 			sectionId="from-start-to-finish"
 			titleId="home-studio-bento-title"
 			trustLine={studioBentoTrustLine}
+			shellClassName="studio-bento-shell--dark studio-bento-shell--home studio-bento-shell--catalog"
 			heading={
 				<h2 className="cxp-h2">
 					We take care of things <span className="cxp-delivery-accent">from start to finish</span>.

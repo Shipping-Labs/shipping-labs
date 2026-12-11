@@ -25,7 +25,6 @@ const ICONS: Record<string, readonly LucideIcon[]> = {
 	'mobile-app-development': [Smartphone, Wifi, Zap, Gauge, Activity, Plug],
 	'website-development': [Globe, Palette, BarChart3, FormInput, MapPin, Shield],
 	'web-application-development': [Lock, Users, Server, Cloud, BarChart3, Rocket],
-	'custom-web-development': [Plug, Shield, BarChart3, Users, FormInput, Rocket],
 	'landing-pages': [LayoutTemplate, Gauge, Smartphone, BarChart3, Shield, Zap],
 };
 

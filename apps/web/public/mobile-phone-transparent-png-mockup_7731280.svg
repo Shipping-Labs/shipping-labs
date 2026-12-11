@@ -6542,7 +6542,6 @@
 <stop offset="1" stop-color="rgb(16.906738%, 16.377258%, 16.325378%)" stop-opacity="1"/>
 </linearGradient>
 </defs>
-<rect x="-250" y="-250" width="3000" height="3000" fill="rgb(100%, 100%, 100%)" fill-opacity="1"/>
 <g clip-path="url(#clip-0)">
 <g clip-path="url(#clip-1)">
 <path fill-rule="nonzero" fill="rgb(72.676086%, 72.351074%, 71.798706%)" fill-opacity="1" d="M 789.304688 201.839844 L 747.390625 201.839844 L 747.390625 159.921875 L 789.304688 159.921875 L 789.304688 201.839844 "/>

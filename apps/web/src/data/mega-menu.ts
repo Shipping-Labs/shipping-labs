@@ -416,9 +416,14 @@ const allMegaMenus: MegaMenu[] = [
 	},
 ];
 
-/** Main header: Services, Industries, Technologies only. */
-export const coreMegaMenus = allMegaMenus.filter(menu =>
-	(['services', 'industries', 'technologies'] as string[]).includes(menu.id),
+/** Hidden from header until flagship pages are ready — restore in filter below. */
+export const NAV_HIDDEN_MEGA_MENU_IDS = new Set<string>(['industries', 'technologies']);
+
+/** Main header: Services (+ Industries, Technologies when not hidden). */
+export const coreMegaMenus = allMegaMenus.filter(
+	menu =>
+		(['services', 'industries', 'technologies'] as string[]).includes(menu.id) &&
+		!NAV_HIDDEN_MEGA_MENU_IDS.has(menu.id),
 );
 
 /** Former nav hubs — pages stay live; listed on /archive/v1. */

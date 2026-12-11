@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { WebMobilePageData } from '@/data/catalog/flagships/web-mobile-flagship-data';
-import { WebMobileOfferingStage } from '@/components/catalog-experience/web-mobile/web-mobile-offering-stage';
+import { WebMobileOfferingArtifact } from '@/components/catalog-experience/web-mobile/web-mobile-offering-artifacts';
 
 export function WebMobileOfferingsSection({
 	slug,
@@ -40,9 +40,9 @@ export function WebMobileOfferingsSection({
 					})}
 				</div>
 				<div className="cxp-problems-divider" aria-hidden />
-				<div className="cxp-problems-panel" role="tabpanel" key={active.id}>
+				<div className="cxp-problems-panel" role="tabpanel">
 					<div className="cxp-offering-panel">
-						<WebMobileOfferingStage slug={slug} offeringId={active.id} />
+						<WebMobileOfferingArtifact slug={slug} offeringId={active.id} />
 					</div>
 				</div>
 			</div>
