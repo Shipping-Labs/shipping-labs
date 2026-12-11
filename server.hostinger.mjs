@@ -28,7 +28,7 @@ function resolvePocketBaseDataDir() {
 		path.resolve(appRoot, '../../private/pb_data'),
 		path.join(appRoot, 'pb_data'),
 		path.join(pbCwd, 'pb_data'),
-	].filter((dir): dir is string => Boolean(dir));
+	].filter(dir => Boolean(dir));
 
 	for (const dir of candidates) {
 		try {
