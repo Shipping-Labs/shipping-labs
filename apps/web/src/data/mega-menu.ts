@@ -125,7 +125,7 @@ const allMegaMenus: MegaMenu[] = [
 		aside: [
 			{
 				title: 'View all services',
-				description: 'Take a look at all our services.',
+				description: 'Full catalog—AI, design, web, mobile, and growth.',
 				to: '/services',
 				tone: 'cta',
 			},

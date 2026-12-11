@@ -6,29 +6,27 @@ import { ServiceList } from '@/components/services/service-list';
 import { StudioBentoSection } from '@/components/home/studio-bento-section';
 import { ProjectSteps } from '@/components/process/project-steps';
 import { PlanningBands } from '@/components/pricing/planning-bands';
-import { ContactCallout } from '@/components/contact-callout';
 import { Reveal } from '@/components/home/reveal';
 import { MotionConfig } from 'framer-motion';
 
 export default function HomePage() {
 	return (
 		<MotionConfig reducedMotion="user">
-			<Hero />
-			<Reveal>
-				<ServiceList preview />
-			</Reveal>
-			<Reveal>
-				<StudioBentoSection />
-			</Reveal>
-			<Reveal>
-				<ProjectSteps preview />
-			</Reveal>
-			<Reveal>
-				<PlanningBands preview />
-			</Reveal>
-			<Reveal>
-				<ContactCallout />
-			</Reveal>
+			<div className="landing-page">
+				<Hero />
+				<Reveal>
+					<ServiceList preview landing />
+				</Reveal>
+				<Reveal>
+					<StudioBentoSection />
+				</Reveal>
+				<Reveal>
+					<ProjectSteps preview landing />
+				</Reveal>
+				<Reveal>
+					<PlanningBands preview landing />
+				</Reveal>
+			</div>
 		</MotionConfig>
 	);
 }

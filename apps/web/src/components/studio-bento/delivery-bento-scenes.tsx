@@ -1,6 +1,7 @@
+import type { ReactNode } from 'react';
 import type { DeliveryBentoId } from '@/data/studio-bento';
 
-export type BentoSceneVariant = 'studio' | 'ops';
+export type BentoSceneVariant = 'studio' | 'ops' | 'home';
 
 export function DeliveryBentoScene({
 	id,
@@ -9,6 +10,23 @@ export function DeliveryBentoScene({
 	id: DeliveryBentoId;
 	variant?: BentoSceneVariant;
 }) {
+	if (variant === 'home') {
+		switch (id) {
+			case 'product-ui':
+				return <HomeProductUiScene />;
+			case 'micro':
+				return <HomeAiScene />;
+			case 'seo':
+				return <HomeGrowthScene />;
+			case 'strategy':
+				return <HomeScopeScene />;
+			case 'full-stack':
+				return <HomeLaunchScene />;
+			default:
+				return null;
+		}
+	}
+
 	if (variant === 'ops') {
 		switch (id) {
 			case 'product-ui':
@@ -260,6 +278,161 @@ function OpsProductUiScene() {
 					</div>
 				</div>
 				<span className="cxp-d-float-badge cxp-d-piece-b">Ready for review</span>
+			</div>
+		</div>
+	);
+}
+
+/* —— Homepage (meaningful rest + hover) —— */
+
+function HomeMiniFrame({ title, children }: { title: string; children: ReactNode }) {
+	return (
+		<div className="home-bento-frame" aria-hidden>
+			<div className="home-bento-frame-bar">
+				<span />
+				<span />
+				<span />
+				<p>{title}</p>
+			</div>
+			<div className="home-bento-frame-body">{children}</div>
+		</div>
+	);
+}
+
+function HomeProductUiScene() {
+	return (
+		<div className="cxp-delivery-stage home-bento-stage">
+			<div className="cxp-delivery-layer cxp-delivery-layer--rest" aria-hidden>
+				<HomeMiniFrame title="Figma — Orders v1">
+					<ul className="home-bento-list">
+						<li className="on">User flow signed</li>
+						<li>Table + filters</li>
+						<li>Empty state</li>
+					</ul>
+				</HomeMiniFrame>
+			</div>
+			<div className="cxp-delivery-layer cxp-delivery-layer--hover" aria-hidden>
+				<HomeMiniFrame title="Handoff — dev notes">
+					<div className="home-bento-spec">
+						<span>8pt grid</span>
+						<span>AA contrast</span>
+						<span>Focus states</span>
+					</div>
+					<div className="home-bento-table">
+						<span />
+						<span />
+						<span />
+						<span className="accent" />
+					</div>
+				</HomeMiniFrame>
+			</div>
+		</div>
+	);
+}
+
+function HomeAiScene() {
+	return (
+		<div className="cxp-delivery-stage home-bento-stage">
+			<div className="cxp-delivery-layer cxp-delivery-layer--rest" aria-hidden>
+				<HomeMiniFrame title="Site assistant">
+					<div className="home-bento-chat">
+						<p className="user">What’s included in v1?</p>
+						<p className="bot">From your pricing page + FAQ — 3 bullets cited.</p>
+					</div>
+				</HomeMiniFrame>
+			</div>
+			<div className="cxp-delivery-layer cxp-delivery-layer--hover" aria-hidden>
+				<HomeMiniFrame title="Handoff to support">
+					<div className="home-bento-chat">
+						<p className="user">I need a human — billing</p>
+						<p className="bot handoff">Ticket #2841 → macro + owner</p>
+					</div>
+					<div className="home-bento-pill-row">
+						<span className="on">Logged</span>
+						<span>CRM sync</span>
+					</div>
+				</HomeMiniFrame>
+			</div>
+		</div>
+	);
+}
+
+function HomeGrowthScene() {
+	return (
+		<div className="cxp-delivery-stage home-bento-stage">
+			<div className="cxp-delivery-layer cxp-delivery-layer--rest" aria-hidden>
+				<HomeMiniFrame title="Search — brand query">
+					<div className="home-bento-serp">
+						<strong>Shipping Labs — custom software & AI</strong>
+						<span>shipping-labs.in</span>
+						<p>Research-led web, mobile, and AI on your data…</p>
+					</div>
+				</HomeMiniFrame>
+			</div>
+			<div className="cxp-delivery-layer cxp-delivery-layer--hover" aria-hidden>
+				<HomeMiniFrame title="Weekly scorecard">
+					<div className="home-bento-metrics">
+						<div>
+							<span>Organic</span>
+							<div className="bar" style={{ width: '72%' }} />
+						</div>
+						<div>
+							<span>Form fills</span>
+							<div className="bar accent" style={{ width: '58%' }} />
+						</div>
+					</div>
+				</HomeMiniFrame>
+			</div>
+		</div>
+	);
+}
+
+function HomeScopeScene() {
+	return (
+		<div className="cxp-delivery-stage home-bento-stage">
+			<div className="cxp-delivery-layer cxp-delivery-layer--rest" aria-hidden>
+				<HomeMiniFrame title="Scope doc — v1">
+					<ul className="home-bento-checks">
+						<li>In: Auth, dashboard, exports</li>
+						<li>Later: Teams, SSO</li>
+						<li>Repo: your GitHub org</li>
+					</ul>
+				</HomeMiniFrame>
+			</div>
+			<div className="cxp-delivery-layer cxp-delivery-layer--hover" aria-hidden>
+				<HomeMiniFrame title="Scope call — agenda">
+					<ol className="home-bento-agenda">
+						<li>Walk happy path (12m)</li>
+						<li>Risks & integrations (8m)</li>
+						<li>Band + timeline (5m)</li>
+					</ol>
+				</HomeMiniFrame>
+			</div>
+		</div>
+	);
+}
+
+function HomeLaunchScene() {
+	return (
+		<div className="cxp-delivery-stage cxp-delivery-stage--wide home-bento-stage">
+			<div className="cxp-delivery-layer cxp-delivery-layer--rest" aria-hidden>
+				<HomeMiniFrame title="Pipeline">
+					<div className="home-bento-pipeline">
+						<span className="done">Build</span>
+						<span className="done">Staging</span>
+						<span className="wait">Production</span>
+					</div>
+				</HomeMiniFrame>
+			</div>
+			<div className="cxp-delivery-layer cxp-delivery-layer--hover" aria-hidden>
+				<HomeMiniFrame title="Go-live">
+					<div className="home-bento-pipeline">
+						<span className="done">Build</span>
+						<span className="done">Staging</span>
+						<span className="live">Production ✓</span>
+					</div>
+					<p className="home-bento-runbook">Runbook + handover recording sent</p>
+				</HomeMiniFrame>
 			</div>
 		</div>
 	);

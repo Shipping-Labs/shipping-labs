@@ -1,5 +1,5 @@
 import { DeliveryBento } from '@/components/studio-bento/delivery-bento';
-import { studioBentoTiles, studioBentoTrustLine } from '@/data/studio-bento';
+import { studioBentoTiles } from '@/data/studio-bento';
 import '@/components/catalog-experience/catalog-xp.css';
 
 export function StudioBentoSection() {
@@ -8,15 +8,13 @@ export function StudioBentoSection() {
 			items={studioBentoTiles}
 			sectionId="from-start-to-finish"
 			titleId="home-studio-bento-title"
-			trustLine={studioBentoTrustLine}
 			shellClassName="studio-bento-shell--dark studio-bento-shell--home studio-bento-shell--catalog"
 			heading={
 				<h2 className="cxp-h2">
-					We take care of things <span className="cxp-delivery-accent">from start to finish</span>.
+					What we ship <span className="cxp-delivery-accent">from idea to production</span>
 				</h2>
 			}
-			lede="Hover a tile—the illustration shifts to what we deliver; the headline and line below stay put."
-			sceneVariant="studio"
+			sceneVariant="home"
 		/>
 	);
 }

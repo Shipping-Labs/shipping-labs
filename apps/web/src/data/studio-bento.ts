@@ -9,49 +9,49 @@ export type StudioBentoItem = {
 	wide?: boolean;
 };
 
-/** Studio bento — homepage & marketing (titles match reference template). */
+/** Homepage bento — matches what Shipping Labs actually ships. */
 export const studioBentoTiles: StudioBentoItem[] = [
 	{
 		id: 'product-ui',
-		title: 'Web and app design & development',
+		title: 'Mobile, web & product UI',
 		summary:
-			'From idea to wireframes to design, we handle the full path at a pace that keeps momentum—not chaos.',
+			'Authenticated apps, marketing sites, and dashboards—research, flows, and Figma your engineers can build from.',
 		hoverSummary:
-			'Production UI in your stack with components and handoff your engineers can extend after launch.',
+			'Component library, responsive breakpoints, and a post-build review so sprint one matches design intent.',
 	},
 	{
 		id: 'micro',
-		title: 'Microinteractions and 3D',
+		title: 'AI features & automation',
 		summary:
-			'We specialize in microinteractions and 3D to make your website and product feel responsive and premium.',
+			'Chatbots, search over your docs, and workflow automations on data you control—not generic demos.',
 		hoverSummary:
-			'Motion tied to real states—success, loading, handoff—so it guides people instead of decorating the screen.',
+			'Approved sources, handoff to a human, and logs your ops team can audit after go-live.',
 	},
 	{
 		id: 'seo',
-		title: 'Copywriting and SEO',
+		title: 'SEO & digital growth',
 		summary:
-			'We help you get found on Google and cited on AI platforms like ChatGPT and Perplexity—with copy people actually read.',
+			'Technical crawl health, intent pages, and campaigns wired to forms and CRM—not vanity traffic.',
 		hoverSummary:
-			'Structured pages, FAQs, and metadata shaped for search and AI overviews without sounding robotic.',
+			'UTM discipline, conversion paths, and a scorecard your marketing team can run weekly.',
 	},
 	{
 		id: 'strategy',
-		title: 'Consultation and strategy',
+		title: 'Scope before code',
 		summary:
-			'We help with your existing site or product on design strategy, flow, and the optimizations that move conversion.',
+			'A written first version: what ships, what waits, milestones, and repos you own from day one.',
 		hoverSummary:
-			'Live walkthroughs on what to fix before build, what to measure after, and what to defer.',
+			'Live walkthrough of flows and risks before anyone bills build hours.',
 	},
 	{
 		id: 'full-stack',
 		wide: true,
-		title: 'Anything and everything web',
+		title: 'Launch, handoff & support',
 		summary:
-			'Deployments, hosting, maintenance, revisions, design systems, and everything else in between—we stay through ship day.',
+			'Staging, production, PocketBase or your stack, runbooks, and optional maintenance after ship day.',
 		hoverSummary:
-			'Monitoring, security patches, and a maintenance rhythm so the product stays healthy after launch.',
+			'Deploy checklist green, monitoring hooks, and a handover session your team can replay.',
 	},
 ];
 
-export const studioBentoTrustLine = 'Trusted by 100+ companies worldwide';
+export const studioBentoTrustLine = '';

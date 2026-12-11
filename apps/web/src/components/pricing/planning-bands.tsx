@@ -1,12 +1,49 @@
 import { Link } from 'react-router';
-import { ArrowUpRight } from 'lucide-react';
 import { planningBands } from '@/data/catalog';
+import { InquiryForm } from '@/components/contact/inquiry-form';
+import { HOME_CONTACT_SECTION_ID } from '@/components/home/home-contact-link';
 
-export function PlanningBands({ preview = false }: { preview?: boolean }) {
+export function PlanningBands({
+	preview = false,
+	landing = false,
+}: {
+	preview?: boolean;
+	landing?: boolean;
+}) {
+	if (preview && landing) {
+		return (
+			<section id={HOME_CONTACT_SECTION_ID} className="section pricing-section home-contact-band">
+				<div className="section-heading section-heading--stack">
+					<div>
+						<p className="eyebrow">PLANNING & CONTACT</p>
+						<h2>
+							Share your project—
+							<br />
+							we’ll reply with next steps.
+						</h2>
+						<p className="home-contact-lede">
+							USD planning bands below are orientation only. Pick one in the form if you have a sense of scale; a
+							written scope replaces the band after we understand v1.
+						</p>
+					</div>
+				</div>
+				<ul className="home-band-chips" aria-label="Planning bands">
+					{planningBands.map((band, index) => (
+						<li key={band.range}>
+							<span className="home-band-chips-index">0{index + 1}</span>
+							<strong>{band.range}</strong>
+							<span>{band.label}</span>
+						</li>
+					))}
+				</ul>
+				<InquiryForm embedded />
+			</section>
+		);
+	}
+
 	if (preview) {
 		return (
 			<section className="section pricing-section">
-				<span className="edge-label">03 / PROJECT PRICING</span>
 				<div className="section-heading">
 					<div>
 						<p className="eyebrow">PRICING</p>
@@ -16,21 +53,6 @@ export function PlanningBands({ preview = false }: { preview?: boolean }) {
 							on the project.
 						</h2>
 					</div>
-					<p>
-						What you need built, where it runs, other tools it must talk to,
-						<br />
-						and ongoing help all affect the price.
-					</p>
-				</div>
-				<div className="price-inquiry">
-					<div>
-						<span className="micro-label">BALLPARK COST</span>
-						<h3>Tell us what you need.</h3>
-						<p>Share your idea in a few sentences. We’ll suggest a path and a rough range. Full pricing after we understand the job.</p>
-					</div>
-					<Link className="button secondary" to="/contact">
-						Send us a message <ArrowUpRight size={18} />
-					</Link>
 				</div>
 			</section>
 		);
@@ -62,7 +84,8 @@ export function PlanningBands({ preview = false }: { preview?: boolean }) {
 				))}
 			</div>
 			<p className="section-copy band-note">
-				These bands are planning aids, not fixed packages. A written scope replaces them.
+				These bands are planning aids, not fixed packages. A written scope replaces them.{' '}
+				<Link to="/contact">Start an inquiry</Link>.
 			</p>
 		</section>
 	);

@@ -19,7 +19,7 @@ export function DeliveryBento({
 	titleId = 'studio-bento-title',
 	heading,
 	lede,
-	trustLine = 'Trusted by teams shipping AI in production—not slide-deck pilots.',
+	trustLine = '',
 	shellClassName = '',
 	sceneVariant = 'studio',
 }: DeliveryBentoProps) {
@@ -45,17 +45,12 @@ export function DeliveryBento({
 							</>
 						);
 
-						const trust = item.wide ? (
-							<div className="cxp-delivery-trust-block">
-								<p className="cxp-delivery-trust">{trustLine}</p>
-								<div className="cxp-delivery-logos" aria-hidden>
-									<span>F</span>
-									<span>H</span>
-									<span>L</span>
-									<span>O</span>
+						const trust =
+							item.wide && trustLine ? (
+								<div className="cxp-delivery-trust-block">
+									<p className="cxp-delivery-trust">{trustLine}</p>
 								</div>
-							</div>
-						) : null;
+							) : null;
 
 						const copy = (
 							<div className="cxp-delivery-copy">

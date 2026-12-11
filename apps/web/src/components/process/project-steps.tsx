@@ -4,15 +4,17 @@ type Step = { title: string; description: string; detail?: string };
 
 export function ProjectSteps({
 	preview = false,
+	landing = false,
 	steps = defaultSteps,
 }: {
 	preview?: boolean;
+	landing?: boolean;
 	steps?: Step[];
 }) {
 	return (
 		<section className="section process-section">
-			<span className="edge-label">02 / HOW WE WORK</span>
-			<div className="section-heading">
+			{!landing ? <span className="edge-label">02 / HOW WE WORK</span> : null}
+			<div className={`section-heading${landing ? ' section-heading--stack' : ''}`}>
 				<div>
 					<p className="eyebrow">HOW WE WORK WITH YOU</p>
 					<h2>
@@ -21,11 +23,13 @@ export function ProjectSteps({
 						to software you can use.
 					</h2>
 				</div>
-				<p>
-					We keep you in the loop from the first call
-					<br />
-					through launch and what comes after.
-				</p>
+				{!landing ? (
+					<p>
+						We keep you in the loop from the first call
+						<br />
+						through launch and what comes after.
+					</p>
+				) : null}
 			</div>
 			<ol className="steps">
 				{steps.map((step, i) => (
@@ -37,10 +41,12 @@ export function ProjectSteps({
 					</li>
 				))}
 			</ol>
-			<div className="process-bottom">
-				<span className="tiny-square" />
-				<p>Every business is different. We shape the plan around you.</p>
-			</div>
+			{!landing ? (
+				<div className="process-bottom">
+					<span className="tiny-square" />
+					<p>Every business is different. We shape the plan around you.</p>
+				</div>
+			) : null}
 		</section>
 	);
 }

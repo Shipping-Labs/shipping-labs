@@ -17,7 +17,7 @@ const buildTypes = [
 	'Not sure yet',
 ];
 
-export function InquiryForm() {
+export function InquiryForm({ embedded = false }: { embedded?: boolean }) {
 	const [searchParams] = useSearchParams();
 	const intent = searchParams.get('intent');
 	const presetMessage =
@@ -30,24 +30,8 @@ export function InquiryForm() {
 	const fieldError = (name: string) =>
 		form.fieldErrors[name] ? <span className="field-error">{form.fieldErrors[name]}</span> : null;
 
-	return (
-		<section className="contact-section">
-			<div className="contact-aside">
-				<span className="micro-label">START A CONVERSATION</span>
-				<h2>
-					Tell us what
-					<br />
-					you’re working on.
-				</h2>
-				<p>
-					Share who the product is for, what the first version should do, and your planning band if you have one. NDA on request.
-				</p>
-				<div className="aside-note">
-					<span className="tiny-square" />
-					<p>We reply within one business day. A written estimate typically follows within 48 hours of enough detail.</p>
-				</div>
-			</div>
-			<div className="form-column">
+	const formColumn = (
+			<div className={embedded ? 'home-inquiry-form' : 'form-column'}>
 				{form.isSuccess ? (
 					<div className="success-message" role="status">
 						<Check size={28} />
@@ -175,14 +159,38 @@ export function InquiryForm() {
 						)}
 					</form>
 				)}
-				<p className="contact-alternative">
-					No public phone number. You can also DM{' '}
-					<a href="https://instagram.com/shipping.labs" target="_blank" rel="noreferrer">
-						@shipping.labs
-					</a>{' '}
-					on Instagram.
-				</p>
+				{!embedded ? (
+					<p className="contact-alternative">
+						No public phone number. You can also DM{' '}
+						<a href="https://instagram.com/shipping.labs" target="_blank" rel="noreferrer">
+							@shipping.labs
+						</a>{' '}
+						on Instagram.
+					</p>
+				) : null}
 			</div>
+	);
+
+	if (embedded) return formColumn;
+
+	return (
+		<section className="contact-section">
+			<div className="contact-aside">
+				<span className="micro-label">START A CONVERSATION</span>
+				<h2>
+					Tell us what
+					<br />
+					you’re working on.
+				</h2>
+				<p>
+					Share who the product is for, what the first version should do, and your planning band if you have one. NDA on request.
+				</p>
+				<div className="aside-note">
+					<span className="tiny-square" />
+					<p>We reply within one business day. A written estimate typically follows within 48 hours of enough detail.</p>
+				</div>
+			</div>
+			{formColumn}
 		</section>
 	);
 }
