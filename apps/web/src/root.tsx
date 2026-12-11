@@ -9,6 +9,7 @@ import {
 } from 'react-router';
 import type { Route } from './+types/root';
 import stylesheet from '@/index.css?url';
+import { normalizeCalendlyUrl } from '@/lib/calendly-url.server';
 import { siteOrigin } from '@/lib/site-origin.server';
 import { HorizonsPreviewScripts } from './horizons-preview-scripts';
 import { SiteHeader } from '@/components/site-header';
@@ -39,9 +40,10 @@ export const links: Route.LinksFunction = () => [
  */
 export function loader({ request }: Route.LoaderArgs) {
 	const origin = siteOrigin(request);
+	const calendlySchedulingUrl = normalizeCalendlyUrl(process.env.CALENDLY_SCHEDULING_URL);
 
 	return data(
-		{ origin },
+		{ origin, calendlySchedulingUrl },
 		{ headers: { Link: `<${origin}/sitemap.xml>; rel="sitemap"; type="application/xml"` } },
 	);
 }

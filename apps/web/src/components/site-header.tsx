@@ -5,6 +5,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Brand } from '@/components/brand';
 import { MegaMenuPanel, PANEL_MOTION } from '@/components/mega-menu-panel';
 import { megaMenuGroups, megaMenus, primaryNav, mobileNavLinks } from '@/data/mega-menu';
+import { useAutoHideHeader } from '@/hooks/use-auto-hide-header';
+import { useHeaderCompact } from '@/hooks/use-header-compact';
 import { useDisclosure } from '@/hooks/use-disclosure';
 
 export function SiteHeader() {
@@ -72,6 +74,9 @@ export function SiteHeader() {
 	}, [clearHoverTimers, closeMenus, menu]);
 
 	const menuOpen = Boolean(openMega || openPricing);
+	const menuBlocked = menuOpen || menu.isOpen;
+	const headerAutoHidden = useAutoHideHeader(menuBlocked);
+	const headerCompact = useHeaderCompact();
 
 	return (
 		<>
@@ -91,7 +96,9 @@ export function SiteHeader() {
 			</AnimatePresence>
 
 			<header
-				className={`site-header${menuOpen ? ' site-header--menu-open' : ''}`}
+				className={`site-header${menuOpen ? ' site-header--menu-open' : ''}${
+					headerCompact ? ' site-header--compact' : ''
+				}${headerAutoHidden ? ' site-header--auto-hidden' : ''}`}
 				ref={headerRef}
 			>
 				<div className="header-inner">
