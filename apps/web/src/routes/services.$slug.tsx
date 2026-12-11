@@ -6,6 +6,8 @@ import { serviceBySlug, socialImageSafe } from '@/data/catalog-routes';
 import { DetailView } from '@/components/catalog/detail-view';
 import { AiDevelopmentExperience } from '@/components/catalog-experience/ai-development-page';
 import { DesignServiceExperience } from '@/components/catalog-experience/design-service-experience';
+import { ChatbotServiceExperience } from '@/components/catalog-experience/chatbot-service-experience';
+import { LegacyModernizationExperience } from '@/components/catalog-experience/legacy/legacy-modernization-experience';
 import { GenericServiceExperience } from '@/components/catalog-experience/generic-service-experience';
 import {
 	AI_AUTOMATION_STUDIO_SLUG,
@@ -19,6 +21,8 @@ import {
 } from '@/data/catalog/flagships/get-service-experience';
 
 const LEGACY_AI_DEVELOPMENT_SLUG = 'ai-development';
+const LEGACY_SOFTWARE_MODERNIZATION_SLUG = 'legacy-software-modernization';
+const LEGACY_MODERNIZATION_SLUG = 'legacy-modernization';
 
 function isAiAutomationStudio(slug: string) {
 	return slug === AI_AUTOMATION_STUDIO_SLUG;
@@ -84,6 +88,9 @@ export function loader({ params }: Route.LoaderArgs) {
 	if (slug === LEGACY_AI_DEVELOPMENT_SLUG) {
 		throw redirect(`/services/${AI_AUTOMATION_STUDIO_SLUG}`, 301);
 	}
+	if (slug === LEGACY_SOFTWARE_MODERNIZATION_SLUG) {
+		throw redirect(`/services/${LEGACY_MODERNIZATION_SLUG}`, 301);
+	}
 	const page = serviceBySlug[slug];
 	if (!page) throw data('Not Found', { status: 404 });
 	const experience =
@@ -102,6 +109,12 @@ export default function ServiceDetailPage({ loaderData }: Route.ComponentProps) 
 	}
 	if (experience?.variant === 'design' && designExperience) {
 		return <DesignServiceExperience config={experience} design={designExperience} />;
+	}
+	if (experience?.slug === 'ai-chatbot-development') {
+		return <ChatbotServiceExperience config={experience} />;
+	}
+	if (experience?.slug === 'legacy-modernization') {
+		return <LegacyModernizationExperience config={experience} />;
 	}
 	if (experience) {
 		return <GenericServiceExperience config={experience} />;

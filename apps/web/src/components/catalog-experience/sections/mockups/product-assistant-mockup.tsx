@@ -52,6 +52,16 @@ const scenarioAccents: Record<AssistantScenarioId, string> = {
 	onboarding: '#7ee8c7',
 	product: '#9ec5ff',
 	billing: '#ffb87a',
+	'chatbot-knowledge': '#22D3EE',
+};
+
+export type ProductAssistantMockupProps = {
+	/** Full problem panel + scenario tabs (AI studio). */
+	variant?: 'panel' | 'embed';
+	scenarioId?: AssistantScenarioId;
+	assistantTitle?: string;
+	assistantSub?: string;
+	composerPlaceholder?: string;
 };
 
 function TypingDots({ label }: { label?: string }) {
@@ -88,13 +98,22 @@ function seedMessages(script: ConversationBeat[], reduced: boolean): RenderedMes
 	return out;
 }
 
-export function ProductAssistantMockup() {
+export function ProductAssistantMockup({
+	variant = 'panel',
+	scenarioId: lockedScenarioId = 'onboarding',
+	assistantTitle,
+	assistantSub,
+	composerPlaceholder,
+}: ProductAssistantMockupProps = {}) {
 	const reduced = useReducedMotion();
-	const [scenarioId, setScenarioId] = useState<AssistantScenarioId>('onboarding');
+	const embed = variant === 'embed';
+	const [scenarioId, setScenarioId] = useState<AssistantScenarioId>(lockedScenarioId);
 	const [beatIndex, setBeatIndex] = useState(0);
 	const [stage, setStage] = useState<RunnerStage>(reduced ? 'done' : 'pause');
+	const initialScenario =
+		productAssistantScenarios.find(s => s.id === lockedScenarioId) ?? productAssistantScenarios[0];
 	const [messages, setMessages] = useState<RenderedMessage[]>(() =>
-		seedMessages(productAssistantScenarios[0].script, Boolean(reduced)),
+		seedMessages(initialScenario.script, Boolean(reduced)),
 	);
 	const [pendingChipPick, setPendingChipPick] = useState<string | null>(null);
 	const [composerDraft, setComposerDraft] = useState('');
@@ -228,9 +247,13 @@ export function ProductAssistantMockup() {
 			go(advanceBeat, MS_SOURCES);
 		} else if (stage === 'hold') {
 			go(() => {
-				const idx = productAssistantScenarios.findIndex(s => s.id === scenarioId);
-				const nextId = productAssistantScenarios[(idx + 1) % productAssistantScenarios.length].id;
-				resetScenario(nextId);
+				if (embed) {
+					resetScenario(scenarioId);
+				} else {
+					const idx = productAssistantScenarios.findIndex(s => s.id === scenarioId);
+					const nextId = productAssistantScenarios[(idx + 1) % productAssistantScenarios.length].id;
+					resetScenario(nextId);
+				}
 			}, MS_HOLD);
 		}
 
@@ -249,6 +272,7 @@ export function ProductAssistantMockup() {
 		markLastBotPicked,
 		pendingChipPick,
 		resetScenario,
+		embed,
 	]);
 
 	const isTypingInComposer = stage === 'user-type';
@@ -316,22 +340,17 @@ export function ProductAssistantMockup() {
 
 	const lastBotWithChips = [...messages].reverse().find(m => m.role === 'bot' && m.quickReplies?.length);
 
-	return (
-		<ProblemPanelLayout
-			summary={
-				<>
-					A{' '}
-					<span className="cxp-problem-hl cxp-problem-hl--accent">chat assistant</span> on your site and
-					in your product pulls answers from{' '}
-					<span className="cxp-problem-hl">your guides and policies</span>—faster onboarding, fewer
-					repeat emails, and sources your team can check.
-				</>
-			}
+	const botTitle = assistantTitle ?? 'Your product assistant';
+	const botSub = assistantSub ?? scenario.sessionTitle;
+	const placeholder =
+		composerPlaceholder ?? 'Ask about setup, plans, or billing…';
+
+	const assistantShell = (
+		<div
+			className={`cxp-demo-surface cxp-demo-assistant${stage === 'hold' || stage === 'done' ? ' is-replied' : ''}${embed ? ' cxp-demo-assistant--embed' : ''}`}
+			style={{ '--cxp-tab-accent': accent } as CSSProperties}
 		>
-			<div
-				className={`cxp-demo-surface cxp-demo-assistant${stage === 'hold' || stage === 'done' ? ' is-replied' : ''}`}
-				style={{ '--cxp-tab-accent': accent } as CSSProperties}
-			>
+			{!embed ? (
 				<nav className="cxp-assistant-modes" aria-label="Example conversations">
 					{productAssistantScenarios.map(s => {
 						const on = s.id === scenarioId;
@@ -348,18 +367,19 @@ export function ProductAssistantMockup() {
 						);
 					})}
 				</nav>
+			) : null}
 
-				<div className="cxp-chat-shell">
-					<header className="cxp-chat-head">
-						<div className="cxp-chat-head-main">
-							<span className="cxp-chat-bot-avatar" aria-hidden>
-								<Bot size={18} strokeWidth={1.5} />
-							</span>
-							<div>
-								<p className="cxp-chat-bot-name">Your product assistant</p>
-								<p className="cxp-chat-bot-sub">{scenario.sessionTitle}</p>
-							</div>
+			<div className="cxp-chat-shell">
+				<header className="cxp-chat-head">
+					<div className="cxp-chat-head-main">
+						<span className="cxp-chat-bot-avatar" aria-hidden>
+							<Bot size={18} strokeWidth={1.5} />
+						</span>
+						<div>
+							<p className="cxp-chat-bot-name">{botTitle}</p>
+							<p className="cxp-chat-bot-sub">{botSub}</p>
 						</div>
+					</div>
 						<span
 							className={`cxp-chat-head-status${
 								showBotThinking ? ' is-busy' : stage === 'hold' || stage === 'done' ? ' is-ok' : ''
@@ -484,13 +504,32 @@ export function ProductAssistantMockup() {
 									{isTypingInComposer ? <span className="cxp-chat-composer-caret" /> : null}
 								</>
 							) : (
-								'Ask about setup, plans, or billing…'
+								placeholder
 							)}
 						</span>
 						<span className={`cxp-chat-send${composerDraft ? ' is-ready' : ''}`}>Send</span>
 					</div>
 				</div>
 			</div>
+	);
+
+	if (embed) {
+		return <div className="cxp-demo-assistant-embed">{assistantShell}</div>;
+	}
+
+	return (
+		<ProblemPanelLayout
+			summary={
+				<>
+					A{' '}
+					<span className="cxp-problem-hl cxp-problem-hl--accent">chat assistant</span> on your site and
+					in your product pulls answers from{' '}
+					<span className="cxp-problem-hl">your guides and policies</span>—faster onboarding, fewer
+					repeat emails, and sources your team can check.
+				</>
+			}
+		>
+			{assistantShell}
 		</ProblemPanelLayout>
 	);
 }

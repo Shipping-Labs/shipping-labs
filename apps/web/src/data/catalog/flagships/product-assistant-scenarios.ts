@@ -1,4 +1,4 @@
-export type AssistantScenarioId = 'onboarding' | 'product' | 'billing';
+export type AssistantScenarioId = 'onboarding' | 'product' | 'billing' | 'chatbot-knowledge';
 
 export type DocSource = { label: string; detail?: string };
 
@@ -105,6 +105,24 @@ export const productAssistantScenarios: AssistantScenario[] = [
 					{ label: 'Invoice #8842', detail: 'Usage summary' },
 				],
 				footnote: 'Deflects repeat questions before they become support tickets.',
+			},
+		],
+	},
+	{
+		id: 'chatbot-knowledge',
+		label: 'Policy Q&A',
+		tabHint: 'Grounded answers',
+		sessionTitle: 'Grounded on your docs',
+		userName: 'Alex',
+		userInitials: 'A',
+		script: [
+			{ role: 'user', text: 'What’s our refund window for annual plans?' },
+			{
+				role: 'bot',
+				text: 'Annual plans are refundable within 14 days of purchase if usage stayed under the fair-use threshold—see Billing Policy v3.',
+				fromDocs: true,
+				sources: [{ label: 'Internal billing policy', detail: 'Updated Oct 2025' }],
+				footnote: 'Low-confidence questions escalate to your team with the thread attached.',
 			},
 		],
 	},

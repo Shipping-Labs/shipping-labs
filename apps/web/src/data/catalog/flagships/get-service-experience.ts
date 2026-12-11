@@ -7,6 +7,11 @@ import {
 	MVP_JOURNEY_STEPS,
 } from '@/data/catalog/flagships/chatbot-mvp-flagship';
 import {
+	LEGACY_DELIVERY_BENTO,
+	LEGACY_FAQS,
+	LEGACY_JOURNEY_STEPS,
+} from '@/data/catalog/flagships/legacy-modernization-data';
+import {
 	DESIGN_EXPERIENCE_BY_SLUG,
 	DESIGN_SERVICE_SLUGS,
 } from '@/data/catalog/flagships/design-experience-data';
@@ -48,9 +53,17 @@ export function getServiceExperience(page: CatalogPage): ServiceExperienceConfig
 	const isDesign = DESIGN_SERVICE_SLUGS.has(page.slug);
 	const isChatbot = page.slug === 'ai-chatbot-development';
 	const isMvp = page.slug === 'mvp-development';
+	const isLegacy = page.slug === 'legacy-modernization';
 
 	const journey =
-		isChatbot
+		isLegacy
+			? {
+					eyebrow: 'MODERNIZATION PROCESS',
+					h2: 'From legacy reality to software your team can run',
+					lede: 'Six phases with written deliverables—assessment, roadmap, incremental build, data validation, and cutover.',
+					steps: LEGACY_JOURNEY_STEPS,
+				}
+			: isChatbot
 			? {
 					eyebrow: 'FROM BOT DESIGN TO LIVE',
 					h2: 'How we ship chatbots',
@@ -76,9 +89,15 @@ export function getServiceExperience(page: CatalogPage): ServiceExperienceConfig
 		problemsH2: copy.problemsH2,
 		problems: copy.problems,
 		journey,
-		deliveryBento: isChatbot ? CHATBOT_DELIVERY_BENTO : isMvp ? MVP_DELIVERY_BENTO : template.deliveryBento,
+		deliveryBento: isLegacy
+			? LEGACY_DELIVERY_BENTO
+			: isChatbot
+				? CHATBOT_DELIVERY_BENTO
+				: isMvp
+					? MVP_DELIVERY_BENTO
+					: template.deliveryBento,
 		readiness: template.readiness,
-		faqs: copy.faqs,
+		faqs: isLegacy ? LEGACY_FAQS : copy.faqs,
 		whereNext: whereNextForPage(page),
 		finalCta: template.finalCta,
 	};

@@ -272,16 +272,16 @@ export const DESIGN_ENG_CLUSTER_COPY: Record<string, ServiceSlugCopy> = {
 	'legacy-modernization': {
 		meta: {
 			navTitle: 'Legacy Software Modernization',
-			seoTitle: 'Legacy Software Modernization | Shipping Labs',
+			seoTitle: 'Legacy Software Modernization Services | Shipping Labs',
 			metaDescription:
-				'Modernise legacy software in stages — audit, a reversible cutover plan, and a first slice that cuts risk instead of betting on a big-bang rewrite.',
+				'Modernize legacy software with application upgrades, database migration, and phased reengineering—practical steps without a reckless big-bang rewrite.',
 		},
 		hero: {
-			eyebrow: 'LEGACY MODERNIZATION',
-			h1: 'Modernise a legacy system without a reckless rewrite.',
+			eyebrow: 'REIMAGINE LEGACY SYSTEMS',
+			h1: 'Legacy software shouldn\'t hold your business back.',
 			lede:
-				'We audit what still earns its keep, ring-fence the risky parts, and replace or wrap them in slices you can roll back if the floor moves.',
-			sub: 'Tell us what breaks every month and what you are afraid to touch. That is where we start.',
+				'Your business has evolved. Your software should too. When critical systems can no longer stand still, we combine system understanding, engineering depth, and AI-assisted modernization to refactor, retire debt, or rebuild—without betting the company on a reckless rewrite.',
+			sub: 'Desktop tools, unsupported stacks, or apps only a few people understand—we modernize toward secure, scalable software while keeping the operations that depend on it running.',
 		},
 		problemsEyebrow: 'LEGACY RISK',
 		problemsH2: 'What old systems cost operations every week',
