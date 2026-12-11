@@ -99,11 +99,21 @@ export function MegaMenuPanel({
 									<ul className="mega-column-links">
 										{group.links.map(link => {
 											const Icon = megaMenuIcon(link.to);
+											const withHint = Boolean(link.hint);
 											return (
-												<li key={link.to}>
-													<Link to={link.to} onClick={onNavigate}>
-														<Icon size={15} strokeWidth={1.75} aria-hidden />
-														<span>{link.label}</span>
+												<li key={`${link.to}-${link.label}`}>
+													<Link
+														to={link.to}
+														onClick={onNavigate}
+														className={withHint ? 'mega-column-link--hint' : undefined}
+													>
+														<Icon size={14} strokeWidth={1.75} aria-hidden />
+														<span className="mega-column-link-body">
+															<span className="mega-column-link-title">{link.label}</span>
+															{link.hint ? (
+																<span className="mega-column-link-hint">{link.hint}</span>
+															) : null}
+														</span>
 													</Link>
 												</li>
 											);
@@ -116,18 +126,33 @@ export function MegaMenuPanel({
 
 					{menu.aside ? (
 						<aside className="mega-aside" aria-label={`${label} shortcuts`}>
-							{menu.aside.map(card => (
-								<Link
-									key={card.to + card.title}
-									className={`mega-aside-card${card.tone === 'cta' ? ' mega-aside-card--cta' : ''}`}
-									to={card.to}
-									onClick={onNavigate}
-								>
-									<strong>{card.title}</strong>
-									<p>{card.description}</p>
-									{card.tone === 'cta' ? <ArrowUpRight size={18} className="mega-aside-arrow" /> : null}
-								</Link>
-							))}
+							{menu.aside.map(card => {
+								const isCta = card.tone === 'cta';
+								const blurb = isCta ? card.description : card.description || menu.viewAllHint || '';
+								return (
+									<Link
+										key={card.to + card.title}
+										className={`mega-aside-card${isCta ? ' mega-aside-card--cta' : ''}`}
+										to={card.to}
+										onClick={onNavigate}
+									>
+										{isCta ? (
+											<>
+												<span className="mega-aside-card-head">
+													<strong>{card.title}</strong>
+													<ArrowUpRight size={17} strokeWidth={2} className="mega-aside-arrow" aria-hidden />
+												</span>
+												{blurb ? <p>{blurb}</p> : null}
+											</>
+										) : (
+											<>
+												<strong>{card.title}</strong>
+												{blurb ? <p>{blurb}</p> : null}
+											</>
+										)}
+									</Link>
+								);
+							})}
 						</aside>
 					) : null}
 				</div>

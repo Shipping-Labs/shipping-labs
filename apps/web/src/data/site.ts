@@ -28,32 +28,32 @@ export const services = [
 	{
 		number: '01',
 		title: 'AI & data',
-		description: 'AI agents, generative AI, chatbots and data solutions designed around useful business workflows.',
-		tag: 'AI AGENTS / GENERATIVE AI / DATA',
+		description: 'Chatbots, smart search, and reports that use your data — set up for jobs your staff do every day.',
+		tag: 'AI & CHATBOTS / YOUR DATA',
 	},
 	{
 		number: '02',
 		title: 'Web & mobile',
-		description: 'Websites, web applications and mobile experiences for customers and internal teams.',
-		tag: 'WEBSITES / WEB APPS / MOBILE',
+		description: 'Customer-facing sites and apps, plus tools your team uses on the web or on their phone.',
+		tag: 'WEBSITES / APPS / PHONES',
 	},
 	{
 		number: '03',
-		title: 'Software engineering',
-		description: 'Custom software, SaaS platforms and early product versions built around your requirements.',
-		tag: 'CUSTOM SOFTWARE / SAAS / MVP',
+		title: 'Custom software',
+		description: 'Programs and online tools built for your business — including a first version you can try with real users.',
+		tag: 'CUSTOM SOFTWARE / ONLINE TOOLS',
 	},
 	{
 		number: '04',
 		title: 'Design & experience',
-		description: 'Product design, interfaces and prototypes that bring clarity to complex workflows.',
+		description: 'Clear screens and clickable prototypes so everyone agrees before you spend on build.',
 		tag: 'PRODUCT DESIGN / UI / UX',
 	},
 	{
 		number: '05',
-		title: 'Cloud & modernization',
-		description: 'Cloud infrastructure, application modernization and migration for evolving systems.',
-		tag: 'CLOUD / DEVOPS / MIGRATION',
+		title: 'Cloud & updates',
+		description: 'Move apps to the cloud or refresh older systems so they are faster, safer, and easier to run.',
+		tag: 'CLOUD / MOVE & UPDATE',
 	},
 	{
 		number: '06',
@@ -82,10 +82,10 @@ export const services = [
 ];
 
 export const steps = [
-	{ title: 'Discover', description: 'Talk through your goals, users and the challenge you want to solve.', detail: 'We discuss the context, requirements and constraints.' },
-	{ title: 'Design', description: 'Shape the experience and decide how the solution should work.', detail: 'The approach can include flows, interfaces and prototypes.' },
-	{ title: 'Build & test', description: 'Develop the solution and test the key journeys.', detail: 'The work is shaped around the needs of the project.' },
-	{ title: 'Launch & evolve', description: 'Prepare for launch and discuss what comes next.', detail: 'Further improvements and support can be discussed as your needs change.' },
+	{ title: 'Discover', description: 'We listen to your goals, who will use it, and what problem you want fixed.', detail: 'We discuss the context, requirements and constraints.' },
+	{ title: 'Design', description: 'We sketch how it should look and work before we write code.', detail: 'The approach can include flows, interfaces and prototypes.' },
+	{ title: 'Build & check', description: 'We build it and walk through the main tasks to make sure they work.', detail: 'The work is shaped around the needs of the project.' },
+	{ title: 'Launch & improve', description: 'We help you go live and plan updates as you learn from real users.', detail: 'Further improvements and support can be discussed as your needs change.' },
 ];
 
 export const studioBeliefs = [

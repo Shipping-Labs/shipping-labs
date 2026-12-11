@@ -1,4 +1,5 @@
 import type { CatalogFaq, CatalogPage } from '@/data/catalog';
+import { liveIndustryPaths, liveServicePaths } from '@/data/catalog';
 
 export const CATALOG_IMPORT_SOURCE = 'nexzem-import';
 export const CATALOG_ORIGINAL_SOURCE = 'shipping-labs-original';
@@ -7,7 +8,13 @@ export function isImportedCatalogContent(page: { contentSource?: string }): bool
 	return page.contentSource === CATALOG_IMPORT_SOURCE;
 }
 
-export function catalogDetailNoindex(page: { contentSource?: string }): boolean {
+export function catalogDetailNoindex(page: {
+	contentSource?: string;
+	kind?: string;
+	path?: string;
+}): boolean {
+	if (page.kind === 'service' && page.path && !liveServicePaths().has(page.path)) return true;
+	if (page.kind === 'industry' && page.path && !liveIndustryPaths().has(page.path)) return true;
 	return isImportedCatalogContent(page);
 }
 

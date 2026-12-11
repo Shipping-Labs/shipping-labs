@@ -27,7 +27,7 @@ export default function ServicesPage() {
 		<CatalogIndexPage
 			label="SERVICES"
 			title="Software, AI and product development — from first version to launch."
-			description="The product you need, defined in writing before development. Browse ten service clusters, then book a consultation for a written scope."
+			description="The product you need, defined in writing before development. Browse our service clusters, then book a consultation for a written scope."
 			groups={indexes.serviceClusters.map(cluster => ({
 				label: cluster.label,
 				anchor: cluster.anchor,

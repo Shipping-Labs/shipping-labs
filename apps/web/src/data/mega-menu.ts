@@ -7,7 +7,17 @@ import {
 	technologies,
 } from '@/data/catalog';
 
-export type MegaLink = { label: string; to: string };
+export type MegaLink = { label: string; to: string; hint?: string };
+
+/** One short line for mega-menu hover — not full catalog angles. */
+export function shortMegaHint(text: string, maxLen = 86): string {
+	const trimmed = text.replace(/\s+/g, ' ').trim();
+	if (!trimmed) return '';
+	const firstSentence = trimmed.split(/(?<=[.!?])\s+/)[0] ?? trimmed;
+	const candidate = firstSentence.length <= maxLen ? firstSentence : trimmed;
+	if (candidate.length <= maxLen) return candidate;
+	return `${candidate.slice(0, maxLen - 1).trimEnd()}…`;
+}
 export type MegaGroup = { label: string; links: MegaLink[]; hubTo?: string };
 export type MegaAsideCard = {
 	title: string;
@@ -42,7 +52,12 @@ function clusterGroup(cluster: (typeof indexes.serviceClusters)[number]): MegaGr
 	return {
 		label: cluster.label,
 		hubTo: cluster.anchor,
-		links: trimLinks(cluster.items.map(item => ({ label: item.title, to: item.path }))),
+		links: trimLinks(
+			cluster.items.map(item => ({
+				label: item.title,
+				to: item.path,
+			})),
+		),
 	};
 }
 
@@ -56,6 +71,20 @@ const ENGAGEMENT_SLUGS = new Set([
 
 const serviceClusters = indexes.serviceClusters.map(clusterGroup);
 
+function indexClusterGroup(cluster: (typeof indexes.industryClusters)[number]): MegaGroup {
+	return {
+		label: cluster.label,
+		hubTo: '/industries',
+		links: cluster.items.map(item => ({
+			label: item.title,
+			to: item.path,
+			hint: shortMegaHint(item.angle),
+		})),
+	};
+}
+
+const industryClusters = indexes.industryClusters.map(indexClusterGroup);
+
 const allMegaMenus: MegaMenu[] = [
 	{
 		id: 'services',
@@ -66,17 +95,12 @@ const allMegaMenus: MegaMenu[] = [
 			[serviceClusters[0]!, serviceClusters[1]!],
 			[serviceClusters[2]!, serviceClusters[3]!],
 			[serviceClusters[4]!, serviceClusters[5]!],
-			[
-				serviceClusters[6]!,
-				serviceClusters[7]!,
-				serviceClusters[8]!,
-				serviceClusters[9]!,
-			],
+			[serviceClusters[6]!, serviceClusters[7]!, serviceClusters[8]!],
 		],
 		aside: [
 			{
 				title: 'View all services',
-				description: 'Every service page, grouped on one index.',
+				description: 'Take a look at all our services.',
 				to: '/services',
 				tone: 'cta',
 			},
@@ -87,64 +111,11 @@ const allMegaMenus: MegaMenu[] = [
 		label: 'Industries',
 		to: '/industries',
 		viewAllHint: 'Sector pages with examples and internal links',
-		columns: [
-			[
-				{
-					label: 'Core industries',
-					hubTo: '/industries',
-					links: trimLinks(
-						byPaths(
-							[
-								'/industries/healthcare',
-								'/industries/fintech',
-								'/industries/banking-financial-services',
-								'/industries/insurance',
-								'/industries/retail-ecommerce',
-								'/industries/education',
-								'/industries/logistics-supply-chain',
-								'/industries/real-estate',
-								'/industries/travel-hospitality',
-								'/industries/restaurants-food',
-								'/industries/manufacturing',
-							],
-							industries,
-						),
-					),
-				},
-			],
-			[
-				{
-					label: 'Growth sectors',
-					hubTo: '/industries',
-					links: trimLinks(
-						byPaths(
-							[
-								'/industries/automotive',
-								'/industries/electric-vehicles',
-								'/industries/media-entertainment',
-								'/industries/energy-utilities',
-								'/industries/agriculture',
-								'/industries/fitness-wellness',
-								'/industries/on-demand-services',
-								'/industries/social-networking',
-								'/industries/saas',
-								'/industries/fmcg',
-								'/industries/construction',
-								'/industries/consumer-electronics',
-								'/industries/government-public-sector',
-								'/industries/telemedicine',
-								'/industries/healthcare-software',
-							],
-							industries,
-						),
-					),
-				},
-			],
-		],
+		columns: [[industryClusters[0]!], [industryClusters[1]!]],
 		aside: [
 			{
 				title: 'View all industries',
-				description: 'Every industry page on one index.',
+				description: 'Take a look at all our industries.',
 				to: '/industries',
 				tone: 'cta',
 			},

@@ -5,89 +5,67 @@
       "anchor": "/services#ai-and-data",
       "items": [
         {
-          "title": "AI Development",
-          "path": "/services/ai-development",
-          "angle": "Build AI features and systems that sit inside a real product, with a measured job to do and a cost you can live with."
-        },
-        {
-          "title": "Generative AI Development",
-          "path": "/services/generative-ai-development",
-          "angle": "Text, image and document generation wired into a workflow, with guardrails, evaluation and a clear cost per request."
-        },
-        {
-          "title": "Custom AI Agent Development",
-          "path": "/services/ai-agent-development",
-          "angle": "Agents that use the client’s systems, follow the client’s rules, and leave a log of every step — not an open-ended chatbot."
+          "title": "AI & Automation Studio",
+          "path": "/services/ai-automation-studio",
+          "angle": "Custom AI and workflow automation on your data\u2014from prototype to production, with ops your team can run."
         },
         {
           "title": "AI Chatbot Development",
           "path": "/services/ai-chatbot-development",
           "angle": "Bots for websites, apps and WhatsApp that answer from approved content, hand off to a person, and record what happened."
+        }
+      ]
+    },
+    {
+      "label": "Design and Experience",
+      "anchor": "/services#design-and-experience",
+      "items": [
+        {
+          "title": "UI/UX Design",
+          "path": "/services/ui-ux-design",
+          "angle": "Research, structure, visual design and a Figma system that engineering can actually build from."
         },
         {
-          "title": "LLM Development",
-          "path": "/services/llm-development",
-          "angle": "Application work around large language models: retrieval, tools, evaluation, routing and the product experience that makes them usable."
+          "title": "Product Design and Prototyping",
+          "path": "/services/product-design-prototyping",
+          "angle": "Interactive prototypes for tests, investor conversations and a tighter estimate \u2014 close enough to the real product to learn from."
         },
         {
-          "title": "RAG Development",
-          "path": "/services/rag-development",
-          "angle": "Retrieval-augmented generation that respects access control, cites sources, and is measured against a real accuracy bar."
+          "title": "Customer Experience (CX) Design",
+          "path": "/services/customer-experience-design",
+          "angle": "Map and improve the path across web, app, email and support so the product feels like one company."
         },
         {
-          "title": "AI Consulting",
-          "path": "/services/ai-consulting",
-          "angle": "Choose the right use cases, check the data, and leave with a written plan and a recommended first build — not a slide deck for its own sake."
+          "title": "Branding and Logo Design",
+          "path": "/services/branding-logo-design",
+          "angle": "Name support if needed, logo, colour, type, and simple product and launch applications."
+        }
+      ]
+    },
+    {
+      "label": "Modernization",
+      "anchor": "/services#modernization",
+      "items": [
+        {
+          "title": "Legacy software modernisation",
+          "path": "/services/legacy-modernization",
+          "angle": "Understand the current system, ring-fence what is valuable, and replace or wrap it in stages with a cutover you can reverse if needed."
+        }
+      ]
+    },
+    {
+      "label": "ERP and CRM",
+      "anchor": "/services#erp-and-crm",
+      "items": [
+        {
+          "title": "ERP Solutions",
+          "path": "/services/erp-solutions",
+          "angle": "Selection support, implementation, integration and the custom surfaces an off-the-shelf ERP will not give you."
         },
         {
-          "title": "AI Integration",
-          "path": "/services/ai-integration",
-          "angle": "Wire LLMs, prediction or automation into an existing CRM, ERP, app or workflow, with a clear interface and a rollback plan."
-        },
-        {
-          "title": "Machine Learning Development",
-          "path": "/services/machine-learning-development",
-          "angle": "Prediction, ranking and classification work with a defined metric, a path to production, and a plan for drift."
-        },
-        {
-          "title": "NLP Development",
-          "path": "/services/nlp-development",
-          "angle": "Classification, entity extraction, sentiment, search and speech features for English and, where needed, Indian languages."
-        },
-        {
-          "title": "Computer Vision Development",
-          "path": "/services/computer-vision-development",
-          "angle": "Image and video features — inspection, document capture, recognition, or in-app camera flows — with a measured error rate."
-        },
-        {
-          "title": "Data Analytics",
-          "path": "/services/data-analytics",
-          "angle": "Event and business data turned into trusted metrics, dashboards and the habit of using them in product decisions."
-        },
-        {
-          "title": "Big Data Solutions",
-          "path": "/services/big-data-solutions",
-          "angle": "Data lakes, streaming and lakehouse work on AWS, Azure or GCP, sized to the problem — not a platform for its own sake."
-        },
-        {
-          "title": "Business Intelligence",
-          "path": "/services/business-intelligence",
-          "angle": "Power BI, Tableau, Looker or a lighter stack — with agreed definitions, not a graveyard of unused dashboards."
-        },
-        {
-          "title": "Data Engineering",
-          "path": "/services/data-engineering",
-          "angle": "Ingestion, transformation and testing for the data your product and your reports depend on."
-        },
-        {
-          "title": "MLOps Services",
-          "path": "/services/mlops-services",
-          "angle": "The path from a notebook to versioned models, monitored inference, and a rollback you would actually use."
-        },
-        {
-          "title": "Web Scraping and Data Extraction",
-          "path": "/services/web-scraping",
-          "angle": "Structured collection from public or permitted sources, with change detection, and a clear word on legality and terms of use."
+          "title": "CRM Solutions",
+          "path": "/services/crm-solutions",
+          "angle": "Custom or tailored CRM systems \u2014 including the option of a system you own \u2014 with the data model, automations and integrations you actually need."
         }
       ]
     },
@@ -108,7 +86,7 @@
         {
           "title": "Web Application Development",
           "path": "/services/web-application-development",
-          "angle": "Authenticated, data-heavy product experiences — dashboards, workflows, customer portals — built to be tested and extended."
+          "angle": "Authenticated, data-heavy product experiences \u2014 dashboards, workflows, customer portals \u2014 built to be tested and extended."
         },
         {
           "title": "Custom Web Development",
@@ -116,80 +94,9 @@
           "angle": "Bespoke web software around a specific process, integration or product idea, scoped so it does not grow into an accidental platform."
         },
         {
-          "title": "Corporate Website Design",
-          "path": "/services/corporate-website-design",
-          "angle": "Positioning, structure and design for a corporate or studio site — not a decoration pass on a weak message."
-        },
-        {
-          "title": "eCommerce Development",
-          "path": "/services/ecommerce-development",
-          "angle": "D2C and retail stores — custom or on a commerce platform — with catalogue, checkout, payments and the operations around them."
-        },
-        {
-          "title": "B2B eCommerce Development",
-          "path": "/services/b2b-ecommerce-development",
-          "angle": "Customer-specific pricing, quotes, bulk ordering, credit terms and ERP sync — not a D2C store with the prices hidden."
-        },
-        {
-          "title": "Marketplace Software Development",
-          "path": "/services/marketplace-development",
-          "angle": "Buyer and seller (or provider) experiences, commissions, split payments, trust and operations — built as a first version you can actually launch."
-        },
-        {
-          "title": "Backend and API Development",
-          "path": "/services/backend-api-development",
-          "angle": "REST or GraphQL APIs, data models, auth and the boring reliability work that stops a product falling over."
-        },
-        {
-          "title": "CMS Development",
-          "path": "/services/cms-development",
-          "angle": "Headless or traditional CMS work, with a content model that matches how the team writes, not a dump of fields."
-        },
-        {
-          "title": "Wearable App Development",
-          "path": "/services/wearable-app-development",
-          "angle": "Apple Watch, Wear OS and Bluetooth-connected experiences that do a few things well, with battery and connectivity in the scope."
-        },
-        {
-          "title": "Mobile App Consulting",
-          "path": "/services/mobile-app-consulting",
-          "angle": "Platform choice, MVP cut, store strategy and risks, written down before a build budget is committed."
-        },
-        {
-          "title": "Website Maintenance and Support",
-          "path": "/services/website-maintenance",
-          "angle": "Updates, security patches, uptime watch, small improvements and a backlog — so the site does not rot after launch."
-        }
-      ]
-    },
-    {
-      "label": "Design and Experience",
-      "anchor": "/services#design-and-experience",
-      "items": [
-        {
-          "title": "UI/UX Design",
-          "path": "/services/ui-ux-design",
-          "angle": "Research, structure, visual design and a Figma system that engineering can actually build from."
-        },
-        {
-          "title": "Product Design and Prototyping",
-          "path": "/services/product-design-prototyping",
-          "angle": "Interactive prototypes for tests, investor conversations and a tighter estimate — close enough to the real product to learn from."
-        },
-        {
-          "title": "Customer Experience (CX) Design",
-          "path": "/services/customer-experience-design",
-          "angle": "Map and improve the path across web, app, email and support so the product feels like one company."
-        },
-        {
-          "title": "Branding and Logo Design",
-          "path": "/services/branding-logo-design",
-          "angle": "Name support if needed, logo, colour, type, and simple product and launch applications."
-        },
-        {
-          "title": "UX Research and Usability Testing",
-          "path": "/services/ux-research",
-          "angle": "Interviews, usability tests and straightforward findings your team can act on in the next sprint."
+          "title": "Landing pages",
+          "path": "/services/website-development",
+          "angle": "Focused campaign and launch pages\u2014fast, measurable, and easy for marketing to extend."
         }
       ]
     },
@@ -215,73 +122,12 @@
         {
           "title": "Proof of Concept (POC)",
           "path": "/services/poc-development",
-          "angle": "A short, time-boxed build to test a technical or product risk — not a disguised MVP."
+          "angle": "A short, time-boxed build to test a technical or product risk \u2014 not a disguised MVP."
         },
         {
           "title": "Product Discovery and Strategy",
           "path": "/services/product-discovery",
           "angle": "Market, user and technical discovery that ends in a scoped first release, a prototype when it helps, and a realistic plan."
-        },
-        {
-          "title": "SaaS Development",
-          "path": "/services/saas-development",
-          "angle": "Tenancy, billing, onboarding, admin, analytics and the operational work of a software business — not a single-tenant app in disguise."
-        },
-        {
-          "title": "Enterprise Software Development",
-          "path": "/services/enterprise-software-development",
-          "angle": "Internal and customer-facing systems with roles, approvals, audit trails and integrations, delivered in phases."
-        },
-        {
-          "title": "Application Maintenance and Support",
-          "path": "/services/application-maintenance-support",
-          "angle": "Monitoring, fixes, dependency updates and a planned backlog of small features, with a clear line between maintenance and a new project."
-        },
-        {
-          "title": "IT Support and Managed Services",
-          "path": "/services/it-support-services",
-          "angle": "Operational support for the applications, environments and tools your team uses day to day — scoped honestly, not a global service desk we cannot staff."
-        },
-        {
-          "title": "Custom Platform Development",
-          "path": "/services/custom-platform-development",
-          "angle": "Shared services, APIs, admin and extension points for a product line — started with one real consumer of the platform, not a speculative framework."
-        },
-        {
-          "title": "Startup Solutions",
-          "path": "/services/startup-solutions",
-          "angle": "Idea shaping, MVP, technical advice, and a build that is ready to show investors and early customers — with a founder still close to the work."
-        }
-      ]
-    },
-    {
-      "label": "Modernization and Transformation",
-      "anchor": "/services#modernization-and-transformation",
-      "items": [
-        {
-          "title": "Digital Transformation",
-          "path": "/services/digital-transformation",
-          "angle": "A staged programme: the processes, the software, and the cutover — industry-aware, and tied to a written first slice."
-        },
-        {
-          "title": "Legacy Software Modernization",
-          "path": "/services/legacy-modernization",
-          "angle": "Understand the current system, ring-fence what is valuable, and replace or wrap it in stages with a cutover you can reverse if needed."
-        },
-        {
-          "title": "Application Modernization",
-          "path": "/services/application-modernization",
-          "angle": "Cloud, containers, APIs, a UI refresh, or a modularisation — chosen because they remove a real constraint, not because they are fashionable."
-        },
-        {
-          "title": "ERP Modernization",
-          "path": "/services/erp-modernization",
-          "angle": "Re-implement, integrate or wrap an ERP so people stop fighting the system and keeping shadow spreadsheets."
-        },
-        {
-          "title": "Platform Migration",
-          "path": "/services/platform-migration",
-          "angle": "Migrations off ageing frameworks, hosting or commerce stacks, planned around data, cutover and a rollback."
         }
       ]
     },
@@ -297,73 +143,17 @@
         {
           "title": "SEO Services",
           "path": "/services/seo-services",
-          "angle": "Technical foundations, information architecture and useful pages — not a promise of number-one rankings."
+          "angle": "Technical foundations, information architecture and useful pages \u2014 not a promise of number-one rankings."
         },
         {
           "title": "Social Media Marketing",
           "path": "/services/social-media-marketing",
-          "angle": "A practical presence on the networks that matter to the audience — often LinkedIn, Instagram, and others you choose on purpose."
-        },
-        {
-          "title": "PPC and Paid Ads",
-          "path": "/services/ppc-management",
-          "angle": "Google, Meta and LinkedIn campaigns set up with tracking, a landing path, and a weekly look at what to stop."
+          "angle": "A practical presence on the networks that matter to the audience \u2014 often LinkedIn, Instagram, and others you choose on purpose."
         },
         {
           "title": "Content Marketing",
           "path": "/services/content-marketing",
-          "angle": "Useful pages, emails and explainers tied to search intent and the sales path — not a blog we have agreed not to build on this website, and not content for its own sake."
-        },
-        {
-          "title": "Technology Consulting",
-          "path": "/services/technology-consulting",
-          "angle": "Architecture reviews, stack choices, roadmaps and vendor selection — and fractional technical leadership when a founder needs it."
-        }
-      ]
-    },
-    {
-      "label": "Enterprise and Automation",
-      "anchor": "/services#enterprise-and-automation",
-      "items": [
-        {
-          "title": "Salesforce Solutions",
-          "path": "/services/salesforce-services",
-          "angle": "Sales Cloud, Service Cloud, automation, integrations and data migration — scoped to a real process, not a pile of unused objects."
-        },
-        {
-          "title": "RPA",
-          "path": "/services/rpa-automation",
-          "angle": "Attended or unattended automation with UiPath, Power Automate or Python — when an API is not available and the process is stable enough to automate."
-        },
-        {
-          "title": "ERP Solutions",
-          "path": "/services/erp-solutions",
-          "angle": "Selection support, implementation, integration and the custom surfaces an off-the-shelf ERP will not give you."
-        },
-        {
-          "title": "CRM Solutions",
-          "path": "/services/crm-solutions",
-          "angle": "Custom or tailored CRM systems — including the option of a system you own — with the data model, automations and integrations you actually need."
-        },
-        {
-          "title": "Microsoft Dynamics 365",
-          "path": "/services/microsoft-dynamics-365",
-          "angle": "Implementation, customisation and integration of Dynamics 365, with an honest scope and a training plan."
-        },
-        {
-          "title": "Advanced Inventory Management",
-          "path": "/services/advanced-inventory-management",
-          "angle": "Stock, batches, warehouses, barcoding or RFID, forecasting and marketplace or store sync — in a system operators will use."
-        },
-        {
-          "title": "Business Process Automation",
-          "path": "/services/business-process-automation",
-          "angle": "Redesign and automate a process across tools — approvals, handoffs, records — so work moves without being chased."
-        },
-        {
-          "title": "Workflow Automation",
-          "path": "/services/workflow-automation",
-          "angle": "Reliable automations between the apps you already use, with error handling and documentation, and a recommendation when a workflow tool is no longer enough."
+          "angle": "Useful pages, emails and explainers tied to search intent and the sales path \u2014 not a blog we have agreed not to build on this website, and not content for its own sake."
         }
       ]
     },
@@ -374,7 +164,7 @@
         {
           "title": "Cloud Services",
           "path": "/services/cloud-services",
-          "angle": "AWS, Azure or Google Cloud architecture, delivery and a handover your team can operate — including cost and access from the start."
+          "angle": "AWS, Azure or Google Cloud architecture, delivery and a handover your team can operate \u2014 including cost and access from the start."
         },
         {
           "title": "Cloud Migration",
@@ -384,37 +174,7 @@
         {
           "title": "Cloud Consulting",
           "path": "/services/cloud-consulting",
-          "angle": "Architecture, cost, security and a recommended path — useful before a migration, a large bill, or a new product environment."
-        },
-        {
-          "title": "Managed Cloud Services",
-          "path": "/services/managed-cloud-services",
-          "angle": "Ongoing operation of environments: patches, access, backups, alerts and a monthly look at cost and risk — scoped to what we can staff honestly."
-        },
-        {
-          "title": "Cloud Cost Optimization",
-          "path": "/services/cloud-cost-optimization",
-          "angle": "Find the waste, keep what the product needs, and leave you with budgets, alerts and a habit of review."
-        },
-        {
-          "title": "DevOps Consulting",
-          "path": "/services/devops-consulting",
-          "angle": "A review of how you build, test, release and observe, with a practical set of changes — not a tool shopping list."
-        },
-        {
-          "title": "DevOps Automation",
-          "path": "/services/devops-automation",
-          "angle": "Infrastructure as code, environment provisioning and the glue that removes manual release work."
-        },
-        {
-          "title": "CI/CD Pipeline Services",
-          "path": "/services/ci-cd-services",
-          "angle": "Pipelines that build, test and deploy with quality gates — set up early, not as an afterthought at launch."
-        },
-        {
-          "title": "DevSecOps",
-          "path": "/services/devsecops-services",
-          "angle": "Dependency, secret and SAST/DAST checks wired into delivery, plus a short list of issues that actually get fixed."
+          "angle": "Architecture, cost, security and a recommended path \u2014 useful before a migration, a large bill, or a new product environment."
         }
       ]
     },
@@ -430,7 +190,7 @@
         {
           "title": "Automation Testing",
           "path": "/services/automation-testing",
-          "angle": "The smallest set of reliable UI, API and component tests that catch regressions — Playwright, and other tools when they fit — running on every merge."
+          "angle": "The smallest set of reliable UI, API and component tests that catch regressions \u2014 Playwright, and other tools when they fit \u2014 running on every merge."
         },
         {
           "title": "Performance Testing",
@@ -445,129 +205,157 @@
         {
           "title": "Security Testing",
           "path": "/services/security-testing",
-          "angle": "A scoped assessment of the application — not a scare report — ending in prioritised issues and support to close the important ones."
-        },
-        {
-          "title": "Accessibility Testing",
-          "path": "/services/accessibility-testing",
-          "angle": "A mix of automated checks and real keyboard, screen-reader and contrast work, plus a fix list your designers and engineers can use."
-        },
-        {
-          "title": "Cybersecurity Services",
-          "path": "/services/cybersecurity-services",
-          "angle": "A sensible baseline: access, dependencies, secrets, logging and a plan for incidents — sized to a product team, not a bank SOC we do not pretend to be."
-        },
-        {
-          "title": "VAPT",
-          "path": "/services/vapt-services",
-          "angle": "An agreed scope, a test that respects production, and a report your engineers can work through — with a re-test of the important fixes."
-        },
-        {
-          "title": "Application Security",
-          "path": "/services/application-security",
-          "angle": "Threat modelling, secure review, SAST/DAST and API security work that changes how the product is built."
-        },
-        {
-          "title": "Cloud Security",
-          "path": "/services/cloud-security",
-          "angle": "Identity, network, logging, backups and a baseline that matches how you actually deploy, on AWS, Azure or GCP."
-        },
-        {
-          "title": "Security Operations (SecOps)",
-          "path": "/services/security-operations",
-          "angle": "Alerting, triage and a monthly posture review — sized honestly, with a clear line when a specialist SOC is the better fit."
-        },
-        {
-          "title": "HIPAA Compliance",
-          "path": "/services/hipaa-compliance",
-          "angle": "Design and engineering practices that support a HIPAA programme: access, audit logs, encryption, and a written view of what we handle vs what the client’s covered-entity obligations remain. We are not offering legal certification."
-        },
-        {
-          "title": "GDPR Compliance",
-          "path": "/services/gdpr-compliance",
-          "angle": "Data mapping, lawful-basis notes, rights flows (export, delete), cookies and international transfers — built into the product, with legal review remaining the client’s responsibility."
-        },
-        {
-          "title": "DPDP Act Compliance",
-          "path": "/services/dpdp-compliance",
-          "angle": "Notice, consent, purpose limitation and rights flows designed into the software, with a clear line between engineering help and legal advice."
-        }
-      ]
-    },
-    {
-      "label": "Emerging Tech",
-      "anchor": "/services#emerging-tech",
-      "items": [
-        {
-          "title": "Blockchain Development",
-          "path": "/services/blockchain-development",
-          "angle": "Careful product and technical discovery first. We will say when a database is the better answer. When a chain is justified, we build a focused, well-tested piece of it."
-        },
-        {
-          "title": "Smart Contract Development and Audit",
-          "path": "/services/smart-contract-development",
-          "angle": "Solidity or Rust contracts with tests, a review, and a clear deployment plan. Treat audit as a discipline, and recommend an independent audit before significant value is at risk."
-        },
-        {
-          "title": "dApp Development",
-          "path": "/services/dapp-development",
-          "angle": "The interface, wallet connection, contract integration and the boring failure states (rejected tx, wrong network) that make a dApp usable."
-        },
-        {
-          "title": "DeFi Development",
-          "path": "/services/defi-development",
-          "angle": "Protocols and product features around lending, swapping or on-chain markets, with testing, reviews and an honest word on financial and technical risk. We are not a financial advisor."
-        },
-        {
-          "title": "Crypto Wallet Development",
-          "path": "/services/crypto-wallet-development",
-          "angle": "Custodial or non-custodial wallet features, with key handling, recovery and a product experience that does not hide risk behind jargon."
-        },
-        {
-          "title": "Crypto Exchange Development",
-          "path": "/services/crypto-exchange-development",
-          "angle": "Matching, wallets, KYC hooks and operations for a first regulated-aware slice — with a clear statement that licensing is the client’s responsibility."
-        },
-        {
-          "title": "NFT Marketplace Development",
-          "path": "/services/nft-marketplace-development",
-          "angle": "Minting, listings, royalties and wallet UX, plus moderation, fees and the failure cases. Honest about whether this product should exist."
-        },
-        {
-          "title": "IoT Development",
-          "path": "/services/iot-development",
-          "angle": "Firmware or device integration, connectivity, a backend, and the companion app or dashboard — with a first slice you can trial in the field."
-        },
-        {
-          "title": "AR/VR Development",
-          "path": "/services/ar-vr-development",
-          "angle": "Focused experiences for Quest, Vision Pro, iOS or Android — a short, tested journey, not a vague ‘metaverse presence’."
-        },
-        {
-          "title": "Metaverse Development",
-          "path": "/services/metaverse-development",
-          "angle": "We will challenge a vague ‘we need a metaverse’. When a shared 3D space is justified (training, events, a product configurator), we scope a first experience and build that."
-        },
-        {
-          "title": "Game Development",
-          "path": "/services/game-development",
-          "angle": "A vertical slice, a production plan, and honest talk about content cost. We will not pretend a live-ops studio exists if it does not."
-        },
-        {
-          "title": "Mobile Game Development",
-          "path": "/services/mobile-game-development",
-          "angle": "Unity or similar, a playable slice, store submission, and a clear word on what it takes to operate the game after launch."
+          "angle": "A scoped assessment of the application \u2014 not a scare report \u2014 ending in prioritised issues and support to close the important ones."
         }
       ]
     }
   ],
   "counts": {
-    "services": 100,
-    "industries": 26,
+    "services": 28,
+    "industries": 25,
     "solutions": 17,
     "digitalTransformation": 16,
     "hire": 46,
     "technologies": 32,
     "caseStudies": 0
-  }
+  },
+  "industryClusters": [
+    {
+      "label": "Core industries",
+      "anchor": "/industries#core-industries",
+      "items": [
+        {
+          "title": "Healthcare",
+          "path": "/industries/healthcare",
+          "angle": "Healthcare software development for hospitals, clinics and health startups: patient apps, portals, EHR integration and ABDM-ready builds. Free consultation."
+        },
+        {
+          "title": "FinTech",
+          "path": "/industries/fintech",
+          "angle": "FinTech app development for startups and NBFCs: payments, lending, wallets and wealth platforms with KYC, UPI and bank integrations. Get a consultation."
+        },
+        {
+          "title": "Banking and BFSI",
+          "path": "/industries/banking-financial-services",
+          "angle": "Banking software development for banks, NBFCs and co-operative banks: mobile banking, loan management and core banking integration. Free consultation today."
+        },
+        {
+          "title": "Insurance",
+          "path": "/industries/insurance",
+          "angle": "Insurance software development for insurers, brokers and insurtechs: quote-and-buy portals, claims systems and agent apps. Book a consultation with Shipping Labs."
+        },
+        {
+          "title": "Retail and eCommerce",
+          "path": "/industries/retail-ecommerce",
+          "angle": "eCommerce and retail software development: online stores, D2C apps, marketplace integrations and omnichannel POS that sync stock and orders. Free consultation."
+        },
+        {
+          "title": "Education and eLearning",
+          "path": "/industries/education",
+          "angle": "Education software and eLearning app development for schools, coaching institutes and edtechs: LMS, live classes, exams and fee apps. Get a consultation."
+        },
+        {
+          "title": "Logistics and Supply Chain",
+          "path": "/industries/logistics-supply-chain",
+          "angle": "Logistics software development for transporters, 3PLs and couriers: TMS, WMS, fleet tracking and delivery apps with ePOD and route planning. Free consultation."
+        },
+        {
+          "title": "Real Estate",
+          "path": "/industries/real-estate",
+          "angle": "Real estate software development for developers, brokers and property managers: property portals, CRM, virtual tours and tenant apps. Book a consultation."
+        },
+        {
+          "title": "Travel and Hospitality",
+          "path": "/industries/travel-hospitality",
+          "angle": "Travel and hospitality software development: booking engines, travel portals, hotel PMS and guest apps with supplier API integrations. Free consultation today."
+        },
+        {
+          "title": "Restaurants and Food",
+          "path": "/industries/restaurants-food",
+          "angle": "Restaurant software and food app development: QR ordering with NexEats, online ordering, POS, kitchen display and delivery apps. Book a consultation."
+        },
+        {
+          "title": "Manufacturing",
+          "path": "/industries/manufacturing",
+          "angle": "Manufacturing software development for factories: MES, IIoT machine monitoring, quality, maintenance and ERP integration for the shop floor. Free consultation."
+        }
+      ]
+    },
+    {
+      "label": "Growth sectors",
+      "anchor": "/industries#growth-sectors",
+      "items": [
+        {
+          "title": "Automotive",
+          "path": "/industries/automotive",
+          "angle": "Automotive software development for dealers, OEMs and auto startups: dealer management, service booking, telematics and used car platforms. Free consultation."
+        },
+        {
+          "title": "Electric Vehicles",
+          "path": "/industries/electric-vehicles",
+          "angle": "EV software development for charge point operators, EV makers and fleets: OCPP charging management, battery telematics and EV driver apps. Free consultation."
+        },
+        {
+          "title": "Media and Entertainment",
+          "path": "/industries/media-entertainment",
+          "angle": "Media and entertainment software development: OTT apps, video streaming platforms, content CMS, subscriptions and ad monetisation. Book a consultation."
+        },
+        {
+          "title": "Energy and Utilities",
+          "path": "/industries/energy-utilities",
+          "angle": "Energy and utilities software development: smart meter data platforms, solar monitoring, field service apps and consumer billing portals. Free consultation."
+        },
+        {
+          "title": "Agriculture and AgriTech",
+          "path": "/industries/agriculture",
+          "angle": "AgriTech software development for agribusinesses, FPOs and startups: farmer apps, farm IoT and agri marketplaces in local languages. Free consultation."
+        },
+        {
+          "title": "Fitness and Wellness",
+          "path": "/industries/fitness-wellness",
+          "angle": "Fitness and wellness app development for gyms, studios and coaches: workout apps, class booking, wearables integration and memberships. Free consultation."
+        },
+        {
+          "title": "On-Demand Services",
+          "path": "/industries/on-demand-services",
+          "angle": "On-demand app development for home services, delivery and rentals: customer, provider and admin apps with live tracking and payouts. Free consultation."
+        },
+        {
+          "title": "Social Networking",
+          "path": "/industries/social-networking",
+          "angle": "Social networking app development: community platforms, feeds, real-time chat, creator tools and content moderation for startups and brands. Free consultation."
+        },
+        {
+          "title": "SaaS",
+          "path": "/industries/saas",
+          "angle": "SaaS product development for founders and software companies: multi-tenant architecture, subscription billing, SSO, admin consoles and APIs. Free consultation."
+        },
+        {
+          "title": "FMCG and Distribution",
+          "path": "/industries/fmcg",
+          "angle": "FMCG distribution software development: DMS, sales force automation, retailer apps and scheme management for brands and distributors. Free consultation."
+        },
+        {
+          "title": "Construction",
+          "path": "/industries/construction",
+          "angle": "Construction software development for builders and contractors: project tracking, site reports, BOQ, materials and subcontractor billing. Free consultation."
+        },
+        {
+          "title": "Consumer Electronics",
+          "path": "/industries/consumer-electronics",
+          "angle": "Consumer electronics software development: IoT companion apps, BLE and Wi-Fi pairing, OTA updates, warranty and after-sales service apps. Free consultation."
+        },
+        {
+          "title": "Government and Public Sector",
+          "path": "/industries/government-public-sector",
+          "angle": "Government and public sector software development: citizen service portals, e-governance workflows, field inspection apps and MIS dashboards. Free consultation."
+        },
+        {
+          "title": "Telemedicine",
+          "path": "/industries/telemedicine",
+          "angle": "Telemedicine app development for hospitals and clinics: video consultations, e-prescriptions, payments and remote patient monitoring. Free consultation."
+        }
+      ]
+    }
+  ]
 }

@@ -81,14 +81,31 @@ export const digitalTransformation = digitalTransformationJson as CatalogPage[];
 export const hire = hireJson as CatalogPage[];
 export const technologies = technologiesJson as CatalogPage[];
 export const caseStudies = caseStudiesJson as CaseStudy[];
+export type CatalogIndexGroup = {
+	label: string;
+	anchor: string;
+	items: Array<{ title: string; path: string; angle: string }>;
+};
+
 export const indexes = indexesJson as {
-	serviceClusters: Array<{
-		label: string;
-		anchor: string;
-		items: Array<{ title: string; path: string; angle: string }>;
-	}>;
+	serviceClusters: CatalogIndexGroup[];
+	industryClusters: CatalogIndexGroup[];
 	counts: Record<string, number>;
 };
+
+export function liveServicePaths(): Set<string> {
+	return new Set(indexes.serviceClusters.flatMap(c => c.items.map(i => i.path)));
+}
+
+export function liveIndustryPaths(): Set<string> {
+	return new Set(indexes.industryClusters.flatMap(c => c.items.map(i => i.path)));
+}
+
+function isLiveCatalogPage(page: CatalogPage): boolean {
+	if (page.kind === 'service') return liveServicePaths().has(page.path);
+	if (page.kind === 'industry') return liveIndustryPaths().has(page.path);
+	return true;
+}
 
 const bySlug = <T extends { slug: string }>(items: T[]) =>
 	Object.fromEntries(items.map(item => [item.slug, item])) as Record<string, T>;
@@ -101,10 +118,12 @@ export const hireBySlug = bySlug(hire);
 export const technologyBySlug = bySlug(technologies);
 export const caseStudyBySlug = bySlug(caseStudies);
 
-/** Catalog detail paths safe for XML sitemap (original copy only). */
+/** Catalog detail paths safe for XML sitemap (live nav + original copy only). */
 export function indexableCatalogDetailPaths(): string[] {
 	const indexable = (pages: CatalogPage[]) =>
-		pages.filter(p => p.contentSource !== 'nexzem-import').map(p => p.path);
+		pages
+			.filter(p => p.contentSource !== 'nexzem-import' && isLiveCatalogPage(p))
+			.map(p => p.path);
 	const cases = caseStudies
 		.filter(p => p.contentSource !== 'nexzem-import')
 		.map(p => p.path);
