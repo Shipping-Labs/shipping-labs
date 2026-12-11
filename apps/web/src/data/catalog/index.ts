@@ -7,6 +7,7 @@ import hireJson from './hire.json';
 import technologiesJson from './technologies.json';
 import caseStudiesJson from './case-studies.json';
 import indexesJson from './indexes.json';
+import { isArchivedCatalogPath, showArchivedCatalogInUI } from '@/lib/archived-catalog';
 
 export type CatalogFaq = { q: string; a: string };
 export type CatalogBenefit = { title: string; body: string };
@@ -130,7 +131,7 @@ export function indexableCatalogDetailPaths(): string[] {
 	const cases = caseStudies
 		.filter(p => p.contentSource !== 'nexzem-import')
 		.map(p => p.path);
-	return [
+	const paths = [
 		...indexable(services),
 		...indexable(industries),
 		...indexable(solutions),
@@ -139,6 +140,8 @@ export function indexableCatalogDetailPaths(): string[] {
 		...indexable(technologies),
 		...cases,
 	];
+	if (showArchivedCatalogInUI()) return paths;
+	return paths.filter(path => !isArchivedCatalogPath(path));
 }
 
 export function allCatalogPaths(): string[] {

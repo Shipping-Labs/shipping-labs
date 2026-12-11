@@ -2,8 +2,11 @@ import { Link } from 'react-router';
 import { ArrowUpRight } from 'lucide-react';
 import { Brand } from '@/components/brand';
 import { archivedCatalogHubs, coreMegaMenus } from '@/data/mega-menu';
+import { showArchivedCatalogInUI } from '@/lib/archived-catalog';
 
 export function SiteFooter() {
+	const showArchived = showArchivedCatalogInUI();
+
 	return (
 		<footer className="site-footer">
 			<div className="footer-top footer-columns">
@@ -16,9 +19,11 @@ export function SiteFooter() {
 						<br />
 						Code you own. Straightforward delivery.
 					</p>
-					<Link className="text-link" to="/archive/v1" style={{ marginTop: 20 }}>
-						Archived menus &amp; pages <ArrowUpRight size={16} />
-					</Link>
+					{showArchived ? (
+						<Link className="text-link" to="/archive/v1" style={{ marginTop: 20 }}>
+							Archived menus &amp; pages <ArrowUpRight size={16} />
+						</Link>
+					) : null}
 				</div>
 
 				{coreMegaMenus.map(menu => (
@@ -39,13 +44,17 @@ export function SiteFooter() {
 				))}
 
 				<div className="footer-column">
-					<span className="micro-label">ARCHIVED</span>
-					{archivedCatalogHubs.map(hub => (
-						<Link key={hub.to} to={hub.to}>
-							{hub.label}
-						</Link>
-					))}
-					<span className="micro-label" style={{ marginTop: 16 }}>
+					{showArchived ? (
+						<>
+							<span className="micro-label">ARCHIVED</span>
+							{archivedCatalogHubs.map(hub => (
+								<Link key={hub.to} to={hub.to}>
+									{hub.label}
+								</Link>
+							))}
+						</>
+					) : null}
+					<span className="micro-label" style={{ marginTop: showArchived ? 16 : 0 }}>
 						COMPANY
 					</span>
 					<Link to="/about">About</Link>

@@ -1,4 +1,5 @@
 import type { Route } from './+types/sitemap.xml';
+import { ARCHIVED_SITEMAP_STATIC_PATHS, showArchivedCatalogInUI } from '@/lib/archived-catalog';
 import { siteOrigin } from '@/lib/site-origin.server';
 import { indexableCatalogDetailPaths } from '@/data/catalog';
 
@@ -63,10 +64,13 @@ function serializeSitemap(origin: string, entries: SitemapEntry[]): string {
 
 export async function loader({ request }: Route.LoaderArgs) {
 	const origin = siteOrigin(request);
+	const staticPaths = showArchivedCatalogInUI()
+		? STATIC_PATHS
+		: STATIC_PATHS.filter(path => !ARCHIVED_SITEMAP_STATIC_PATHS.has(path));
 	const dynamic = indexableCatalogDetailPaths().filter(
-		path => !STATIC_PATHS.includes(path) && path !== '/portfolio' && path !== '/privacy-policy' && path !== '/terms-and-conditions',
+		path => !staticPaths.includes(path) && path !== '/portfolio' && path !== '/privacy-policy' && path !== '/terms-and-conditions',
 	);
-	const unique = [...new Set([...STATIC_PATHS, ...dynamic])];
+	const unique = [...new Set([...staticPaths, ...dynamic])];
 	const entries: SitemapEntry[] = unique.map(path => ({ path }));
 
 	return new Response(serializeSitemap(origin, entries), {

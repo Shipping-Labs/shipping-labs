@@ -6,6 +6,7 @@ import {
 	solutions,
 	technologies,
 } from '@/data/catalog';
+import { showArchivedCatalogInUI } from '@/lib/archived-catalog';
 
 export type MegaLink = { label: string; to: string; hint?: string };
 
@@ -497,5 +498,7 @@ export const mobileNavLinks = [
 	{ label: 'How we work', to: '/how-it-works' },
 	{ label: 'About', to: '/about' },
 	{ label: 'Contact', to: '/contact' },
-	{ label: 'Archived menus & pages', to: '/archive/v1' },
+	...(showArchivedCatalogInUI()
+		? [{ label: 'Archived menus & pages', to: '/archive/v1' as const }]
+		: []),
 ];
