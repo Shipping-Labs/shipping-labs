@@ -19,7 +19,10 @@ const buildTypes = [
 
 export function InquiryForm() {
 	const [searchParams] = useSearchParams();
-	const presetMessage = searchParams.get('message') ?? '';
+	const intent = searchParams.get('intent');
+	const presetMessage =
+		searchParams.get('message') ??
+		(intent === 'question' ? 'I have a question before booking a call:\n\n' : '');
 	const presetBuild = searchParams.get('build_type') ?? '';
 	const form = useFormSubmission({
 		submit: (_values, data) => pocketbaseClient.collection('inquiries').create(data),

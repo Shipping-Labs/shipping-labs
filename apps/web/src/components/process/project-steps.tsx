@@ -14,17 +14,17 @@ export function ProjectSteps({
 			<span className="edge-label">02 / HOW WE WORK</span>
 			<div className="section-heading">
 				<div>
-					<p className="eyebrow">HOW A PROJECT WORKS</p>
+					<p className="eyebrow">HOW WE WORK WITH YOU</p>
 					<h2>
-						From an idea
+						From your idea
 						<br />
-						to a working product.
+						to software you can use.
 					</h2>
 				</div>
 				<p>
-					A practical path from the first
+					We keep you in the loop from the first call
 					<br />
-					conversation to what comes next.
+					through launch and what comes after.
 				</p>
 			</div>
 			<ol className="steps">
@@ -39,7 +39,7 @@ export function ProjectSteps({
 			</ol>
 			<div className="process-bottom">
 				<span className="tiny-square" />
-				<p>Every project is different. The approach is shaped around your needs.</p>
+				<p>Every business is different. We shape the plan around you.</p>
 			</div>
 		</section>
 	);

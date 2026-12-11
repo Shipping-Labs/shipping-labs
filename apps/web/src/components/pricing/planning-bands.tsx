@@ -17,19 +17,19 @@ export function PlanningBands({ preview = false }: { preview?: boolean }) {
 						</h2>
 					</div>
 					<p>
-						Scope, platforms, integrations and ongoing needs
+						What you need built, where it runs, other tools it must talk to,
 						<br />
-						all play a part in the cost.
+						and ongoing help all affect the price.
 					</p>
 				</div>
 				<div className="price-inquiry">
 					<div>
-						<span className="micro-label">PROJECT ESTIMATE</span>
-						<h3>Discuss your requirements.</h3>
-						<p>Share what you need and we can discuss an approach and estimate. Pricing details are available on request.</p>
+						<span className="micro-label">BALLPARK COST</span>
+						<h3>Tell us what you need.</h3>
+						<p>Share your idea in a few sentences. We’ll suggest a path and a rough range. Full pricing after we understand the job.</p>
 					</div>
 					<Link className="button secondary" to="/contact">
-						Start a conversation <ArrowUpRight size={18} />
+						Send us a message <ArrowUpRight size={18} />
 					</Link>
 				</div>
 			</section>

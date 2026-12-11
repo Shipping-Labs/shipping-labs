@@ -1,17 +1,20 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { ArrowUpRight } from 'lucide-react';
+import { BookCallButton } from '@/components/calendly/book-call-button';
 import { Breadcrumb } from '@/components/catalog/breadcrumb';
-import { HeroProductScene } from '@/components/catalog-experience/sections/hero-product-scene';
+// import { HeroProductScene } from '@/components/catalog-experience/sections/hero-product-scene';
+import { HeroFluidBackdrop } from '@/components/catalog-experience/sections/hero-fluid-backdrop';
 import { ProblemMockup } from '@/components/catalog-experience/sections/problem-mockups';
 import { JourneyStory } from '@/components/catalog-experience/sections/journey-story';
-import { AiFitCheck } from '@/components/catalog-experience/sections/ai-fit-check';
-import { OwnershipHandover } from '@/components/catalog-experience/sections/ownership-handover';
-import { HireEditorial } from '@/components/catalog-experience/sections/hire-editorial';
-import { ToolsByBenefit, WhereToNext } from '@/components/catalog-experience/sections/tools-and-next';
+import { ReadinessSection } from '@/components/catalog-experience/sections/readiness-section';
+import { WhereToNextSection } from '@/components/catalog-experience/sections/where-to-next-section';
+import { aiReadinessCopy, aiWhereNext } from '@/data/catalog/flagships/ai-development';
 import { useCatalogChrome } from '@/components/catalog-experience/use-catalog-chrome';
 import {
 	aiDevelopmentHero,
+	AI_AUTOMATION_STUDIO_SLUG,
+	aiDevelopmentMeta,
 	aiFaqs,
 	aiProblems,
 	type ProblemId,
@@ -19,19 +22,20 @@ import {
 import '@/components/catalog-experience/catalog-xp.css';
 
 export function AiDevelopmentExperience() {
-	useCatalogChrome('ai-development');
+	useCatalogChrome(AI_AUTOMATION_STUDIO_SLUG);
 	const [problem, setProblem] = useState<ProblemId>(aiProblems[0].id);
 	const active = aiProblems.find(p => p.id === problem) ?? aiProblems[0];
 
 	return (
 		<div className="catalog-xp">
-			<section className="cxp-hero cxp-band-dark">
+			<section className="cxp-hero cxp-hero--immersive cxp-band-dark cxp-band-full">
+				<HeroFluidBackdrop />
 				<div className="cxp-hero-copy">
 					<Breadcrumb
 						items={[
 							{ label: 'Home', to: '/' },
 							{ label: 'Services', to: '/services' },
-							{ label: 'AI Development' },
+							{ label: aiDevelopmentMeta.navTitle },
 						]}
 					/>
 					<p className="eyebrow">
@@ -42,15 +46,17 @@ export function AiDevelopmentExperience() {
 					<p className="cxp-lede cxp-lede--on-dark">{aiDevelopmentHero.lede}</p>
 					<p className="cxp-sub cxp-sub--on-dark">{aiDevelopmentHero.sub}</p>
 					<div className="button-row">
-						<Link className="button primary" to="/contact">
-							Book a consultation <ArrowUpRight size={18} />
-						</Link>
+						<BookCallButton>
+							Book a free call <ArrowUpRight size={18} />
+						</BookCallButton>
 						<a className="button secondary" href="#problems">
-							See common problems
+							See what we&apos;d build
 						</a>
 					</div>
 				</div>
+				{/* Hero right artifact — pipeline / product scene (disabled)
 				<HeroProductScene />
+				*/}
 			</section>
 
 			<section className="cxp-band-dark cxp-wrap" id="problems">
@@ -72,24 +78,16 @@ export function AiDevelopmentExperience() {
 							</button>
 						))}
 					</div>
+					<div className="cxp-problems-divider" aria-hidden />
 					<div className="cxp-problems-panel" role="tabpanel">
-						<ProblemMockup id={active.id} />
-						<p className="cxp-problems-caption">{active.summary}</p>
+						<ProblemMockup key={active.id} id={active.id} summary={active.summary} />
 					</div>
 				</div>
 			</section>
 
 			<JourneyStory />
 
-			<AiFitCheck />
-
-			<OwnershipHandover />
-
-			<HireEditorial />
-
-			<ToolsByBenefit />
-
-			<WhereToNext />
+			<ReadinessSection h2={aiReadinessCopy.h2} body={aiReadinessCopy.body} />
 
 			<section className="cxp-band-light cxp-band-full" data-cxp-light-band id="faq">
 				<div className="cxp-wrap cxp-faq">
@@ -106,13 +104,20 @@ export function AiDevelopmentExperience() {
 					<div className="cxp-faq-list">
 						{aiFaqs.map(item => (
 							<details key={item.q} className="cxp-faq-item">
-								<summary>{item.q}</summary>
-								<p>{item.a}</p>
+								<summary>
+									<span className="cxp-faq-q">{item.q}</span>
+									<span className="cxp-faq-toggle" aria-hidden="true" />
+								</summary>
+								<div className="cxp-faq-answer">
+									<p>{item.a}</p>
+								</div>
 							</details>
 						))}
 					</div>
 				</div>
 			</section>
+
+			<WhereToNextSection groups={aiWhereNext} />
 
 			<section className="cxp-final-cta cxp-band-dark">
 				<h2>Ready when your data is — honest when it isn&apos;t.</h2>
