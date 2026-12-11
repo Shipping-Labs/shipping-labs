@@ -24,6 +24,13 @@ export const footerLinks = [
 export const socialImage =
 	'https://images.hostinger.com/a5569a14-27be-4d04-8c83-ce3e2787d37f/3bc5e2aa-7e75-49ab-a4cb-8819173fbeb0.png';
 
+/** Public reach-out details shown on contact, footer-adjacent copy, and legal pages. */
+export const studioContact = {
+	email: 'helllo@shipping-labs.in',
+	phone: '+91 8431739461',
+	phoneDisplay: '+91 84317 39461',
+} as const;
+
 export const services = [
 	{
 		number: '01',

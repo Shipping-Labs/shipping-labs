@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import { ArrowUpRight } from 'lucide-react';
 import type { Route } from './+types/privacy';
-import { socialImage } from '@/data/site';
+import { socialImage, studioContact } from '@/data/site';
 import { seo } from '@/lib/seo';
 import { PageIntro } from '@/components/page-intro';
 
@@ -20,7 +20,7 @@ export function meta({ matches, location }: Route.MetaArgs) {
 const sections = [
 	{
 		title: 'Who we are',
-		body: 'Shipping Labs is a software and product engineering studio. Legal entity: [PLACEHOLDER: legal entity name]. Address: [PLACEHOLDER: public office address — proposed: Mira Bhayandar, Mumbai, India; confirm before publishing]. Contact: [PLACEHOLDER: public email address].',
+		body: `Shipping Labs is a software and product engineering studio. Legal entity: [PLACEHOLDER: legal entity name]. Address: [PLACEHOLDER: public office address — proposed: Mira Bhayandar, Mumbai, India; confirm before publishing]. Contact: ${studioContact.email}. Phone: ${studioContact.phoneDisplay}.`,
 	},
 	{
 		title: 'What this policy covers',
@@ -74,7 +74,10 @@ export default function PrivacyPage() {
 				<aside className="stat-card legal-card">
 					<p className="micro-label">QUESTIONS</p>
 					<strong>Need more detail about a submission?</strong>
-					<p>Use the contact page. Email placeholder: [PLACEHOLDER: public email address].</p>
+					<p>
+						Use the contact page or email{' '}
+						<a href={`mailto:${studioContact.email}`}>{studioContact.email}</a>.
+					</p>
 					<Link className="button secondary" to="/contact">
 						Contact Shipping Labs <ArrowUpRight size={18} />
 					</Link>

@@ -1,7 +1,8 @@
 import { Link } from 'react-router';
 import type { Route } from './+types/contact';
 import { seo } from '@/lib/seo';
-import { socialImage } from '@/data/site';
+import { socialImage, studioContact } from '@/data/site';
+import { mailtoHref, telHref, whatsappUrl } from '@/lib/contact-links';
 import { PageIntro } from '@/components/page-intro';
 import { InquiryForm } from '@/components/contact/inquiry-form';
 import { TrustBar } from '@/components/catalog/trust-bar';
@@ -38,12 +39,17 @@ export default function ContactPage() {
 							<li>A written scope comes before any build.</li>
 						</ul>
 						<p className="section-copy">
-							Instagram:{' '}
+							Email:{' '}
+							<a href={mailtoHref({ email: studioContact.email })}>{studioContact.email}</a>. Phone:{' '}
+							<a href={telHref(studioContact.phone)}>{studioContact.phoneDisplay}</a>. WhatsApp:{' '}
+							<a href={whatsappUrl({ phone: studioContact.phone })} target="_blank" rel="noreferrer">
+								{studioContact.phoneDisplay}
+							</a>
+							. Instagram:{' '}
 							<a href="https://instagram.com/shipping.labs" target="_blank" rel="noreferrer">
 								@shipping.labs
 							</a>
-							. Email: [PLACEHOLDER: public email address]. Phone: [PLACEHOLDER: public phone number] — there is currently no public
-							phone number unless the placeholder is replaced.
+							.
 						</p>
 						<p className="section-copy">
 							Address: [PLACEHOLDER: public office address — proposed: Mira Bhayandar, Mumbai, India; confirm before publishing]

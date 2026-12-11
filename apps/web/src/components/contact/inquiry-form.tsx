@@ -3,6 +3,8 @@ import { useSearchParams } from 'react-router';
 import { useFormSubmission } from '@/hooks/use-form-submission';
 import { pocketbaseClient } from '@/lib/pocketbase-client';
 import { planningBands } from '@/data/catalog';
+import { studioContact } from '@/data/site';
+import { mailtoHref, telHref, whatsappUrl } from '@/lib/contact-links';
 
 const buildTypes = [
 	'Web app',
@@ -134,7 +136,7 @@ export function InquiryForm({ embedded = false }: { embedded?: boolean }) {
 							<select name="reply_preference" defaultValue="">
 								<option value="">Either</option>
 								<option value="Email">Email</option>
-								<option value="WhatsApp">WhatsApp [PLACEHOLDER: WhatsApp number]</option>
+								<option value="WhatsApp">WhatsApp ({studioContact.phoneDisplay})</option>
 							</select>
 						</label>
 						<label className="checkbox-label">
@@ -159,11 +161,18 @@ export function InquiryForm({ embedded = false }: { embedded?: boolean }) {
 				)}
 				{!embedded ? (
 					<p className="contact-alternative">
-						No public phone number. You can also DM{' '}
+						Prefer a direct line?{' '}
+						<a href={telHref(studioContact.phone)}>{studioContact.phoneDisplay}</a>
+						{' · '}
+						<a href={mailtoHref({ email: studioContact.email })}>{studioContact.email}</a>
+						{' · '}
+						<a href={whatsappUrl({ phone: studioContact.phone })} target="_blank" rel="noreferrer">
+							WhatsApp
+						</a>
+						{' · '}
 						<a href="https://instagram.com/shipping.labs" target="_blank" rel="noreferrer">
 							@shipping.labs
-						</a>{' '}
-						on Instagram.
+						</a>
 					</p>
 				) : null}
 			</div>

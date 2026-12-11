@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import { ArrowUpRight } from 'lucide-react';
 import type { Route } from './+types/refund-policy';
-import { socialImage } from '@/data/site';
+import { socialImage, studioContact } from '@/data/site';
 import { seo } from '@/lib/seo';
 import { PageIntro } from '@/components/page-intro';
 
@@ -36,7 +36,7 @@ const sections = [
 	},
 	{
 		title: 'How to request cancellation',
-		body: 'Write to [PLACEHOLDER: public email address] or use /contact with your project reference. We will confirm what has been delivered and what remains.',
+		body: `Write to ${studioContact.email} or use /contact with your project reference. We will confirm what has been delivered and what remains.`,
 	},
 ];
 
@@ -58,7 +58,9 @@ export default function RefundPolicyPage() {
 				<aside className="stat-card legal-card">
 					<p className="micro-label">QUESTIONS</p>
 					<strong>Need to discuss a cancellation?</strong>
-					<p>Contact email: [PLACEHOLDER: public email address].</p>
+					<p>
+						Contact email: <a href={`mailto:${studioContact.email}`}>{studioContact.email}</a>.
+					</p>
 					<Link className="button secondary" to="/contact">
 						Contact Shipping Labs <ArrowUpRight size={18} />
 					</Link>
