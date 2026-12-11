@@ -22,9 +22,26 @@ const port = Number(process.env.PORT ?? 3000);
 const host = process.env.HOST ?? '::';
 const pocketbaseHost = process.env.POCKETBASE_HOST ?? '127.0.0.1';
 const pocketbasePort = Number(process.env.POCKETBASE_PORT ?? 8090);
-const pocketbaseDataDir =
-	process.env.POCKETBASE_DATA_DIR ??
-	(process.env.NODE_ENV === 'production' ? '/data' : path.join(pbCwd, 'pb_data'));
+function resolvePocketBaseDataDir() {
+	const candidates = [
+		process.env.POCKETBASE_DATA_DIR,
+		path.resolve(appRoot, '../../private/pb_data'),
+		path.join(appRoot, 'pb_data'),
+		path.join(pbCwd, 'pb_data'),
+	].filter((dir): dir is string => Boolean(dir));
+
+	for (const dir of candidates) {
+		try {
+			fs.mkdirSync(dir, { recursive: true });
+			fs.accessSync(dir, fs.constants.W_OK);
+			return dir;
+		} catch (error) {
+			console.warn(`[hostinger] pocketbase data dir unavailable (${dir})`, error);
+		}
+	}
+
+	return null;
+}
 
 process.env.NODE_ENV ??= 'production';
 process.env.POCKETBASE_URL ??= `http://${pocketbaseHost}:${pocketbasePort}`;
@@ -43,7 +60,11 @@ function startPocketBase() {
 		return;
 	}
 
-	fs.mkdirSync(pocketbaseDataDir, { recursive: true });
+	const pocketbaseDataDir = resolvePocketBaseDataDir();
+	if (!pocketbaseDataDir) {
+		console.error('[hostinger] no writable PocketBase data directory — inquiries API disabled');
+		return;
+	}
 
 	pocketbaseProcess = spawn(
 		pbBin,
