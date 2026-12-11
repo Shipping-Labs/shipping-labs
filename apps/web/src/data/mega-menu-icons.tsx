@@ -24,6 +24,7 @@ import {
 	HeartHandshake,
 	Home,
 	Landmark,
+	LayoutTemplate,
 	Lightbulb,
 	Megaphone,
 	MessageSquare,
@@ -77,6 +78,7 @@ const PATH_ICONS: Record<string, LucideIcon> = {
 	'/services/website-development': Globe,
 	'/services/web-application-development': AppWindow,
 	'/services/custom-web-development': Monitor,
+	'/services/landing-pages': LayoutTemplate,
 	// Engineering
 	'/services/mvp-development': Rocket,
 	'/services/poc-development': FlaskConical,

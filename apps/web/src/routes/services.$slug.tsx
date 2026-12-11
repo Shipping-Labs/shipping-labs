@@ -9,6 +9,8 @@ import { DesignServiceExperience } from '@/components/catalog-experience/design-
 import { ChatbotServiceExperience } from '@/components/catalog-experience/chatbot-service-experience';
 import { LegacyModernizationExperience } from '@/components/catalog-experience/legacy/legacy-modernization-experience';
 import { GenericServiceExperience } from '@/components/catalog-experience/generic-service-experience';
+import { WebMobileServiceExperience } from '@/components/catalog-experience/web-mobile/web-mobile-service-experience';
+import { WEB_MOBILE_FLAGSHIP_SLUGS } from '@/data/catalog/flagships/web-mobile-flagship-data';
 import {
 	AI_AUTOMATION_STUDIO_SLUG,
 	aiDevelopmentMeta,
@@ -115,6 +117,9 @@ export default function ServiceDetailPage({ loaderData }: Route.ComponentProps) 
 	}
 	if (experience?.slug === 'legacy-modernization') {
 		return <LegacyModernizationExperience config={experience} />;
+	}
+	if (experience && WEB_MOBILE_FLAGSHIP_SLUGS.has(experience.slug)) {
+		return <WebMobileServiceExperience config={experience} />;
 	}
 	if (experience) {
 		return <GenericServiceExperience config={experience} />;

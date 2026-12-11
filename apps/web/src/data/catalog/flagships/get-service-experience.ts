@@ -16,6 +16,10 @@ import {
 	DESIGN_SERVICE_SLUGS,
 } from '@/data/catalog/flagships/design-experience-data';
 import { serviceSlugCopy } from '@/data/catalog/flagships/service-copy';
+import {
+	getWebMobilePageData,
+	WEB_MOBILE_FLAGSHIP_SLUGS,
+} from '@/data/catalog/flagships/web-mobile-flagship-data';
 import type { ServiceExperienceConfig } from '@/data/catalog/flagships/service-experience-types';
 
 function labelFromPath(path: string): string {
@@ -54,9 +58,18 @@ export function getServiceExperience(page: CatalogPage): ServiceExperienceConfig
 	const isChatbot = page.slug === 'ai-chatbot-development';
 	const isMvp = page.slug === 'mvp-development';
 	const isLegacy = page.slug === 'legacy-modernization';
+	const isWebMobile = WEB_MOBILE_FLAGSHIP_SLUGS.has(page.slug);
+	const webMobile = isWebMobile ? getWebMobilePageData(page.slug) : undefined;
 
 	const journey =
-		isLegacy
+		isWebMobile && webMobile
+			? {
+					eyebrow: webMobile.journeyEyebrow,
+					h2: webMobile.journeyH2,
+					lede: webMobile.journeyLede,
+					steps: webMobile.journeySteps,
+				}
+			: isLegacy
 			? {
 					eyebrow: 'MODERNIZATION PROCESS',
 					h2: 'From legacy reality to software your team can run',
@@ -89,13 +102,16 @@ export function getServiceExperience(page: CatalogPage): ServiceExperienceConfig
 		problemsH2: copy.problemsH2,
 		problems: copy.problems,
 		journey,
-		deliveryBento: isLegacy
-			? LEGACY_DELIVERY_BENTO
-			: isChatbot
-				? CHATBOT_DELIVERY_BENTO
-				: isMvp
-					? MVP_DELIVERY_BENTO
-					: template.deliveryBento,
+		deliveryBento:
+			isWebMobile && webMobile
+				? webMobile.deliveryBento
+				: isLegacy
+					? LEGACY_DELIVERY_BENTO
+					: isChatbot
+						? CHATBOT_DELIVERY_BENTO
+						: isMvp
+							? MVP_DELIVERY_BENTO
+							: template.deliveryBento,
 		readiness: template.readiness,
 		faqs: isLegacy ? LEGACY_FAQS : copy.faqs,
 		whereNext: whereNextForPage(page),

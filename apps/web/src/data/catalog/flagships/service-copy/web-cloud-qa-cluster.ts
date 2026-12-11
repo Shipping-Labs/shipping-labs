@@ -279,6 +279,72 @@ export const WEB_CLOUD_QA_CLUSTER_COPY: Record<string, ServiceSlugCopy> = {
 			},
 		],
 	},
+	'landing-pages': {
+		meta: {
+			navTitle: 'Landing Pages',
+			seoTitle: 'Landing Page Design & Development | Shipping Labs',
+			metaDescription:
+				'Campaign landing pages with message match, mobile speed, form routing, and analytics—plus templates marketing can reuse.',
+		},
+		hero: {
+			eyebrow: 'LANDING PAGES',
+			h1: 'Landing pages that match the ad—and convert on mobile.',
+			lede:
+				'We build focused URLs for paid media, launches, and experiments—fast LCP, honest tracking, and forms your sales team recognises.',
+			sub: 'Tell us the campaign and success metric. We align copy, speed, and pixels before the flight goes live.',
+		},
+		problemsEyebrow: 'CAMPAIGN FRICTION',
+		problemsH2: 'Where spend leaks before the form',
+		problems: [
+			{
+				id: 'lp-message-mismatch',
+				title: 'The ad promises one thing, the page another',
+				summary: 'Headline, offer, and CTA echo the creative—no generic homepage bait-and-switch.',
+			},
+			{
+				id: 'lp-slow-mobile',
+				title: 'Mobile scores kill quality rank',
+				summary: 'Asset discipline and script budget tuned on throttled networks—not only office Wi‑Fi.',
+			},
+			{
+				id: 'lp-tracking-broken',
+				title: 'Leads show up without source',
+				summary: 'UTMs, events, and CRM fields tested in staging before media spend switches on.',
+			},
+			{
+				id: 'lp-dev-queue',
+				title: 'Every new page waits on engineering',
+				summary: 'Templates or CMS blocks so marketing clones the next flight without a two-week ticket.',
+			},
+			{
+				id: 'lp-no-learn',
+				title: 'Tests run but winners disappear',
+				summary: 'Documented variants, analytics readouts, and a backlog of what to try next—not one-off hacks.',
+			},
+		],
+		faqs: [
+			{
+				q: 'How fast can a landing page go live?',
+				a: 'A single focused page is often two to four weeks from signed brief—assuming creative and legal approvals move on your side.',
+			},
+			{
+				q: 'Do you work inside our existing site?',
+				a: 'Yes. We build on your stack or ship a standalone URL with DNS and tracking documented either way.',
+			},
+			{
+				q: 'Can you fix a page without redesigning the whole site?',
+				a: 'Often. Speed, form, and tracking rescues are a defined scope when the rest of the site can stay as-is.',
+			},
+			{
+				q: 'Do you run A/B tests?',
+				a: 'We build variants and wire measurement; ongoing test cadence can be a separate retainer with a monthly backlog.',
+			},
+			{
+				q: 'What do we need to provide?',
+				a: 'Offer, audience, success metric, brand assets, and access to ads, analytics, and CRM for QA.',
+			},
+		],
+	},
 	'digital-marketing': {
 		meta: {
 			navTitle: 'Digital Marketing',

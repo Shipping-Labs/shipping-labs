@@ -1,4 +1,5 @@
 import servicesJson from './services.json';
+import { FLAGSHIP_EXTRA_SERVICES } from '@/data/catalog/flagship-extra-services';
 import industriesJson from './industries.json';
 import solutionsJson from './solutions.json';
 import digitalTransformationJson from './digital-transformation.json';
@@ -74,7 +75,9 @@ export type CaseStudy = {
 	contentSource?: string;
 };
 
-export const services = servicesJson as CatalogPage[];
+const mergedServices = [...servicesJson, ...FLAGSHIP_EXTRA_SERVICES] as CatalogPage[];
+
+export const services = mergedServices;
 export const industries = industriesJson as CatalogPage[];
 export const solutions = solutionsJson as CatalogPage[];
 export const digitalTransformation = digitalTransformationJson as CatalogPage[];
@@ -110,7 +113,7 @@ function isLiveCatalogPage(page: CatalogPage): boolean {
 const bySlug = <T extends { slug: string }>(items: T[]) =>
 	Object.fromEntries(items.map(item => [item.slug, item])) as Record<string, T>;
 
-export const serviceBySlug = bySlug(services);
+export const serviceBySlug = bySlug(mergedServices);
 export const industryBySlug = bySlug(industries);
 export const solutionBySlug = bySlug(solutions);
 export const digitalTransformationBySlug = bySlug(digitalTransformation);

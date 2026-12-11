@@ -6409,6 +6409,159 @@ body[data-catalog-shell] .site-header:not(.site-header--compact) .header-inner {
 	color: #9aa3b5;
 }
 
+/* Web & mobile flagship mock stages */
+.cxp-wm-stage {
+	position: relative;
+	min-height: 280px;
+	border-radius: 16px;
+	border: 1px solid var(--line);
+	background: linear-gradient(165deg, #0e111a 0%, #06080e 100%);
+	overflow: hidden;
+}
+
+.cxp-wm-stage--phone {
+	max-width: 280px;
+	margin: 0 auto;
+	border-radius: 28px;
+	padding: 12px 10px 16px;
+}
+
+.cxp-wm-stage--browser,
+.cxp-wm-stage--app,
+.cxp-wm-stage--landing {
+	padding: 14px 16px 18px;
+}
+
+.cxp-wm-stage-chrome {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 14px;
+	min-height: 22px;
+}
+
+.cxp-wm-stage-notch {
+	width: 72px;
+	height: 6px;
+	margin: 0 auto 6px;
+	border-radius: 99px;
+	background: #1a1f2e;
+}
+
+.cxp-wm-stage-time {
+	position: absolute;
+	top: 14px;
+	left: 50%;
+	transform: translateX(-50%);
+	font: 11px 'IBM Plex Mono', monospace;
+	color: #8b94a8;
+}
+
+.cxp-wm-stage-dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #3d4454;
+}
+
+.cxp-wm-stage-url {
+	margin-left: auto;
+	font: 11px 'IBM Plex Mono', monospace;
+	color: #6b7280;
+	padding: 4px 10px;
+	border-radius: 6px;
+	background: #12151f;
+}
+
+.cxp-wm-stage-pill {
+	font: 10px 'IBM Plex Mono', monospace;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--cyan);
+	padding: 4px 10px;
+	border-radius: 99px;
+	border: 1px solid color-mix(in srgb, var(--cyan) 35%, var(--line));
+}
+
+.cxp-wm-stage-body {
+	padding: 8px 4px 4px;
+}
+
+.cxp-wm-stage-kicker {
+	margin: 0 0 14px;
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--white);
+}
+
+.cxp-wm-stage-blocks {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 8px;
+	margin-bottom: 16px;
+}
+
+.cxp-wm-stage-block {
+	display: block;
+	height: 44px;
+	border-radius: 8px;
+	background: #1a1f2e;
+	border: 1px solid #2a3148;
+}
+
+.cxp-wm-stage-block--wide {
+	grid-column: 1 / -1;
+	height: 56px;
+}
+
+.cxp-wm-stage-block--accent {
+	background: color-mix(in srgb, var(--indigo) 22%, #1a1f2e);
+	border-color: color-mix(in srgb, var(--indigo) 45%, #2a3148);
+}
+
+.cxp-wm-stage-cta {
+	display: inline-flex;
+	padding: 10px 16px;
+	border-radius: 8px;
+	font-size: 12px;
+	font-weight: 600;
+	color: #06080e;
+	background: linear-gradient(90deg, var(--cyan), color-mix(in srgb, var(--indigo) 60%, var(--cyan)));
+}
+
+.cxp-wm-problem {
+	min-height: 240px;
+}
+
+.cxp-wm-problem-tag {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	font: 10px 'IBM Plex Mono', monospace;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: var(--subtle);
+	padding: 4px 8px;
+	border-radius: 6px;
+	border: 1px solid var(--line);
+}
+
+.cxp-wm-problem-list {
+	margin: 0;
+	padding-left: 18px;
+	font-size: 13px;
+	line-height: 1.65;
+	color: var(--subtle);
+}
+
+.cxp-wm-problem-summary {
+	margin: 16px 0 0;
+	font-size: 14px;
+	line-height: 1.6;
+	color: var(--subtle);
+	max-width: 48ch;
+}
+
 @media (max-width: 900px) {
 	.cxp-design-research {
 		grid-template-columns: 1fr;
