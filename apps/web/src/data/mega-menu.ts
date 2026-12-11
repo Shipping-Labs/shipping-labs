@@ -69,7 +69,37 @@ const ENGAGEMENT_SLUGS = new Set([
 	'virtual-cto',
 ]);
 
-const serviceClusters = indexes.serviceClusters.map(clusterGroup);
+/** Live flagship clusters only — restore anchors here when pages are ready. */
+export const NAV_VISIBLE_SERVICE_CLUSTER_ANCHORS = new Set<string>([
+	'/services#ai-and-data',
+	'/services#design-and-experience',
+	'/services#modernization',
+	'/services#mobile-and-web',
+	'/services#digital-growth',
+]);
+
+export function visibleServiceClusters() {
+	return indexes.serviceClusters.filter(cluster =>
+		NAV_VISIBLE_SERVICE_CLUSTER_ANCHORS.has(cluster.anchor),
+	);
+}
+
+function chunkServiceMegaColumns(groups: MegaGroup[]): MegaGroup[][] {
+	if (groups.length === 5) {
+		return [
+			[groups[0]!, groups[1]!],
+			[groups[2]!, groups[3]!],
+			[groups[4]!],
+		];
+	}
+	const columns: MegaGroup[][] = [];
+	for (let i = 0; i < groups.length; i += 2) {
+		columns.push(groups.slice(i, i + 2));
+	}
+	return columns.length ? columns : [[]];
+}
+
+const serviceClusters = visibleServiceClusters().map(clusterGroup);
 
 function indexClusterGroup(cluster: (typeof indexes.industryClusters)[number]): MegaGroup {
 	return {
@@ -91,12 +121,7 @@ const allMegaMenus: MegaMenu[] = [
 		label: 'Services',
 		to: '/services',
 		viewAllHint: 'Full service catalog, grouped by discipline',
-		columns: [
-			[serviceClusters[0]!, serviceClusters[1]!],
-			[serviceClusters[2]!, serviceClusters[3]!],
-			[serviceClusters[4]!, serviceClusters[5]!],
-			[serviceClusters[6]!, serviceClusters[7]!, serviceClusters[8]!],
-		],
+		columns: chunkServiceMegaColumns(serviceClusters),
 		aside: [
 			{
 				title: 'View all services',
@@ -447,21 +472,28 @@ export function megaMenuGroups(menu: MegaMenu): MegaGroup[] {
 	return menu.columns.flat();
 }
 
+/** Restore pricing in nav when the page is launch-ready. */
+export const NAV_SHOW_PRICING = false;
+
 export const primaryNav = [
 	...coreMegaMenus.map(menu => ({ label: menu.label, to: menu.to, mega: menu.id })),
-	{
-		label: 'Pricing',
-		to: '/pricing',
-		dropdown: [
-			{ label: 'Planning bands', to: '/pricing' },
-			{ label: 'How a project works', to: '/how-it-works' },
-			{ label: 'Contact', to: '/contact' },
-		],
-	},
+	...(NAV_SHOW_PRICING
+		? [
+				{
+					label: 'Pricing',
+					to: '/pricing',
+					dropdown: [
+						{ label: 'Planning bands', to: '/pricing' },
+						{ label: 'How a project works', to: '/how-it-works' },
+						{ label: 'Contact', to: '/contact' },
+					],
+				},
+			]
+		: []),
 ] as const;
 
 export const mobileNavLinks = [
-	{ label: 'Pricing', to: '/pricing' },
+	...(NAV_SHOW_PRICING ? [{ label: 'Pricing', to: '/pricing' as const }] : []),
 	{ label: 'How we work', to: '/how-it-works' },
 	{ label: 'About', to: '/about' },
 	{ label: 'Contact', to: '/contact' },

@@ -3,8 +3,13 @@ import { ArrowUpRight } from 'lucide-react';
 import { BookCallButton } from '@/components/calendly/book-call-button';
 import { Breadcrumb } from '@/components/catalog/breadcrumb';
 import { DesignDeliverablesSection } from '@/components/catalog-experience/design/design-deliverables-section';
+import { DesignHeroVisual } from '@/components/catalog-experience/design/design-hero-visual';
+import { DesignOfferingsSection } from '@/components/catalog-experience/design/design-offerings-section';
 import { DesignResearchSection } from '@/components/catalog-experience/design/design-research-section';
 import { DesignStudioPanel } from '@/components/catalog-experience/design/design-studio-panel';
+import { CatalogOutcomeCta } from '@/components/catalog-experience/sections/catalog-outcome-cta';
+import { WebMobileStallsSection } from '@/components/catalog-experience/web-mobile/web-mobile-stalls-section';
+import { getDesignPageData } from '@/data/catalog/flagships/design-flagship-data';
 import { HeroFluidBackdrop } from '@/components/catalog-experience/sections/hero-fluid-backdrop';
 import { JourneyStorySection } from '@/components/catalog-experience/sections/journey-story-section';
 import { ReadinessSection } from '@/components/catalog-experience/sections/readiness-section';
@@ -22,10 +27,19 @@ export function DesignServiceExperience({
 	design: DesignExperienceData;
 }) {
 	useCatalogChrome(config.slug);
+	const pageData = getDesignPageData(config.slug);
+
+	const ctaBySlug: Record<string, string> = {
+		'ui-ux-design': 'Scope your UI work',
+		'product-design-prototyping': 'Plan your prototype',
+		'customer-experience-design': 'Map your journey',
+		'branding-logo-design': 'Start brand discovery',
+	};
+	const ctaLabel = ctaBySlug[config.slug] ?? 'Book a free call';
 
 	return (
-		<div className="catalog-xp">
-			<section className="cxp-hero cxp-hero--immersive cxp-band-dark cxp-band-full">
+		<div className="catalog-xp catalog-xp--design">
+			<section className="cxp-hero cxp-hero--immersive cxp-hero--design cxp-band-dark cxp-band-full">
 				<HeroFluidBackdrop />
 				<div className="cxp-hero-copy">
 					<Breadcrumb
@@ -44,16 +58,43 @@ export function DesignServiceExperience({
 					<p className="cxp-sub cxp-sub--on-dark">{design.heroSub}</p>
 					<div className="button-row">
 						<BookCallButton>
-							Book a free call <ArrowUpRight size={18} />
+							{ctaLabel} <ArrowUpRight size={18} />
 						</BookCallButton>
-						<a className="button secondary" href="#research">
-							See how we work
+						<a className="button secondary" href="#capabilities">
+							See deliverables
 						</a>
 					</div>
 				</div>
+				{pageData ? (
+					<div className="cxp-hero-design-visual">
+						<DesignHeroVisual variant={pageData.heroVisual} />
+					</div>
+				) : null}
 			</section>
 
+			{pageData ? (
+				<section className="cxp-band-dark cxp-band-full cxp-legacy-steps-band">
+					<div className="cxp-wrap">
+						<p className="eyebrow">HOW WE DELIVER</p>
+						<ol className="cxp-legacy-hero-steps">
+							{pageData.processSteps.map((s, i) => (
+								<li key={s.index}>
+									<span className="cxp-legacy-hero-steps-index">{s.index}</span>
+									<span className="cxp-legacy-hero-steps-label">{s.label}</span>
+									{i < pageData.processSteps.length - 1 ? (
+										<span className="cxp-legacy-hero-steps-line" aria-hidden />
+									) : null}
+								</li>
+							))}
+						</ol>
+					</div>
+				</section>
+			) : null}
+
+			{pageData ? <DesignOfferingsSection slug={config.slug} data={pageData} /> : null}
+
 			<DesignResearchSection
+				slug={config.slug}
 				eyebrow={design.researchEyebrow}
 				h2={design.researchH2}
 				lede={design.researchLede}
@@ -71,6 +112,17 @@ export function DesignServiceExperience({
 				<h2 className="cxp-h2">{design.studioH2}</h2>
 				<DesignStudioPanel slug={config.slug} lede={design.studioLede} />
 			</section>
+
+			<WebMobileStallsSection config={config} ctaLabel={ctaLabel} />
+
+			{pageData ? (
+				<CatalogOutcomeCta
+					headline={pageData.outcome.headline}
+					lede={pageData.outcome.lede}
+					points={pageData.outcome.points}
+					ctaLabel={ctaLabel}
+				/>
+			) : null}
 
 			<JourneyStorySection
 				eyebrow="FROM BRIEF TO HANDOFF"

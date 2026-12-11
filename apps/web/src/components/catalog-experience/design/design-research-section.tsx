@@ -1,12 +1,15 @@
 import { useState } from 'react';
 import type { DesignResearchTab } from '@/data/catalog/flagships/design-experience-data';
+import { DesignResearchViz } from '@/components/catalog-experience/design/design-research-viz';
 
 export function DesignResearchSection({
+	slug,
 	eyebrow,
 	h2,
 	lede,
 	tabs,
 }: {
+	slug: string;
 	eyebrow: string;
 	h2: string;
 	lede: string;
@@ -36,18 +39,21 @@ export function DesignResearchSection({
 					))}
 				</div>
 				{active ? (
-					<div className="cxp-design-research-panel" role="tabpanel">
-						<h3>{active.title}</h3>
-						<p className="cxp-design-research-lede">{active.lede}</p>
-						<ul className="cxp-design-research-activities">
-							{active.activities.map(item => (
-								<li key={item}>{item}</li>
-							))}
-						</ul>
-						<p className="cxp-design-research-out">
-							<span>Deliverable</span>
-							{active.deliverable}
-						</p>
+					<div className="cxp-design-research-body" role="tabpanel">
+						<div className="cxp-design-research-panel">
+							<h3>{active.title}</h3>
+							<p className="cxp-design-research-lede">{active.lede}</p>
+							<ul className="cxp-design-research-activities">
+								{active.activities.map(item => (
+									<li key={item}>{item}</li>
+								))}
+							</ul>
+							<p className="cxp-design-research-out">
+								<span>Deliverable</span>
+								{active.deliverable}
+							</p>
+						</div>
+						<DesignResearchViz key={`${slug}-${active.id}`} slug={slug} tabId={active.id} />
 					</div>
 				) : null}
 			</div>

@@ -3201,7 +3201,7 @@ body[data-catalog-shell] .site-header:not(.site-header--compact) .header-inner {
 
 /* Studio / delivery bento — homepage: light tiles; catalog AI page: --dark modifier */
 .studio-bento-shell {
-	--cxp-pad-x: clamp(28px, 5vw, 64px);
+	--cxp-pad-x: clamp(28px, 5vw, 80px);
 	--cxp-pad-y: clamp(72px, 8vw, 96px);
 }
 
@@ -6842,6 +6842,673 @@ body[data-catalog-shell] .site-header:not(.site-header--compact) .header-inner {
 	letter-spacing: 0.1em;
 	text-transform: uppercase;
 	color: var(--cyan);
+}
+
+.cxp-design-research-body {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(220px, 280px);
+	gap: 20px;
+	align-items: stretch;
+}
+
+.cxp-design-research-viz {
+	min-height: 220px;
+	padding: 18px;
+	border-radius: 12px;
+	border: 1px solid #2a3148;
+	background: linear-gradient(160deg, rgba(12, 14, 22, 0.95), rgba(8, 10, 16, 0.85));
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+}
+
+.cxp-hero--design {
+	grid-template-columns: minmax(0, 1.05fr) minmax(260px, min(420px, 40vw));
+	align-items: center;
+	gap: clamp(20px, 4vw, 48px);
+}
+
+.cxp-hero-design-visual {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: min(340px, 40vh);
+}
+
+.cxp-design-hero-frame {
+	width: min(100%, 380px);
+	border-radius: 14px;
+	border: 1px solid color-mix(in srgb, var(--indigo) 28%, #2f3650);
+	background: #0c0f18;
+	box-shadow: 0 28px 56px rgba(0, 0, 0, 0.42);
+	overflow: hidden;
+}
+
+.cxp-design-hero-frame-bar {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 10px 12px;
+	border-bottom: 1px solid #252b3d;
+}
+
+.cxp-design-hero-frame-bar > span {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #3a4258;
+}
+
+.cxp-design-hero-cursor {
+	position: absolute;
+	right: 18%;
+	top: 50%;
+	width: 14px;
+	height: 14px;
+	margin-top: -7px;
+	border-radius: 2px;
+	background: var(--cyan);
+	box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.15);
+}
+
+.cxp-design-hero-frame-canvas {
+	min-height: 200px;
+	padding: 16px;
+	display: grid;
+	grid-template-columns: 56px 1fr;
+	gap: 12px;
+}
+
+.cxp-design-hero-side {
+	border-radius: 8px;
+	background: #161b28;
+}
+
+.cxp-design-hero-main {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.cxp-design-hero-card {
+	height: 48px;
+	border-radius: 8px;
+	background: linear-gradient(90deg, #1a2030, #252d44);
+}
+
+.cxp-design-hero-table span {
+	display: block;
+	height: 10px;
+	margin-bottom: 8px;
+	border-radius: 4px;
+	background: #1e2433;
+}
+
+.cxp-design-hero-proto {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	grid-column: 1 / -1;
+}
+
+.cxp-design-hero-proto span {
+	padding: 10px 12px;
+	border-radius: 8px;
+	border: 1px solid #2a3148;
+	font-size: 12px;
+	color: #b0b8c8;
+}
+
+.cxp-design-hero-proto span.on {
+	border-color: color-mix(in srgb, var(--indigo) 55%, #2f3650);
+	background: rgba(91, 108, 255, 0.12);
+	color: var(--white);
+}
+
+.cxp-design-hero-journey {
+	grid-column: 1 / -1;
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 8px;
+}
+
+.cxp-design-hero-journey > div {
+	padding: 12px 8px;
+	text-align: center;
+	font-size: 11px;
+	border-radius: 8px;
+	border: 1px solid #2a3148;
+	color: #e8ebf2;
+}
+
+.cxp-design-hero-brand {
+	grid-column: 1 / -1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 14px;
+}
+
+.cxp-design-hero-logo {
+	width: 72px;
+	height: 72px;
+	display: grid;
+	place-items: center;
+	border-radius: 16px;
+	font-weight: 700;
+	font-size: 22px;
+	background: linear-gradient(135deg, #5b6cff, #22d3ee);
+	color: #0b0f1a;
+}
+
+.cxp-design-hero-brand-bars span {
+	display: block;
+	height: 8px;
+	width: 120px;
+	margin-bottom: 6px;
+	border-radius: 4px;
+	background: #252d44;
+}
+
+.cxp-design-artifact-stage {
+	min-height: 280px;
+}
+
+.cxp-design-figma {
+	width: 100%;
+	max-width: 520px;
+	margin: 0 auto;
+	border-radius: 12px;
+	border: 1px solid #2f3650;
+	background: #12151f;
+	overflow: hidden;
+}
+
+.cxp-design-figma-top {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 10px 12px;
+	border-bottom: 1px solid #252b3d;
+}
+
+.cxp-design-figma-dot {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: #3a4258;
+}
+
+.cxp-design-figma-title {
+	margin-left: 8px;
+	font-size: 11px;
+	color: #9aa3b5;
+}
+
+.cxp-design-figma-body {
+	padding: 16px;
+	min-height: 220px;
+}
+
+.cxp-design-artifact-kicker {
+	margin: 0 0 10px;
+	font: 9px 'IBM Plex Mono', monospace;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--cyan);
+}
+
+.cxp-design-research-doc ul {
+	margin: 0;
+	padding-left: 16px;
+	font-size: 13px;
+	line-height: 1.55;
+	color: #c5ccda;
+}
+
+.cxp-design-metric-pill {
+	margin-top: 14px;
+	padding: 10px 12px;
+	border-radius: 8px;
+	border: 1px solid #2a3148;
+	font-size: 12px;
+}
+
+.cxp-design-metric-pill span {
+	display: block;
+	color: #9aa3b5;
+	margin-bottom: 4px;
+}
+
+.cxp-design-flow-map {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.cxp-design-flow-node {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 12px;
+	color: #e8ebf2;
+}
+
+.cxp-design-flow-arrow {
+	width: 24px;
+	height: 2px;
+	background: #5b6cff;
+}
+
+.cxp-design-flow-branch {
+	flex: 1 1 100%;
+	margin-top: 10px;
+	padding: 8px 10px;
+	border-radius: 8px;
+	background: rgba(239, 68, 68, 0.08);
+	font-size: 12px;
+	color: #f4a9a9;
+}
+
+.cxp-design-hotspot {
+	position: absolute;
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	border: 2px solid var(--cyan);
+	background: rgba(34, 211, 238, 0.2);
+}
+
+.cxp-design-proto-screen {
+	position: relative;
+}
+
+.cxp-design-handoff {
+	display: grid;
+	grid-template-columns: 1fr 120px;
+	gap: 12px;
+}
+
+.cxp-design-handoff-screen {
+	min-height: 140px;
+	border-radius: 8px;
+	background: #1a2030;
+}
+
+.cxp-design-handoff-notes {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-size: 11px;
+	color: #b0b8c8;
+}
+
+.cxp-design-handoff-notes span {
+	display: block;
+	color: var(--cyan);
+	font-family: 'IBM Plex Mono', monospace;
+	font-size: 10px;
+}
+
+.cxp-design-journey-wall {
+	display: grid;
+	grid-template-columns: repeat(5, 1fr);
+	gap: 8px;
+	width: 100%;
+}
+
+.cxp-design-journey-col {
+	padding: 10px 8px;
+	border-radius: 8px;
+	border: 1px solid #2a3148;
+	font-size: 10px;
+}
+
+.cxp-design-journey-col strong {
+	display: block;
+	margin-bottom: 8px;
+	font-size: 11px;
+	color: var(--white);
+}
+
+.cxp-design-journey-stickies {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.cxp-design-journey-stickies span {
+	padding: 4px 6px;
+	border-radius: 4px;
+	background: #1e2433;
+}
+
+.cxp-design-journey-stickies .pain {
+	background: rgba(239, 68, 68, 0.15);
+}
+
+.cxp-design-journey-stickies .owner {
+	background: rgba(91, 108, 255, 0.15);
+}
+
+.cxp-design-blueprint {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	width: 100%;
+}
+
+.cxp-design-blueprint-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 11px;
+	color: #c5ccda;
+}
+
+.cxp-design-blueprint-row.back {
+	opacity: 0.75;
+}
+
+.cxp-design-blueprint-line {
+	flex: 1;
+	height: 2px;
+	background: #3a4258;
+}
+
+.cxp-design-brand-kit {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 14px;
+	width: 100%;
+}
+
+.cxp-design-logo-mark {
+	width: 64px;
+	height: 64px;
+	border-radius: 14px;
+	display: grid;
+	place-items: center;
+	font-weight: 700;
+	background: linear-gradient(135deg, #5b6cff, #22d3ee);
+	color: #0b0f1a;
+}
+
+.cxp-design-swatches {
+	display: flex;
+	gap: 8px;
+}
+
+.cxp-design-swatches span {
+	width: 32px;
+	height: 32px;
+	border-radius: 8px;
+	border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cxp-design-type-display {
+	margin: 0;
+	font-size: 18px;
+	font-weight: 600;
+	color: var(--white);
+}
+
+.cxp-design-type-body {
+	margin: 4px 0 0;
+	font-size: 12px;
+	color: #9aa3b5;
+}
+
+.cxp-design-rviz-interviews {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	width: 100%;
+}
+
+.cxp-design-rviz-card {
+	padding: 10px 12px;
+	border-radius: 8px;
+	border: 1px solid #2a3148;
+	font-size: 12px;
+}
+
+.cxp-design-rviz-card span {
+	color: var(--white);
+	font-weight: 600;
+}
+
+.cxp-design-rviz-card p {
+	margin: 4px 0 0;
+	font-size: 11px;
+	color: #9aa3b5;
+}
+
+.cxp-design-rviz-test {
+	width: 100%;
+}
+
+.cxp-design-rviz-rec {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 11px;
+	color: #b0b8c8;
+	margin-bottom: 10px;
+}
+
+.cxp-design-rviz-rec-dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #ef4444;
+}
+
+.cxp-design-rviz-heatmap {
+	height: 80px;
+	border-radius: 8px;
+	background: linear-gradient(90deg, #1a2030, rgba(91, 108, 255, 0.35), #1a2030);
+}
+
+.cxp-design-rviz-system {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 8px;
+	width: 100%;
+}
+
+.cxp-design-rviz-system span {
+	padding: 12px;
+	text-align: center;
+	border-radius: 8px;
+	border: 1px solid #2a3148;
+	font-size: 11px;
+	color: #e8ebf2;
+}
+
+.cxp-design-rviz-proto {
+	text-align: center;
+}
+
+.cxp-design-rviz-proto-play {
+	display: inline-block;
+	width: 48px;
+	height: 48px;
+	border-radius: 50%;
+	border: 2px solid var(--indigo);
+	margin-bottom: 8px;
+}
+
+.cxp-design-rviz-sticky-wall {
+	position: relative;
+	width: 100%;
+	min-height: 160px;
+}
+
+.cxp-design-rviz-sticky {
+	position: absolute;
+	padding: 10px 12px;
+	border-radius: 6px;
+	font-size: 11px;
+	font-weight: 600;
+	background: #fef08a;
+	color: #1a1a1a;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.cxp-design-rviz-sticky.s-0 {
+	top: 8%;
+	left: 8%;
+}
+.cxp-design-rviz-sticky.s-1 {
+	top: 28%;
+	right: 10%;
+	background: #fda4af;
+}
+.cxp-design-rviz-sticky.s-2 {
+	bottom: 18%;
+	left: 18%;
+	background: #a5b4fc;
+}
+.cxp-design-rviz-sticky.s-3 {
+	bottom: 8%;
+	right: 12%;
+	background: #99f6e4;
+}
+
+.cxp-design-rviz-names {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	width: 100%;
+}
+
+.cxp-design-rviz-names li {
+	padding: 10px 12px;
+	border-radius: 8px;
+	border: 1px solid #2a3148;
+	margin-bottom: 6px;
+	font-size: 13px;
+	color: #9aa3b5;
+}
+
+.cxp-design-rviz-names li.on {
+	border-color: var(--indigo);
+	color: var(--white);
+	background: rgba(91, 108, 255, 0.12);
+}
+
+.cxp-design-rviz-apply {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	width: 100%;
+}
+
+.cxp-design-rviz-appicon {
+	width: 48px;
+	height: 48px;
+	border-radius: 12px;
+	background: linear-gradient(135deg, #5b6cff, #22d3ee);
+}
+
+.cxp-design-rviz-hero {
+	flex: 1;
+	height: 56px;
+	border-radius: 8px;
+	background: #1e2433;
+}
+
+.cxp-design-scope-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: 8px;
+}
+
+.cxp-design-scope-chips span {
+	padding: 6px 10px;
+	border-radius: 6px;
+	font-size: 11px;
+	background: #1e2433;
+	color: #e8ebf2;
+}
+
+.cxp-design-findings {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-size: 12px;
+	line-height: 1.5;
+	color: #c5ccda;
+}
+
+.cxp-design-findings strong {
+	color: #f4a9a9;
+	margin-right: 6px;
+}
+
+.cxp-design-demo-script {
+	margin: 0;
+	padding-left: 18px;
+	font-size: 12px;
+	line-height: 1.6;
+	color: #b0b8c8;
+}
+
+.cxp-design-scorecard > div {
+	margin-bottom: 12px;
+	font-size: 12px;
+	color: #e8ebf2;
+}
+
+.cxp-design-score-bar {
+	height: 6px;
+	margin-top: 6px;
+	border-radius: 4px;
+	background: linear-gradient(90deg, var(--indigo), var(--cyan));
+}
+
+.cxp-design-backlog {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-size: 12px;
+	color: #c5ccda;
+}
+
+.cxp-design-backlog li {
+	margin-bottom: 10px;
+}
+
+.cxp-design-backlog .tag {
+	display: inline-block;
+	margin-right: 8px;
+	padding: 2px 6px;
+	border-radius: 4px;
+	font-size: 9px;
+	text-transform: uppercase;
+}
+
+.cxp-design-backlog .tag.q {
+	background: rgba(34, 211, 238, 0.15);
+	color: var(--cyan);
+}
+
+.cxp-design-backlog .tag.s {
+	background: rgba(91, 108, 255, 0.15);
+	color: #a5b4fc;
+}
+
+.cxp-design-backlog .tag.c {
+	background: rgba(250, 204, 21, 0.15);
+	color: #fde047;
 }
 
 .cxp-design-deliverables-wrap {
@@ -10952,6 +11619,19 @@ body[data-catalog-shell] .site-header:not(.site-header--compact) .header-inner {
 @media (max-width: 900px) {
 	.cxp-design-research {
 		grid-template-columns: 1fr;
+	}
+	.cxp-design-research-body {
+		grid-template-columns: 1fr;
+	}
+	.cxp-design-journey-wall {
+		grid-template-columns: repeat(2, 1fr);
+	}
+	.cxp-hero--design {
+		grid-template-columns: 1fr;
+	}
+	.cxp-hero-design-visual {
+		order: -1;
+		min-height: 240px;
 	}
 	.cxp-design-journey {
 		grid-template-columns: 1fr 1fr;

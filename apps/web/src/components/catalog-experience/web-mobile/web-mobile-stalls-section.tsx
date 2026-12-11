@@ -49,6 +49,22 @@ const STALLS_CTA: Record<string, { h2: string; p: string }> = {
 		h2: 'Content not shortening deals?',
 		p: 'We map topics from sales objections and measure assists.',
 	},
+	'ui-ux-design': {
+		h2: 'Which UI pain matches your team?',
+		p: 'We’ll say what to design first—states, flows, or system—on a free call.',
+	},
+	'product-design-prototyping': {
+		h2: 'Building before alignment?',
+		p: 'We scope a clickable v1 for tests, demos, or a tighter estimate.',
+	},
+	'customer-experience-design': {
+		h2: 'Journey breaking between teams?',
+		p: 'We map stages, name owners, and rank fixes across product and ops.',
+	},
+	'branding-logo-design': {
+		h2: 'Brand drift across product and marketing?',
+		p: 'We anchor positioning first, then ship a kit teams actually use.',
+	},
 };
 
 export function WebMobileStallsSection({

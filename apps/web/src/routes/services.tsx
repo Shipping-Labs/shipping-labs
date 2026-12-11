@@ -1,6 +1,7 @@
 import type { Route } from './+types/services';
 import { seo } from '@/lib/seo';
-import { indexes, socialImageSafe } from '@/data/catalog-routes';
+import { socialImageSafe } from '@/data/catalog-routes';
+import { visibleServiceClusters } from '@/data/mega-menu';
 import { CatalogIndexPage } from '@/components/catalog/index-page';
 
 export function meta({ matches, location }: Route.MetaArgs) {
@@ -28,7 +29,7 @@ export default function ServicesPage() {
 			label="SERVICES"
 			title="Software, AI and product development — from first version to launch."
 			description="The product you need, defined in writing before development. Browse our service clusters, then book a consultation for a written scope."
-			groups={indexes.serviceClusters.map(cluster => ({
+			groups={visibleServiceClusters().map(cluster => ({
 				label: cluster.label,
 				anchor: cluster.anchor,
 				items: cluster.items.map(item => ({
