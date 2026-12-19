@@ -22,6 +22,8 @@ const ARCHIVED_PREFIXES = [
 	'/app-cost-calculator',
 	'/free-website-audit',
 	'/archive/v1',
+	'/careers',
+	'/sitemap',
 ] as const;
 
 export function isArchivedCatalogPath(pathname: string): boolean {
@@ -51,4 +53,6 @@ export const ARCHIVED_SITEMAP_STATIC_PATHS = new Set<string>([
 	'/calculators/cloud-cost-savings-calculator',
 	'/calculators/dev-team-cost-calculator',
 	'/free-website-audit',
+	'/careers',
+	'/sitemap',
 ]);

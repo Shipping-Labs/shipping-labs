@@ -10,9 +10,7 @@ export const liveFooterCompanyLinks = [
   { label: "How we work", to: "/how-it-works" },
   { label: "About", to: "/about" },
   { label: "Contact", to: "/contact" },
-  { label: "Careers", to: "/careers" },
   { label: "FAQ", to: "/faq" },
-  { label: "Sitemap", to: "/sitemap" },
 ] as const;
 
 export const liveFooterLegalLinks = [
@@ -193,7 +191,7 @@ export const careerFocus = [
 
 export const legalSummaries = {
 	privacy: [
-		'We use contact and careers form data to reply, scope work and improve the site—we do not sell personal data.',
+		'We use contact form data to reply, scope work and improve the site—we do not sell personal data.',
 		'Calendly, hosting and form providers process data on our behalf under this policy.',
 		`Questions: ${studioContact.email}.`,
 	],

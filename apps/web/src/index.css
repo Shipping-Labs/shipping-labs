@@ -1028,5 +1028,12 @@ html { scroll-behavior: smooth; }
  .mega-aside-card { flex: 1 1 200px; }
  .mega-panel-anchor { width: min(720px, calc(100vw - 32px)) !important; }
 }
+.about-page .about-lede { max-width: 720px; margin-bottom: 42px; }
+.about-page .about-lede h2 { font-size: clamp(28px, 3vw, 36px); font-weight: 500; letter-spacing: -0.6px; margin: 14px 0 18px; }
+.about-page .about-studio-line { margin-top: 18px; }
+.about-next-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 48px; border-top: 1px solid var(--line); padding-top: 36px; }
+@media (max-width: 800px) {
+	.about-next-links { grid-template-columns: 1fr; }
+}
 .contact-next-list { margin: 22px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .contact-next-list li { padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--subtle); font-size: 14px; line-height: 1.8; }

@@ -19,6 +19,8 @@ const archivedCatalog = layout('routes/archived-catalog.layout.tsx', [
 	route('calculators/dev-team-cost-calculator', 'routes/calculators.dev-team-cost-calculator.tsx'),
 	route('free-website-audit', 'routes/free-website-audit.tsx'),
 	route('archive/v1', 'routes/archive.v1.tsx'),
+	route('careers', 'routes/careers.tsx'),
+	route('sitemap', 'routes/sitemap.tsx'),
 ]);
 
 export default [
@@ -26,7 +28,6 @@ export default [
 	route('about', 'routes/about.tsx'),
 	route('portfolio', 'routes/portfolio.tsx'),
 	archivedCatalog,
-	route('careers', 'routes/careers.tsx'),
 	route('faq', 'routes/faq.tsx'),
 	route('services', 'routes/services.tsx'),
 	route('services/:slug', 'routes/services.$slug.tsx'),
@@ -40,7 +41,6 @@ export default [
 	route('terms', 'routes/terms.tsx'),
 	route('terms-and-conditions', 'routes/terms-and-conditions.tsx'),
 	route('refund-policy', 'routes/refund-policy.tsx'),
-	route('sitemap', 'routes/sitemap.tsx'),
 	route('sitemap.xml', 'routes/sitemap.xml.ts'),
 	route('robots.txt', 'routes/robots.txt.ts'),
 	route('api/health', 'routes/api.health.ts'),

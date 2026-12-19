@@ -15,7 +15,7 @@ export function meta({ matches, location }: Route.MetaArgs) {
 		{
 			title: 'Privacy Policy | Shipping Labs',
 			description:
-				'How Shipping Labs collects, uses and protects personal data from shipping-labs.in, contact forms, Calendly booking and careers inquiries.',
+				'How Shipping Labs collects, uses and protects personal data from shipping-labs.in, contact forms and Calendly booking.',
 			image: socialImage,
 		},
 	);

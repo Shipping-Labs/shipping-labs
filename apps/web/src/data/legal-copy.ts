@@ -14,7 +14,7 @@ export const privacyPolicySections: LegalSection[] = [
 	{
 		title: 'Scope of this policy',
 		paragraphs: [
-			'This policy explains how we handle personal data when you use shipping-labs.in, book a call through Calendly, submit our contact or careers forms, or otherwise reach out to us.',
+			'This policy explains how we handle personal data when you use shipping-labs.in, book a call through Calendly, submit our contact form, or otherwise reach out to us.',
 			'It does not cover third-party sites we link to (for example social networks or Calendly). Their policies apply when you use their services.',
 		],
 	},
@@ -25,7 +25,6 @@ export const privacyPolicySections: LegalSection[] = [
 		],
 		list: [
 			'Contact and proposal forms: name, email, company or product name, budget band, build type, message, optional portfolio URL, and whether you requested an NDA.',
-			'Careers inquiries: name, email, role interest, links you provide (portfolio, LinkedIn, résumé), and your message.',
 			'Booking: when you schedule through Calendly, Calendly processes your name, email and meeting details under their policy.',
 			'Technical logs: IP address, browser type, pages viewed, and similar server or analytics data used to keep the site reliable and to understand aggregate traffic.',
 		],
@@ -33,7 +32,7 @@ export const privacyPolicySections: LegalSection[] = [
 	{
 		title: 'How we use personal data',
 		paragraphs: [
-			'We use your data to respond to inquiries, prepare scopes and estimates, schedule calls, evaluate careers applications, operate and improve the website, and meet legal obligations.',
+			'We use your data to respond to inquiries, prepare scopes and estimates, schedule calls, operate and improve the website, and meet legal obligations.',
 			'We do not sell personal data. We do not use contact details for unrelated mass marketing.',
 		],
 	},
@@ -66,7 +65,7 @@ export const privacyPolicySections: LegalSection[] = [
 	{
 		title: 'Retention',
 		paragraphs: [
-			'We keep inquiry and careers data for as long as needed to handle the conversation, maintain ordinary business records, and resolve disputes, then delete or anonymise it when it is no longer required.',
+			'We keep inquiry data for as long as needed to handle the conversation, maintain ordinary business records, and resolve disputes, then delete or anonymise it when it is no longer required.',
 		],
 	},
 	{

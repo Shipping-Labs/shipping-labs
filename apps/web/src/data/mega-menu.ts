@@ -478,6 +478,8 @@ export const archivedCatalogHubs = [
 	{ label: 'Digital transformation', to: '/digital-transformation', note: 'Industry modernisation guides' },
 	{ label: 'Case studies', to: '/case-studies', note: 'Client work samples' },
 	{ label: 'Calculators & tools', to: '/calculators', note: 'Estimators and audit' },
+	{ label: 'Careers', to: '/careers', note: 'Roles and speculative applications' },
+	{ label: 'HTML sitemap', to: '/sitemap', note: 'Human-readable route list' },
 ] as const;
 
 /** Flat groups (mobile nav). */
