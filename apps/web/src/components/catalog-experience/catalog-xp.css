@@ -54,6 +54,8 @@ body[data-catalog-shell] .site-header:not(.site-header--compact) .header-inner {
 }
 
 .cxp-band-dark {
+	position: relative;
+	z-index: 1;
 	background: var(--ink);
 }
 
@@ -124,6 +126,7 @@ body[data-catalog-shell] .site-header:not(.site-header--compact) .header-inner {
 }
 
 .cxp-hero--immersive {
+	position: relative;
 	grid-template-columns: 1fr;
 	max-width: none;
 	min-height: min(84vh, 820px);
@@ -631,6 +634,7 @@ body[data-catalog-shell] .site-header:not(.site-header--compact) .header-inner {
 .cxp-hero-fluid {
 	position: absolute;
 	inset: 0;
+	z-index: 0;
 	pointer-events: none;
 }
 
@@ -6638,6 +6642,13 @@ body[data-catalog-shell] .site-header:not(.site-header--compact) .header-inner {
 	.cxp-hero--immersive .cxp-lede--on-dark,
 	.cxp-hero--immersive .cxp-sub--on-dark {
 		max-width: none;
+	}
+
+	/* Keep ribbon backdrop inside hero; softer bottom fade on small screens */
+	.cxp-hero-fluid-vignette {
+		background:
+			radial-gradient(ellipse 115% 85% at 50% 42%, transparent 0%, var(--ink) 74%),
+			linear-gradient(to bottom, var(--ink) 0%, transparent 18%, transparent 90%, var(--ink) 100%);
 	}
 
 	.cxp-problems-divider {
