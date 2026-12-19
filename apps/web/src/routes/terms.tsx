@@ -28,6 +28,7 @@ export default function TermsPage() {
 				label="TERMS"
 				title="Terms and conditions."
 				description="Rules for using this site and how commercial work is agreed in writing."
+				showEdgeLabel={false}
 			/>
 			<LegalDocument
 				effectiveLabel={`LAST UPDATED · ${studioLegal.policyEffectiveDate.toUpperCase()}`}

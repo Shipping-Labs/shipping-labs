@@ -15,10 +15,10 @@ type Props = {
 
 export function LegalDocument({ effectiveLabel, sections, aside }: Props) {
 	return (
-		<section className="section legal-doc">
-			<p className="legal-effective eyebrow">{effectiveLabel}</p>
-			<div className="legal-doc-layout">
-				<div className="legal-prose">
+		<section className="section legal-doc legal-doc--plain">
+			<p className="legal-effective">{effectiveLabel}</p>
+			<div className="legal-doc-layout legal-doc-layout--plain">
+				<div className="legal-prose legal-prose--plain">
 					{sections.map(section => (
 						<article
 							key={section.title}
@@ -39,7 +39,7 @@ export function LegalDocument({ effectiveLabel, sections, aside }: Props) {
 						</article>
 					))}
 				</div>
-				<aside className="legal-aside stat-card">{aside}</aside>
+				<aside className="legal-aside legal-aside--plain">{aside}</aside>
 			</div>
 		</section>
 	);
