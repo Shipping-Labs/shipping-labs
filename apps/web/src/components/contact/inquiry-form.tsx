@@ -2,7 +2,8 @@ import { ArrowUpRight, Check } from 'lucide-react';
 import { useSearchParams } from 'react-router';
 import { useFormSubmission } from '@/hooks/use-form-submission';
 import { pocketbaseClient } from '@/lib/pocketbase-client';
-import { studioContact } from '@/data/site';
+import { studioBooking, studioContact } from '@/data/site';
+import { CONTACT_INQUIRY_FORM_ID } from '@/components/contact/inquiry-form-ids';
 import { mailtoHref, telHref, whatsappUrl } from '@/lib/contact-links';
 
 const buildTypes = [
@@ -44,7 +45,10 @@ export function InquiryForm({ embedded = false }: { embedded?: boolean }) {
 		form.fieldErrors[name] ? <span className="field-error">{form.fieldErrors[name]}</span> : null;
 
 	const formColumn = (
-			<div className={embedded ? 'home-inquiry-form' : 'form-column'}>
+			<div
+				id={embedded ? undefined : CONTACT_INQUIRY_FORM_ID}
+				className={embedded ? 'home-inquiry-form' : 'form-column'}
+			>
 				{form.isSuccess ? (
 					<div className="success-message" role="status">
 						<Check size={28} />
@@ -140,9 +144,8 @@ export function InquiryForm({ embedded = false }: { embedded?: boolean }) {
 							<span>I would like an NDA before we go into detail.</span>
 						</label>
 						<div className="form-submit">
-							<p>The form is used only to reply to your inquiry.</p>
 							<button className="button primary" type="submit" disabled={form.isSubmitting}>
-								{form.isSubmitting ? 'Sending…' : 'Book a consultation'}
+								{form.isSubmitting ? 'Sending…' : studioBooking.formSubmitLabel}
 								<ArrowUpRight size={18} />
 							</button>
 						</div>

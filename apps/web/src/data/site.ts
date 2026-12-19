@@ -1,82 +1,80 @@
 export const navigation = [
-	{ label: 'Services', to: '/services' },
-	{ label: 'Industries', to: '/industries' },
-	{ label: 'Technologies', to: '/technologies' },
-	{ label: 'Pricing', to: '/pricing' },
+  { label: "Services", to: "/services" },
+  { label: "Industries", to: "/industries" },
+  { label: "Technologies", to: "/technologies" },
+  { label: "Pricing", to: "/pricing" },
 ];
 
 export const footerLinks = [
-	{ label: 'About', to: '/about' },
-	{ label: 'How a project works', to: '/how-it-works' },
-	{ label: 'Case studies', to: '/case-studies' },
-	{ label: 'Solutions', to: '/solutions' },
-	{ label: 'Technologies', to: '/technologies' },
-	{ label: 'Digital transformation', to: '/digital-transformation' },
-	{ label: 'Calculators', to: '/calculators' },
-	{ label: 'Careers', to: '/careers' },
-	{ label: 'FAQ', to: '/faq' },
-	{ label: 'Sitemap', to: '/sitemap' },
-	{ label: 'Privacy', to: '/privacy' },
-	{ label: 'Terms', to: '/terms' },
-	{ label: 'Refunds', to: '/refund-policy' },
+  { label: "About", to: "/about" },
+  { label: "How a project works", to: "/how-it-works" },
+  { label: "Case studies", to: "/case-studies" },
+  { label: "Solutions", to: "/solutions" },
+  { label: "Technologies", to: "/technologies" },
+  { label: "Digital transformation", to: "/digital-transformation" },
+  { label: "Calculators", to: "/calculators" },
+  { label: "Careers", to: "/careers" },
+  { label: "FAQ", to: "/faq" },
+  { label: "Sitemap", to: "/sitemap" },
+  { label: "Privacy", to: "/privacy" },
+  { label: "Terms", to: "/terms" },
+  { label: "Refunds", to: "/refund-policy" },
 ];
 
 export const socialImage =
-	'https://images.hostinger.com/a5569a14-27be-4d04-8c83-ce3e2787d37f/3bc5e2aa-7e75-49ab-a4cb-8819173fbeb0.png';
+  "https://images.hostinger.com/a5569a14-27be-4d04-8c83-ce3e2787d37f/3bc5e2aa-7e75-49ab-a4cb-8819173fbeb0.png";
 
 /** Public reach-out details shown on contact, footer-adjacent copy, and legal pages. */
 export const studioContact = {
-	email: 'helllo@shipping-labs.in',
-	phone: '+91 8431739461',
-	phoneDisplay: '+91 84317 39461',
-	addressDisplay: 'Andheri, Mumbai, Maharashtra, India',
+  email: "helllo@shipping-labs.in",
+  phone: "+91 8431739461",
+  phoneDisplay: "+91 84317 39461",
+  addressDisplay: "Andheri, Mumbai, Maharashtra, India",
 } as const;
 
 /**
  * Edit these paths/URLs — production can override Calendly with `CALENDLY_SCHEDULING_URL` in env.
- * Leave a social `href` empty to hide it in the UI.
  */
 export const studioBooking = {
-	calendlySchedulingPath: 'https://calendly.com/shipping-labs/discovery',
-	bookCtaLabel: 'Book your slot',
-	bookCtaShortLabel: 'Book a call',
+  calendlySchedulingPath: "https://calendly.com/devs-vipul/discovery-call",
+  bookCtaLabel: "Book your slot",
+  bookCtaShortLabel: "Book a call",
+  /** Secondary CTA — scrolls to the proposal form on the home page. */
+  formCtaLabel: "Submit a proposal",
+  formSubmitLabel: "Send proposal",
 } as const;
 
 export type StudioSocialLink = {
-	id: string;
-	label: string;
-	href: string;
-	/** Shown in footer / contact line (e.g. @handle). */
-	display: string;
+  id: "instagram" | "whatsapp" | "facebook";
+  label: string;
+  href: string;
 };
 
+/** Instagram, WhatsApp, Facebook only — edit `href` values to your real profiles. */
 export const studioSocialLinks: StudioSocialLink[] = [
-	{
-		id: 'instagram',
-		label: 'Instagram',
-		href: 'https://instagram.com/shipping.labs',
-		display: '@shipping.labs',
-	},
-	{
-		id: 'linkedin',
-		label: 'LinkedIn',
-		href: 'https://www.linkedin.com/company/shipping-labs',
-		display: 'Shipping Labs',
-	},
-	{
-		id: 'x',
-		label: 'X',
-		href: '',
-		display: '@shippinglabs',
-	},
+  {
+    id: "instagram",
+    label: "Instagram",
+    href: "https://instagram.com/shipping.labs",
+  },
+  {
+    id: "whatsapp",
+    label: "WhatsApp",
+    href: "https://wa.me/918431739461",
+  },
+  {
+    id: "facebook",
+    label: "Facebook",
+    href: "https://www.facebook.com/shipping.labs",
+  },
 ];
 
 export function visibleStudioSocialLinks(): StudioSocialLink[] {
-	return studioSocialLinks.filter(link => link.href.trim().length > 0);
+  return studioSocialLinks.filter((link) => link.href.trim().length > 0);
 }
 
 export function studioSocialSameAs(): string[] {
-	return visibleStudioSocialLinks().map(link => link.href);
+  return visibleStudioSocialLinks().map((link) => link.href);
 }
 
 export const services = [

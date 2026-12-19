@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import type { Route } from './+types/contact';
 import { seo } from '@/lib/seo';
 import { BookCallButton } from '@/components/calendly/book-call-button';
+import { ProposalFormLink } from '@/components/contact/proposal-form-link';
 import { SiteSocialLinks } from '@/components/site-social-links';
 import { socialImage, studioContact } from '@/data/site';
 import { mailtoHref, telHref } from '@/lib/contact-links';
@@ -34,7 +35,10 @@ export default function ContactPage() {
 					<div>
 						<p className="eyebrow">WHAT HAPPENS NEXT</p>
 						<h2>Reply, conversation, written estimate.</h2>
-						<BookCallButton className="button primary" />
+						<div className="button-row contact-hero-ctas">
+							<BookCallButton className="button primary" />
+							<ProposalFormLink className="button secondary" showArrow={false} />
+						</div>
 						<ul className="contact-next-list">
 							<li>Pick a time on Calendly for a live call.</li>
 							<li>Or send the form below — we reply within one business day.</li>
@@ -45,7 +49,7 @@ export default function ContactPage() {
 							Email:{' '}
 							<a href={mailtoHref({ email: studioContact.email })}>{studioContact.email}</a>. Phone:{' '}
 							<a href={telHref(studioContact.phone)}>{studioContact.phoneDisplay}</a>.{' '}
-							<SiteSocialLinks variant="inline" />
+							<SiteSocialLinks variant="icons" />
 						</p>
 						<p className="section-copy">Address: {studioContact.addressDisplay}</p>
 						<Link className="text-link" to="/free-website-audit">

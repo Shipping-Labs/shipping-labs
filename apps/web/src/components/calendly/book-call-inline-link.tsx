@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
+import { defaultCalendlySchedulingUrl } from '@/lib/calendly-url';
 import { useCalendlyUrl } from '@/hooks/use-calendly-url';
 
 type Props = {
@@ -9,7 +10,7 @@ type Props = {
 };
 
 export function BookCallInlineLink({ className = 'inline-link', children, fallbackTo = '/contact' }: Props) {
-	const schedulingUrl = useCalendlyUrl();
+	const schedulingUrl = useCalendlyUrl() ?? defaultCalendlySchedulingUrl();
 
 	if (!schedulingUrl) {
 		return (

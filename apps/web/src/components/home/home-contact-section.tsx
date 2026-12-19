@@ -1,8 +1,11 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { BookCallButton } from '@/components/calendly/book-call-button';
+import { ProposalFormLink } from '@/components/contact/proposal-form-link';
+import { HOME_INQUIRY_FORM_ID } from '@/components/contact/inquiry-form-ids';
+import { SiteSocialLinks } from '@/components/site-social-links';
 import { InquiryForm } from '@/components/contact/inquiry-form';
 import { homeContactLede } from '@/data/home-landing';
-import { studioContact } from '@/data/site';
+import { studioBooking, studioContact } from '@/data/site';
 import { mailtoHref, telHref } from '@/lib/contact-links';
 import { HOME_CONTACT_SECTION_ID } from '@/components/home/home-contact-link';
 
@@ -34,7 +37,12 @@ export function HomeContactSection() {
 						you&apos;re building.
 					</h2>
 					<p className="home-contact-lede">{homeContactLede}</p>
-					<BookCallButton className="button primary home-contact-book" />
+					<div className="button-row home-contact-ctas">
+						<BookCallButton className="button primary">
+							{studioBooking.bookCtaLabel}
+						</BookCallButton>
+						<ProposalFormLink showArrow={false} />
+					</div>
 					<ul className="home-contact-meta">
 						<li>
 							<span className="micro-label">EMAIL</span>
@@ -48,11 +56,16 @@ export function HomeContactSection() {
 							<span className="micro-label">STUDIO</span>
 							<span>{studioContact.addressDisplay}</span>
 						</li>
+						<li className="home-contact-social">
+							<span className="micro-label">CONNECT</span>
+							<SiteSocialLinks variant="icons" />
+						</li>
 					</ul>
 				</motion.div>
 
 				<motion.div
-					className="home-contact-form-wrap"
+					id={HOME_INQUIRY_FORM_ID}
+					className="home-contact-form-wrap home-inquiry-form-anchor"
 					initial={reduceMotion ? false : { opacity: 0, y: 26, scale: 0.985 }}
 					whileInView={{ opacity: 1, y: 0, scale: 1 }}
 					viewport={{ once: true, margin: '-6%' }}

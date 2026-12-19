@@ -1,5 +1,6 @@
 import { Link, NavLink } from 'react-router';
 import { BookCallButton } from '@/components/calendly/book-call-button';
+import { ProposalFormLink } from '@/components/contact/proposal-form-link';
 import { studioBooking } from '@/data/site';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
@@ -108,6 +109,7 @@ export function SiteHeader() {
 						<Brand />
 					</Link>
 
+					<div className="header-end">
 					<nav className="desktop-nav" aria-label="Main navigation">
 						{primaryNav.map(item => {
 							if ('mega' in item && item.mega) {
@@ -200,9 +202,13 @@ export function SiteHeader() {
 						})}
 					</nav>
 
-					<BookCallButton className="header-cta" onClick={closeMenus}>
-						{studioBooking.bookCtaLabel} <ArrowUpRight size={16} />
-					</BookCallButton>
+					<div className="header-actions">
+						<ProposalFormLink className="button secondary header-nav-cta" onClick={closeMenus} />
+						<BookCallButton className="button primary header-nav-cta" onClick={closeMenus}>
+							{studioBooking.bookCtaLabel} <ArrowUpRight size={18} />
+						</BookCallButton>
+					</div>
+					</div>
 
 					<button
 						className="menu-button"
@@ -274,23 +280,22 @@ export function SiteHeader() {
 								.filter(
 									item =>
 										item.to !== '/'
+										&& item.to !== '/contact'
 										&& !megaMenus.some(m => m.to === item.to || m.label === item.label),
 								)
-								.map(item =>
-									item.to === '/contact' ? (
-										<BookCallButton
-											key={item.to}
-											className="mobile-nav-contact"
-											onClick={menu.close}
-										>
-											{studioBooking.bookCtaLabel}
-										</BookCallButton>
-									) : (
-										<NavLink key={item.to} to={item.to} end onClick={menu.close}>
-											{item.label}
-										</NavLink>
-									),
-								)}
+								.map(item => (
+									<NavLink key={item.to} to={item.to} end onClick={menu.close}>
+										{item.label}
+									</NavLink>
+								))}
+							<BookCallButton className="mobile-nav-contact" onClick={menu.close}>
+								{studioBooking.bookCtaLabel}
+							</BookCallButton>
+							<ProposalFormLink
+								className="mobile-nav-proposal"
+								showArrow={false}
+								onClick={menu.close}
+							/>
 						</motion.nav>
 					) : null}
 				</AnimatePresence>

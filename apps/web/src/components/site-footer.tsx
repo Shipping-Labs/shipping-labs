@@ -71,7 +71,7 @@ export function SiteFooter() {
 					<Link to="/privacy">Privacy</Link> / <Link to="/terms">Terms</Link> /{' '}
 					<Link to="/refund-policy">Refunds</Link>
 				</p>
-				<SiteSocialLinks />
+				<SiteSocialLinks variant="icons" />
 			</div>
 		</footer>
 	);

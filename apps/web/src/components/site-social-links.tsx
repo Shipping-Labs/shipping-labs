@@ -1,48 +1,63 @@
-import { whatsappUrl } from '@/lib/contact-links';
-import { studioContact, visibleStudioSocialLinks } from '@/data/site';
+import type { StudioSocialLink } from '@/data/site';
+import { visibleStudioSocialLinks } from '@/data/site';
+import {
+	FacebookIconFilled,
+	InstagramIconFilled,
+	WhatsAppIconFilled,
+} from '@/components/social/social-brand-icons';
 
 type Props = {
 	className?: string;
-	variant?: 'footer' | 'inline';
+	variant?: 'footer' | 'inline' | 'icons';
 };
+
+const SOCIAL_ICONS = {
+	instagram: InstagramIconFilled,
+	whatsapp: WhatsAppIconFilled,
+	facebook: FacebookIconFilled,
+} as const;
+
+function SocialAnchor({
+	link,
+	showLabel = false,
+}: {
+	link: StudioSocialLink;
+	showLabel?: boolean;
+}) {
+	const Icon = SOCIAL_ICONS[link.id];
+	return (
+		<a
+			href={link.href}
+			target="_blank"
+			rel="noopener noreferrer"
+			title={link.label}
+			className="site-social-link"
+		>
+			<Icon size={showLabel ? 16 : 18} />
+			{showLabel ? <span>{link.label}</span> : <span className="sr-only">{link.label}</span>}
+		</a>
+	);
+}
 
 export function SiteSocialLinks({ className = '', variant = 'footer' }: Props) {
 	const links = visibleStudioSocialLinks();
-	const whatsapp = {
-		label: 'WhatsApp',
-		href: whatsappUrl({ phone: studioContact.phone }),
-		display: studioContact.phoneDisplay,
-	};
+	const showLabel = variant === 'inline';
+	const navClass =
+		variant === 'inline'
+			? 'site-social-links site-social-links--inline'
+			: 'site-social-links site-social-links--icons';
+
+	const content = links.map(link => (
+		<SocialAnchor key={link.id} link={link} showLabel={showLabel} />
+	));
 
 	if (variant === 'inline') {
-		return (
-			<span className={className}>
-				{links.map((link, index) => (
-					<span key={link.id}>
-						{index > 0 ? ' · ' : null}
-						<a href={link.href} target="_blank" rel="noopener noreferrer">
-							{link.display}
-						</a>
-					</span>
-				))}
-				{links.length ? ' · ' : null}
-				<a href={whatsapp.href} target="_blank" rel="noopener noreferrer">
-					WhatsApp {whatsapp.display}
-				</a>
-			</span>
-		);
+		return <span className={`${navClass} ${className}`.trim()}>{content}</span>;
 	}
 
 	return (
-		<nav className={`site-social-links ${className}`.trim()} aria-label="Social and messaging">
-			{links.map(link => (
-				<a key={link.id} href={link.href} target="_blank" rel="noopener noreferrer">
-					{link.display}
-				</a>
-			))}
-			<a href={whatsapp.href} target="_blank" rel="noopener noreferrer">
-				WhatsApp
-			</a>
+		<nav className={`${navClass} ${className}`.trim()} aria-label="Social">
+			{content}
 		</nav>
 	);
 }
