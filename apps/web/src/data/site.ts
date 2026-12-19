@@ -5,21 +5,30 @@ export const navigation = [
   { label: "Pricing", to: "/pricing" },
 ];
 
-export const footerLinks = [
+/** Footer and sitemap — live pages only (matches header / mega menu). */
+export const liveFooterCompanyLinks = [
+  { label: "How we work", to: "/how-it-works" },
   { label: "About", to: "/about" },
-  { label: "How a project works", to: "/how-it-works" },
-  { label: "Case studies", to: "/case-studies" },
-  { label: "Solutions", to: "/solutions" },
-  { label: "Technologies", to: "/technologies" },
-  { label: "Digital transformation", to: "/digital-transformation" },
-  { label: "Calculators", to: "/calculators" },
+  { label: "Contact", to: "/contact" },
   { label: "Careers", to: "/careers" },
   { label: "FAQ", to: "/faq" },
   { label: "Sitemap", to: "/sitemap" },
+] as const;
+
+export const liveFooterLegalLinks = [
   { label: "Privacy", to: "/privacy" },
   { label: "Terms", to: "/terms" },
-  { label: "Refunds", to: "/refund-policy" },
-];
+] as const;
+
+/** @deprecated Use liveFooterCompanyLinks + liveFooterLegalLinks */
+export const footerLinks = [...liveFooterCompanyLinks, ...liveFooterLegalLinks];
+
+export const studioLegal = {
+  tradeName: "Shipping Labs",
+  policyEffectiveDate: "19 December 2026",
+  governingLaw: "India",
+  jurisdiction: "Mumbai, Maharashtra",
+} as const;
 
 export const socialImage =
   "https://images.hostinger.com/a5569a14-27be-4d04-8c83-ce3e2787d37f/3bc5e2aa-7e75-49ab-a4cb-8819173fbeb0.png";
@@ -184,13 +193,13 @@ export const careerFocus = [
 
 export const legalSummaries = {
 	privacy: [
-		'The contact form is used to review your inquiry and reply by email.',
-		'Project details are handled only for conversation, planning and follow-up.',
-		'If you have a question about how your information is used, contact the studio directly.',
+		'We use contact and careers form data to reply, scope work and improve the site—we do not sell personal data.',
+		'Calendly, hosting and form providers process data on our behalf under this policy.',
+		`Questions: ${studioContact.email}.`,
 	],
 	terms: [
-		'Site content is provided for general information about the studio and its services.',
-		'Project scope, timelines and pricing are agreed separately in direct conversations.',
-		'Questions about terms or commercial arrangements can be discussed before any work begins.',
+		'Site use is governed by these terms; paid projects are governed by a signed scope or agreement.',
+		'You own bespoke deliverables when agreed and paid for; pre-existing studio tools stay ours.',
+		'Payment and cancellation rules live in your project agreement and in the payments section here.',
 	],
 };

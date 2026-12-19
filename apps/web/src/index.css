@@ -854,7 +854,20 @@ html { scroll-behavior: smooth; }
 .mobile-nav-group > span { display: block; font: 9px 'IBM Plex Mono', monospace; letter-spacing: 1px; color: var(--indigo); margin-bottom: 8px; }
 .mobile-nav-group a { display: block; padding: 8px 0 8px 4px; font-size: 12px; color: var(--subtle); border-bottom: 1px solid rgba(34,38,47,.6); }
 .mobile-nav-group a:last-child { border-bottom: 0; }
-.footer-columns { grid-template-columns: 1.2fr repeat(3, 1fr); gap: 28px 24px; align-items: start; }
+.footer-columns {
+	grid-template-columns: 1.15fr repeat(3, minmax(0, 1fr)) minmax(0, 1.05fr);
+	gap: 28px 22px;
+	align-items: start;
+}
+.footer-tagline { margin-top: 16px; color: var(--subtle); font-size: 13px; line-height: 1.75; max-width: 280px; }
+.footer-contact-line { margin-top: 14px; font-size: 12px; }
+.footer-contact-line a { color: var(--subtle); }
+.footer-contact-line a:hover { color: var(--white); }
+.footer-legal-label { margin-top: 18px; display: block; }
+.footer-mini-ctas { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+.footer-cta-btn { width: 100%; justify-content: center; padding: 13px 16px; min-height: auto; gap: 12px; font-size: 11px; }
+.footer-legal-inline { margin: 0; font-size: 11px; color: var(--subtle); }
+.footer-legal-inline a:hover { color: var(--white); }
 .footer-brand p { color: var(--subtle); font-size: 13px; line-height: 1.85; margin-top: 18px; max-width: 280px; }
 .footer-placeholder { font-size: 11px !important; opacity: .75; margin-top: 14px !important; }
 .footer-column { display: flex; flex-direction: column; gap: 8px; }
@@ -938,6 +951,53 @@ html { scroll-behavior: smooth; }
 .calculator-result { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
 .calculator-result strong { display: block; font-size: 28px; letter-spacing: -1px; font-weight: 500; margin: 12px 0 16px; }
 .calculator-result > p { color: var(--subtle); font-size: 14px; line-height: 1.85; max-width: 680px; }
+.legal-doc { padding-top: 48px; }
+.legal-effective { margin-bottom: 28px; opacity: 0.85; }
+.legal-doc-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+	gap: clamp(28px, 4vw, 48px);
+	align-items: start;
+}
+.legal-prose {
+	border: 1px solid var(--line);
+	border-radius: 6px;
+	background: linear-gradient(180deg, rgba(12, 15, 21, 0.6) 0%, rgba(8, 10, 16, 0.35) 100%);
+	padding: clamp(20px, 3vw, 36px) clamp(22px, 3.5vw, 40px);
+}
+.legal-section { padding: 26px 0; border-top: 1px solid var(--line); scroll-margin-top: 100px; }
+.legal-section:first-child { padding-top: 0; border-top: 0; }
+.legal-section h2 {
+	font-size: clamp(20px, 2vw, 24px);
+	font-weight: 500;
+	letter-spacing: -0.45px;
+	margin-bottom: 16px;
+	color: var(--white);
+}
+.legal-section p {
+	color: var(--subtle);
+	font-size: 14px;
+	line-height: 1.92;
+	margin-bottom: 14px;
+	max-width: none;
+}
+.legal-section p:last-child { margin-bottom: 0; }
+.legal-list {
+	margin: 12px 0 0;
+	padding-left: 1.15rem;
+	color: var(--subtle);
+	font-size: 14px;
+	line-height: 1.85;
+}
+.legal-list li { margin-bottom: 10px; }
+.legal-list li:last-child { margin-bottom: 0; }
+.legal-aside { position: sticky; top: 100px; padding: 26px 24px; display: flex; flex-direction: column; gap: 12px; }
+.legal-aside strong { font-size: 18px; font-weight: 500; letter-spacing: -0.35px; line-height: 1.35; }
+.legal-aside-copy { color: var(--subtle); font-size: 13px; line-height: 1.8; margin: 0; }
+.legal-aside-note { color: var(--subtle); font-size: 12px; line-height: 1.7; margin: 8px 0 0; }
+.legal-aside-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+.legal-aside-actions .button { justify-content: center; width: 100%; min-height: 48px; }
+.legal-aside-link { margin-top: 6px; font-size: 12px; }
 .legal-long { display: grid; grid-template-columns: 1.2fr .8fr; gap: 36px; }
 .legal-block { padding: 22px 0; border-top: 1px solid var(--line); }
 .legal-block h2 { font-size: 22px; font-weight: 500; letter-spacing: -.4px; margin-bottom: 14px; }
@@ -952,7 +1012,11 @@ html { scroll-behavior: smooth; }
  .related-grid, .use-case-grid, .trust-bar, .sitemap-columns { grid-template-columns: 1fr 1fr; }
 }
 @media(max-width:800px) {
- .related-grid, .use-case-grid, .trust-bar, .calculator-grid, .check-grid, .legal-long, .sitemap-columns { grid-template-columns: 1fr; }
+ .related-grid, .use-case-grid, .trust-bar, .calculator-grid, .check-grid, .legal-long, .legal-doc-layout, .sitemap-columns { grid-template-columns: 1fr; }
+ .legal-aside { position: static; }
+ .footer-columns { grid-template-columns: 1fr 1fr; }
+ .footer-mini-ctas { flex-direction: row; flex-wrap: wrap; }
+ .footer-cta-btn { width: auto; flex: 1 1 140px; }
  .index-row { grid-template-columns: 28px 1fr 24px; gap: 12px; }
  .sticky-cta { flex-direction: column; align-items: stretch; }
  .cover-item { grid-template-columns: 28px 1fr; }

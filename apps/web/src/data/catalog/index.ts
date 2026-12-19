@@ -171,7 +171,6 @@ export function allCatalogPaths(): string[] {
 		'/digital-transformation',
 		'/case-studies',
 		'/faq',
-		'/refund-policy',
 		'/privacy-policy',
 		'/terms-and-conditions',
 		'/sitemap',

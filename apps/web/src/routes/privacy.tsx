@@ -1,10 +1,13 @@
 import { Link } from 'react-router';
-import { BookCallButton } from '@/components/calendly/book-call-button';
 import { ArrowUpRight } from 'lucide-react';
 import type { Route } from './+types/privacy';
-import { socialImage, studioContact } from '@/data/site';
+import { socialImage, studioContact, studioLegal } from '@/data/site';
+import { privacyPolicySections } from '@/data/legal-copy';
 import { seo } from '@/lib/seo';
 import { PageIntro } from '@/components/page-intro';
+import { LegalDocument } from '@/components/legal/legal-document';
+import { BookCallButton } from '@/components/calendly/book-call-button';
+import { ProposalFormLink } from '@/components/contact/proposal-form-link';
 
 export function meta({ matches, location }: Route.MetaArgs) {
 	return seo(
@@ -12,50 +15,11 @@ export function meta({ matches, location }: Route.MetaArgs) {
 		{
 			title: 'Privacy Policy | Shipping Labs',
 			description:
-				'How Shipping Labs collects, uses and protects personal data from the website, contact forms, calculators and hiring inquiries.',
+				'How Shipping Labs collects, uses and protects personal data from shipping-labs.in, contact forms, Calendly booking and careers inquiries.',
 			image: socialImage,
 		},
 	);
 }
-
-const sections = [
-	{
-		title: 'Who we are',
-		body: `Shipping Labs is a software and product engineering studio. Legal entity: [PLACEHOLDER: legal entity name]. Address: ${studioContact.addressDisplay}. Contact: ${studioContact.email}. Phone: ${studioContact.phoneDisplay}.`,
-	},
-	{
-		title: 'What this policy covers',
-		body: 'This policy covers personal data collected through shipping-labs.in — including contact forms, calculator inputs you choose to submit, careers inquiries and basic analytics.',
-	},
-	{
-		title: 'Data we collect',
-		body: 'Contact and careers forms may collect name, email, company or product name, budget band, message, portfolio URL and similar fields you submit. Calculators may collect the inputs you enter and an optional email if you request a copy of results. We may collect standard server and analytics data such as pages viewed and approximate location derived from IP.',
-	},
-	{
-		title: 'Why we use it',
-		body: 'We use this data to reply to inquiries, prepare written scopes and estimates, improve the site, and — where you ask — send calculator results. We do not sell personal data.',
-	},
-	{
-		title: 'Cookies and analytics',
-		body: 'We use modest analytics and any cookies required for the site to function. You can control cookies in your browser. A fuller cookie notice can be added when a consent tool is configured.',
-	},
-	{
-		title: 'Processors and transfers',
-		body: 'We may use processors for hosting, email and analytics. The studio is based in India and works with clients in the US, UK, EU and elsewhere, so data may be processed across those regions with appropriate safeguards.',
-	},
-	{
-		title: 'Retention and security',
-		body: 'We keep inquiry data only as long as needed for the conversation and ordinary business records, then delete or anonymise it. We apply practical security measures; no method is perfect.',
-	},
-	{
-		title: 'Your rights',
-		body: 'Depending on where you live, you may have rights under GDPR, India’s DPDP Act or similar laws — including access, correction and deletion. Contact us to exercise them. Children should not use the contact forms for personal services.',
-	},
-	{
-		title: 'Changes',
-		body: 'We may update this policy. The date of the latest meaningful change will be noted here when published.',
-	},
-];
 
 export default function PrivacyPage() {
 	return (
@@ -63,27 +27,32 @@ export default function PrivacyPage() {
 			<PageIntro
 				label="PRIVACY"
 				title="Privacy policy."
-				description="How Shipping Labs collects, uses and protects personal data from the website, contact forms, calculators and hiring inquiries."
+				description="How we handle personal data when you use our site, book a call, or send an inquiry."
 			/>
-			<section className="section content-section legal-long">
-				{sections.map(section => (
-					<article key={section.title} className="legal-block">
-						<h2>{section.title}</h2>
-						<p>{section.body}</p>
-					</article>
-				))}
-				<aside className="stat-card legal-card">
-					<p className="micro-label">QUESTIONS</p>
-					<strong>Need more detail about a submission?</strong>
-					<p>
-						Use the contact page or email{' '}
-						<a href={`mailto:${studioContact.email}`}>{studioContact.email}</a>.
-					</p>
-					<BookCallButton className="button secondary">
-						Book your slot <ArrowUpRight size={18} />
-					</BookCallButton>
-				</aside>
-			</section>
+			<LegalDocument
+				effectiveLabel={`LAST UPDATED · ${studioLegal.policyEffectiveDate.toUpperCase()}`}
+				sections={privacyPolicySections}
+				aside={
+					<>
+						<p className="micro-label">QUESTIONS</p>
+						<strong>Ask about a submission</strong>
+						<p className="legal-aside-copy">
+							Email{' '}
+							<a href={`mailto:${studioContact.email}`}>{studioContact.email}</a> or use the
+							contact page.
+						</p>
+						<div className="legal-aside-actions">
+							<BookCallButton className="button primary">
+								Book your slot <ArrowUpRight size={18} />
+							</BookCallButton>
+							<ProposalFormLink className="button secondary" showArrow={false} />
+						</div>
+						<Link className="text-link legal-aside-link" to="/terms">
+							Read terms <ArrowUpRight size={16} />
+						</Link>
+					</>
+				}
+			/>
 		</>
 	);
 }

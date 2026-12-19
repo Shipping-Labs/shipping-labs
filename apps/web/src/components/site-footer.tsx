@@ -1,12 +1,20 @@
 import { Link } from 'react-router';
-import { ArrowUpRight } from 'lucide-react';
 import { Brand } from '@/components/brand';
 import { SiteSocialLinks } from '@/components/site-social-links';
-import { archivedCatalogHubs, coreMegaMenus } from '@/data/mega-menu';
-import { showArchivedCatalogInUI } from '@/lib/archived-catalog';
+import { visibleServiceClusters } from '@/data/mega-menu';
+import {
+	liveFooterCompanyLinks,
+	liveFooterLegalLinks,
+	studioBooking,
+	studioContact,
+} from '@/data/site';
+import { mailtoHref } from '@/lib/contact-links';
+import { ProposalFormLink } from '@/components/contact/proposal-form-link';
+import { BookCallButton } from '@/components/calendly/book-call-button';
+import { ArrowUpRight } from 'lucide-react';
 
 export function SiteFooter() {
-	const showArchived = showArchivedCatalogInUI();
+	const serviceClusters = visibleServiceClusters();
 
 	return (
 		<footer className="site-footer">
@@ -15,61 +23,59 @@ export function SiteFooter() {
 					<Link to="/">
 						<Brand />
 					</Link>
-					<p>
-						Software studio for web, mobile, AI and cloud.
+					<p className="footer-tagline">
+						AI and software built on your data.
 						<br />
-						Code you own. Straightforward delivery.
+						Design, build, and hand over code you own.
 					</p>
-					{showArchived ? (
-						<Link className="text-link" to="/archive/v1" style={{ marginTop: 20 }}>
-							Archived menus &amp; pages <ArrowUpRight size={16} />
-						</Link>
-					) : null}
+					<p className="footer-contact-line">
+						<a href={mailtoHref({ email: studioContact.email })}>{studioContact.email}</a>
+					</p>
 				</div>
 
-				{coreMegaMenus.map(menu => (
-					<div key={menu.id} className="footer-column">
-						<span className="micro-label">{menu.label.toUpperCase()}</span>
-						<Link to={menu.to}>All {menu.label.toLowerCase()}</Link>
-						{menu.columns
-							.flat()
-							.flatMap(group =>
-								group.links.slice(0, 4).map(link => (
-									<Link key={link.to} to={link.to}>
-										{link.label}
-									</Link>
-								)),
-							)
-							.slice(0, 8)}
+				{serviceClusters.map(cluster => (
+					<div key={cluster.anchor} className="footer-column">
+						<span className="micro-label">{cluster.label.toUpperCase()}</span>
+						<Link to={cluster.anchor}>All {cluster.label.toLowerCase()}</Link>
+						{cluster.items.slice(0, 5).map(item => (
+							<Link key={item.path} to={item.path}>
+								{item.title}
+							</Link>
+						))}
 					</div>
 				))}
 
 				<div className="footer-column">
-					{showArchived ? (
-						<>
-							<span className="micro-label">ARCHIVED</span>
-							{archivedCatalogHubs.map(hub => (
-								<Link key={hub.to} to={hub.to}>
-									{hub.label}
-								</Link>
-							))}
-						</>
-					) : null}
-					<span className="micro-label" style={{ marginTop: showArchived ? 16 : 0 }}>
-						COMPANY
-					</span>
-					<Link to="/about">About</Link>
-					<Link to="/faq">FAQ</Link>
-					<Link to="/careers">Careers</Link>
-					<Link to="/sitemap">Sitemap</Link>
+					<span className="micro-label">COMPANY</span>
+					{liveFooterCompanyLinks.map(link => (
+						<Link key={link.to} to={link.to}>
+							{link.label}
+						</Link>
+					))}
+					<span className="micro-label footer-legal-label">LEGAL</span>
+					{liveFooterLegalLinks.map(link => (
+						<Link key={link.to} to={link.to}>
+							{link.label}
+						</Link>
+					))}
+					<div className="footer-mini-ctas">
+						<BookCallButton className="button primary footer-cta-btn">
+							{studioBooking.bookCtaLabel} <ArrowUpRight size={16} />
+						</BookCallButton>
+						<ProposalFormLink className="button secondary footer-cta-btn" showArrow={false} />
+					</div>
 				</div>
 			</div>
 
 			<div className="footer-bottom">
 				<span>© 2026 Shipping Labs</span>
-				<p>
-					<Link to="/privacy">Privacy</Link> / <Link to="/terms">Terms</Link> /{' '}
-					<Link to="/refund-policy">Refunds</Link>
+				<p className="footer-legal-inline">
+					{liveFooterLegalLinks.map((link, index) => (
+						<span key={link.to}>
+							{index > 0 ? ' · ' : null}
+							<Link to={link.to}>{link.label}</Link>
+						</span>
+					))}
 				</p>
 				<SiteSocialLinks variant="icons" />
 			</div>

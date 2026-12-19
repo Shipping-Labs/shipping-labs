@@ -19,7 +19,6 @@ const STATIC_PATHS = [
 	'/faq',
 	'/privacy',
 	'/terms',
-	'/refund-policy',
 	'/sitemap',
 	'/calculators',
 	'/app-cost-calculator',

@@ -23,14 +23,13 @@ const publicCore = [
 	{ to: '/', label: 'Home' },
 	{ to: '/about', label: 'About' },
 	{ to: '/services', label: 'Services' },
-	{ to: '/how-it-works', label: 'How a project works' },
-	{ to: '/pricing', label: 'Pricing' },
+	{ to: '/how-it-works', label: 'How we work' },
 	{ to: '/contact', label: 'Contact' },
 	{ to: '/careers', label: 'Careers' },
 	{ to: '/faq', label: 'FAQ' },
 	{ to: '/privacy', label: 'Privacy' },
 	{ to: '/terms', label: 'Terms' },
-	{ to: '/refund-policy', label: 'Refund policy' },
+	{ to: '/sitemap', label: 'Sitemap' },
 ] as const;
 
 function Group({ title, items }: { title: string; items: Array<{ to: string; label: string }> }) {
