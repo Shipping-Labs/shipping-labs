@@ -30,8 +30,8 @@ export const studioLegal = {
   jurisdiction: "Mumbai, Maharashtra",
 } as const;
 
-export const socialImage =
-  "https://images.hostinger.com/a5569a14-27be-4d04-8c83-ce3e2787d37f/3bc5e2aa-7e75-49ab-a4cb-8819173fbeb0.png";
+/** Default Open Graph / Twitter card (logo kit `og-image-dark`). */
+export const socialImage = "/og-image.png";
 
 /** Public reach-out details shown on contact, footer-adjacent copy, and legal pages. */
 export const studioContact = {
