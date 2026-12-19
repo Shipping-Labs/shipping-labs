@@ -11,6 +11,7 @@ import { ReadinessSection } from '@/components/catalog-experience/sections/readi
 import { useCatalogChrome } from '@/components/catalog-experience/use-catalog-chrome';
 import type { ServiceExperienceConfig } from '@/data/catalog/flagships/service-experience-types';
 import '@/components/catalog-experience/catalog-xp.css';
+import { ServicePageFaqSection } from '@/components/faq/service-page-faq-section';
 
 export function ChatbotServiceExperience({ config }: { config: ServiceExperienceConfig }) {
 	useCatalogChrome(config.slug);
@@ -64,33 +65,7 @@ export function ChatbotServiceExperience({ config }: { config: ServiceExperience
 
 			<ReadinessSection h2={config.readiness.h2} body={config.readiness.body} />
 
-			<section className="cxp-band-light cxp-band-full" data-cxp-light-band id="faq">
-				<div className="cxp-wrap cxp-faq">
-					<div className="cxp-faq-intro">
-						<h2 className="cxp-h2 cxp-h2--dark">Questions we hear</h2>
-						<p>
-							Still stuck?{' '}
-							<Link to="/contact" className="cxp-link-strong">
-								Ask us directly
-							</Link>{' '}
-							— a real person replies.
-						</p>
-					</div>
-					<div className="cxp-faq-list">
-						{config.faqs.map(item => (
-							<details key={item.q} className="cxp-faq-item">
-								<summary>
-									<span className="cxp-faq-q">{item.q}</span>
-									<span className="cxp-faq-toggle" aria-hidden="true" />
-								</summary>
-								<div className="cxp-faq-answer">
-									<p>{item.a}</p>
-								</div>
-							</details>
-						))}
-					</div>
-				</div>
-			</section>
+			<ServicePageFaqSection items={config.faqs} />
 
 			<section className="cxp-final-cta cxp-band-dark">
 				<h2>{config.finalCta.h2}</h2>

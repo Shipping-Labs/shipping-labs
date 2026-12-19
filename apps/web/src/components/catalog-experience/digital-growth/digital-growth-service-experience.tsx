@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { ArrowUpRight, BarChart3, FileStack, Route, Check } from 'lucide-react';
 import '@/components/catalog-experience/catalog-xp.css';
+import { ServicePageFaqSection } from '@/components/faq/service-page-faq-section';
 import { BookCallButton } from '@/components/calendly/book-call-button';
 import { Breadcrumb } from '@/components/catalog/breadcrumb';
 import { CatalogHandoffSection } from '@/components/catalog-experience/sections/catalog-handoff-section';
@@ -123,33 +124,7 @@ export function DigitalGrowthServiceExperience({ config }: { config: ServiceExpe
 
 			<ReadinessSection h2={config.readiness.h2} body={config.readiness.body} />
 
-			<section className="cxp-band-light cxp-band-full" data-cxp-light-band id="faq">
-				<div className="cxp-wrap cxp-faq">
-					<div className="cxp-faq-intro">
-						<h2 className="cxp-h2 cxp-h2--dark">Questions we hear</h2>
-						<p>
-							Still stuck?{' '}
-							<Link to="/contact" className="cxp-link-strong">
-								Ask us directly
-							</Link>{' '}
-							— a real person replies.
-						</p>
-					</div>
-					<div className="cxp-faq-list">
-						{config.faqs.map(item => (
-							<details key={item.q} className="cxp-faq-item">
-								<summary>
-									<span className="cxp-faq-q">{item.q}</span>
-									<span className="cxp-faq-toggle" aria-hidden="true" />
-								</summary>
-								<div className="cxp-faq-answer">
-									<p>{item.a}</p>
-								</div>
-							</details>
-						))}
-					</div>
-				</div>
-			</section>
+			<ServicePageFaqSection items={config.faqs} />
 
 			<section className="cxp-final-cta cxp-band-dark">
 				<h2>{config.finalCta.h2}</h2>

@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import '@/components/catalog-experience/catalog-xp.css';
+import { ServicePageFaqSection } from '@/components/faq/service-page-faq-section';
 import {
 	AlertTriangle,
 	ArrowUpRight,
@@ -295,33 +296,19 @@ export function LegacyModernizationExperience({ config }: { config: ServiceExper
 				</div>
 			</section>
 
-			<section className="cxp-band-light cxp-band-full" data-cxp-light-band id="faq">
-				<div className="cxp-wrap cxp-faq">
-					<div className="cxp-faq-intro">
-						<h2 className="cxp-h2 cxp-h2--dark">Legacy modernization FAQ</h2>
-						<p>
-							Still relying on software from another era?{' '}
-							<Link to="/contact" className="cxp-link-strong">
-								Schedule a consultation
-							</Link>{' '}
-							—we can discuss NDA and confidentiality before you share materials.
-						</p>
-					</div>
-					<div className="cxp-faq-list">
-						{config.faqs.map(item => (
-							<details key={item.q} className="cxp-faq-item">
-								<summary>
-									<span className="cxp-faq-q">{item.q}</span>
-									<span className="cxp-faq-toggle" aria-hidden="true" />
-								</summary>
-								<div className="cxp-faq-answer">
-									<p>{item.a}</p>
-								</div>
-							</details>
-						))}
-					</div>
-				</div>
-			</section>
+			<ServicePageFaqSection
+				items={config.faqs}
+				title="Legacy modernization FAQ"
+				intro={
+					<p>
+						Still relying on software from another era?{' '}
+						<Link to="/contact" className="cxp-link-strong">
+							Schedule a consultation
+						</Link>{' '}
+						—we can discuss NDA and confidentiality before you share materials.
+					</p>
+				}
+			/>
 
 			<section className="cxp-final-cta cxp-band-dark">
 				<h2>Still relying on software built for another era?</h2>

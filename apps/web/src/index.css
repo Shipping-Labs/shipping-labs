@@ -621,11 +621,85 @@ html { scroll-behavior: smooth; }
 .related-card p { color: var(--subtle); font-size: 13px; line-height: 1.75; }
 .trust-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 22px 0; }
 .trust-bar > span { display: flex; gap: 10px; align-items: flex-start; font-size: 11px; line-height: 1.6; }
-.faq-list { border-top: 1px solid var(--line); }
-.faq-item { border-bottom: 1px solid var(--line); padding: 18px 0; }
-.faq-item summary { cursor: pointer; font-size: 15px; font-weight: 500; list-style: none; }
-.faq-item summary::-webkit-details-marker { display: none; }
-.faq-item p { color: var(--subtle); font-size: 13px; line-height: 1.85; margin-top: 12px; max-width: 720px; }
+/* Shared FAQ accordion (site + catalog pages) */
+.faq-accordion { border-top: 1px solid var(--line); }
+.faq-accordion-item { border-bottom: 1px solid var(--line); padding: 18px 0; }
+.faq-accordion-item summary {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 20px;
+	cursor: pointer;
+	font-size: 16px;
+	font-weight: 500;
+	letter-spacing: -0.3px;
+	color: var(--white);
+	list-style: none;
+}
+.faq-accordion-item summary::-webkit-details-marker { display: none; }
+.faq-accordion-q { flex: 1; min-width: 0; }
+.faq-accordion-toggle {
+	position: relative;
+	flex-shrink: 0;
+	width: 22px;
+	height: 22px;
+	margin-top: 2px;
+	color: var(--subtle);
+}
+.faq-accordion-toggle::before,
+.faq-accordion-toggle::after {
+	content: '';
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	border-radius: 1px;
+	background: currentColor;
+	transform: translate(-50%, -50%);
+	transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.28s ease;
+}
+.faq-accordion-toggle::before { width: 14px; height: 2px; }
+.faq-accordion-toggle::after {
+	width: 2px;
+	height: 14px;
+	transform: translate(-50%, -50%) scaleY(1);
+	transform-origin: center;
+}
+.faq-accordion-item[open] .faq-accordion-toggle { color: var(--white); }
+.faq-accordion-item[open] .faq-accordion-toggle::after {
+	transform: translate(-50%, -50%) scaleY(0);
+	opacity: 0;
+}
+.faq-accordion-answer {
+	display: grid;
+	grid-template-rows: 0fr;
+	transition: grid-template-rows 0.38s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.faq-accordion-item[open] .faq-accordion-answer { grid-template-rows: 1fr; }
+.faq-accordion-answer > p {
+	overflow: hidden;
+	min-height: 0;
+	margin: 0;
+	padding-top: 0;
+	font-size: 14px;
+	line-height: 1.85;
+	color: var(--subtle);
+	max-width: 720px;
+	opacity: 0;
+	transition: opacity 0.32s ease 0.04s, padding-top 0.38s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.faq-accordion-item[open] .faq-accordion-answer > p {
+	opacity: 1;
+	padding-top: 14px;
+}
+.faq-accordion--light { border-top: none; }
+.faq-accordion--light .faq-accordion-item {
+	border-top: 1px solid #b8bcc6;
+	border-bottom: none;
+	padding: 18px 0;
+}
+.faq-accordion--light .faq-accordion-item summary { color: #0a0c10; font-weight: 600; }
+.faq-accordion--light .faq-accordion-toggle { color: #0a0c10; }
+.faq-accordion--light .faq-accordion-answer > p { color: #3d424d; font-size: 15px; line-height: 1.75; max-width: none; }
 .catalog-steps li { grid-template-columns: 48px 1fr; }
 .stack-tags { margin-top: 8px; }
 .inline-link { color: var(--cyan); text-decoration: underline; text-underline-offset: 3px; }
@@ -909,11 +983,6 @@ html { scroll-behavior: smooth; }
 .related-card:hover { border-color: var(--indigo); }
 .related-card strong { display: block; margin-top: 12px; font-size: 18px; font-weight: 500; letter-spacing: -.4px; }
 .related-card p { margin-top: 12px; color: var(--subtle); font-size: 12px; line-height: 1.8; }
-.faq-list { border-top: 1px solid var(--line); }
-.faq-item { border-bottom: 1px solid var(--line); padding: 18px 0; }
-.faq-item summary { cursor: pointer; font-size: 16px; font-weight: 500; letter-spacing: -.3px; list-style: none; }
-.faq-item summary::-webkit-details-marker { display: none; }
-.faq-item p { margin-top: 14px; color: var(--subtle); font-size: 14px; line-height: 1.85; max-width: 720px; }
 .trust-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; padding: 24px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 28px 0; }
 .trust-bar > span { display: flex; align-items: flex-start; gap: 10px; font-size: 12px; line-height: 1.6; }
 .catalog-cta { margin-top: 10px; }
