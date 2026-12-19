@@ -32,6 +32,53 @@ export const studioContact = {
 	addressDisplay: 'Andheri, Mumbai, Maharashtra, India',
 } as const;
 
+/**
+ * Edit these paths/URLs — production can override Calendly with `CALENDLY_SCHEDULING_URL` in env.
+ * Leave a social `href` empty to hide it in the UI.
+ */
+export const studioBooking = {
+	calendlySchedulingPath: 'https://calendly.com/shipping-labs/discovery',
+	bookCtaLabel: 'Book your slot',
+	bookCtaShortLabel: 'Book a call',
+} as const;
+
+export type StudioSocialLink = {
+	id: string;
+	label: string;
+	href: string;
+	/** Shown in footer / contact line (e.g. @handle). */
+	display: string;
+};
+
+export const studioSocialLinks: StudioSocialLink[] = [
+	{
+		id: 'instagram',
+		label: 'Instagram',
+		href: 'https://instagram.com/shipping.labs',
+		display: '@shipping.labs',
+	},
+	{
+		id: 'linkedin',
+		label: 'LinkedIn',
+		href: 'https://www.linkedin.com/company/shipping-labs',
+		display: 'Shipping Labs',
+	},
+	{
+		id: 'x',
+		label: 'X',
+		href: '',
+		display: '@shippinglabs',
+	},
+];
+
+export function visibleStudioSocialLinks(): StudioSocialLink[] {
+	return studioSocialLinks.filter(link => link.href.trim().length > 0);
+}
+
+export function studioSocialSameAs(): string[] {
+	return visibleStudioSocialLinks().map(link => link.href);
+}
+
 export const services = [
 	{
 		number: '01',

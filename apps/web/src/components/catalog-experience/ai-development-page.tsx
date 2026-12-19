@@ -119,9 +119,9 @@ export function AiDevelopmentExperience() {
 			<section className="cxp-final-cta cxp-band-dark">
 				<h2>Ready when your data is — honest when it isn&apos;t.</h2>
 				<p>Tell us the outcome. We will scope the smallest step that proves it.</p>
-				<Link className="button primary" to="/contact">
-					Book a consultation <ArrowUpRight size={18} />
-				</Link>
+				<BookCallButton className="button primary">
+					Book your slot <ArrowUpRight size={18} />
+				</BookCallButton>
 			</section>
 		</div>
 	);

@@ -1,12 +1,9 @@
 import { DeliveryBento } from '@/components/studio-bento/delivery-bento';
-import { studioBentoTiles } from '@/data/studio-bento';
-import { showArchivedServiceClustersInUI } from '@/lib/archived-service-clusters';
+import { homeStudioBentoTiles } from '@/data/studio-bento';
 import '@/components/catalog-experience/catalog-xp.css';
 
 export function StudioBentoSection() {
-	const items = showArchivedServiceClustersInUI()
-		? studioBentoTiles
-		: studioBentoTiles.filter(tile => tile.id !== 'seo');
+	const items = homeStudioBentoTiles();
 	return (
 		<DeliveryBento
 			items={items}

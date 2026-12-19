@@ -1,7 +1,8 @@
 import { Link } from 'react-router';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { HeroSystem } from '@/components/home/hero-system';
-import { HomeContactLink } from '@/components/home/home-contact-link';
+import { BookCallButton } from '@/components/calendly/book-call-button';
+import { studioBooking } from '@/data/site';
 
 export function Hero() {
  return (
@@ -19,9 +20,9 @@ export function Hero() {
      We design and build AI features and products on your data, with clear milestones, agreed targets, and full ownership of the source code.
     </p>
     <div className="button-row">
-     <HomeContactLink className="button primary">
-      Book a free call <ArrowUpRight size={18} />
-     </HomeContactLink>
+     <BookCallButton className="button primary">
+      {studioBooking.bookCtaShortLabel} <ArrowUpRight size={18} />
+     </BookCallButton>
      <Link className="button secondary" to="/services">
       See all services <ArrowRight size={18} />
      </Link>

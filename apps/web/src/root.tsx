@@ -9,7 +9,8 @@ import {
 } from 'react-router';
 import type { Route } from './+types/root';
 import stylesheet from '@/index.css?url';
-import { normalizeCalendlyUrl } from '@/lib/calendly-url.server';
+import { studioBooking } from '@/data/site';
+import { normalizeCalendlyUrl } from '@/lib/calendly-url';
 import { siteOrigin } from '@/lib/site-origin.server';
 import { HorizonsPreviewScripts } from './horizons-preview-scripts';
 import { SiteHeader } from '@/components/site-header';
@@ -40,7 +41,9 @@ export const links: Route.LinksFunction = () => [
  */
 export function loader({ request }: Route.LoaderArgs) {
 	const origin = siteOrigin(request);
-	const calendlySchedulingUrl = normalizeCalendlyUrl(process.env.CALENDLY_SCHEDULING_URL);
+	const calendlySchedulingUrl =
+		normalizeCalendlyUrl(process.env.CALENDLY_SCHEDULING_URL)
+		?? normalizeCalendlyUrl(studioBooking.calendlySchedulingPath);
 
 	return data(
 		{ origin, calendlySchedulingUrl },

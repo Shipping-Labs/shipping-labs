@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import { ArrowUpRight } from 'lucide-react';
+import { BookCallButton } from '@/components/calendly/book-call-button';
 import type { CatalogPage } from '@/data/catalog';
 import { Breadcrumb } from '@/components/catalog/breadcrumb';
 import { FaqList } from '@/components/catalog/faq-list';
@@ -48,9 +49,9 @@ export function DetailView({
 					<p className="intro-description" style={{ marginTop: 16 }}>{page.angle}</p>
 				) : null}
 				<div className="button-row">
-					<Link className="button primary" to="/contact">
-						Let’s talk <ArrowUpRight size={18} />
-					</Link>
+					<BookCallButton className="button primary">
+						Book your slot <ArrowUpRight size={18} />
+					</BookCallButton>
 					<a className="button secondary" href={richContent ? '#page-body' : '#whats-included'}>
 						{richContent ? 'Read more' : 'What’s included'}
 					</a>
@@ -188,18 +189,18 @@ export function DetailView({
 							. A consultation turns them into a real estimate.
 						</p>
 					</div>
-					<Link className="button primary" to="/contact">
-						Let’s talk <ArrowUpRight size={18} />
-					</Link>
+					<BookCallButton className="button primary">
+						Book your slot <ArrowUpRight size={18} />
+					</BookCallButton>
 				</div>
 			</section>
 
 			<ContactCallout />
 			<div className="sticky-cta">
 				<span>Questions about {page.navTitle.toLowerCase()}?</span>
-				<Link className="button primary" to="/contact">
-					Book a consultation <ArrowUpRight size={16} />
-				</Link>
+				<BookCallButton className="button primary">
+					Book your slot <ArrowUpRight size={16} />
+				</BookCallButton>
 			</div>
 		</>
 	);

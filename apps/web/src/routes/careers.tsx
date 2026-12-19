@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { BookCallInlineLink } from '@/components/calendly/book-call-inline-link';
 import { ArrowUpRight } from 'lucide-react';
 import type { Route } from './+types/careers';
 import { seo } from '@/lib/seo';
@@ -97,9 +98,7 @@ export default function CareersPage() {
 					</form>
 					<p className="section-copy" style={{ marginTop: 18 }}>
 						Or{' '}
-						<Link className="inline-link" to="/contact">
-							write to the studio
-						</Link>{' '}
+						<BookCallInlineLink className="inline-link">book your slot</BookCallInlineLink>{' '}
 						directly.
 					</p>
 				</aside>

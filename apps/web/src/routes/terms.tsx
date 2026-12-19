@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { BookCallButton } from '@/components/calendly/book-call-button';
 import { ArrowUpRight } from 'lucide-react';
 import type { Route } from './+types/terms';
 import { socialImage } from '@/data/site';
@@ -87,9 +88,9 @@ export default function TermsPage() {
 					<p className="micro-label">NEXT STEP</p>
 					<strong>Project specifics are agreed in a written scope.</strong>
 					<p>If you are exploring a project, start on the contact form.</p>
-					<Link className="button secondary" to="/contact">
-						Start a conversation <ArrowUpRight size={18} />
-					</Link>
+					<BookCallButton className="button secondary">
+						Book your slot <ArrowUpRight size={18} />
+					</BookCallButton>
 				</aside>
 			</section>
 		</>

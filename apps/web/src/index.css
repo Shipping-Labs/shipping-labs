@@ -245,6 +245,10 @@ form > .field-error { margin-top: 20px; }
 .footer-top p { color: var(--subtle); font-size: 12px; line-height: 1.9; margin-top: 20px; }
 .footer-top nav { display: grid; grid-template-columns: 1fr 1fr; align-content: start; gap: 19px 24px; font-size: 11px; color: var(--subtle); }.footer-top a:hover { color: var(--white); }
 .instagram { display: grid; grid-template-columns: 1fr auto; align-content: start; font-size: 12px; gap: 13px; }.instagram span { grid-column: 1/-1; color: var(--subtle); font-size: 11px; }
+.site-social-links { display: flex; flex-wrap: wrap; gap: 14px 20px; justify-content: flex-end; font-size: 12px; }
+.site-social-links a { color: var(--subtle); }
+.site-social-links a:hover { color: var(--white); }
+.home-contact-book { margin: 22px 0 8px; display: inline-flex; }
 .footer-bottom { padding-top: 24px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 25px; color: var(--subtle); font-size: 9px; line-height: 1.8; }.footer-bottom > span:last-child { font-family: 'IBM Plex Mono', monospace; }
 @media(min-width:1600px) { .hero { min-height: 850px; } }
 @media(max-width:1100px) {

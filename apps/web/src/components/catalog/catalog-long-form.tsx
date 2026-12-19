@@ -1,6 +1,8 @@
 import { Link } from 'react-router';
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
+import { BookCallButton } from '@/components/calendly/book-call-button';
+import { BookCallInlineLink } from '@/components/calendly/book-call-inline-link';
 import type { CatalogContentSection } from '@/data/catalog';
 
 const fade = {
@@ -30,9 +32,9 @@ export function CatalogLongForm({ sections }: { sections: CatalogContentSection[
 										<p className="intro-description">{section.paragraphs[0]}</p>
 									) : null}
 								</div>
-								<Link className="button primary" to="/contact">
-									Book a consultation <ArrowUpRight size={18} />
-								</Link>
+								<BookCallButton className="button primary">
+									Book your slot <ArrowUpRight size={18} />
+								</BookCallButton>
 							</div>
 						</motion.section>
 					);
@@ -142,9 +144,7 @@ export function CatalogLongForm({ sections }: { sections: CatalogContentSection[
 						{section.kind === 'related' ? (
 							<p className="pricing-note">
 								See related pages in the footer catalog or{' '}
-								<Link to="/contact" className="inline-link">
-									ask for a recommendation
-								</Link>
+								<BookCallInlineLink className="inline-link">book your slot</BookCallInlineLink>
 								.
 							</p>
 						) : null}

@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { BookCallInlineLink } from '@/components/calendly/book-call-inline-link';
 import { ArrowUpRight } from 'lucide-react';
 import type { Route } from './+types/calculators';
 import { seo } from '@/lib/seo';
@@ -72,9 +73,9 @@ export default function CalculatorsIndexPage() {
 				<p className="section-copy" style={{ marginTop: 28 }}>
 					Use the results to prepare a consultation. Third-party fees (hosting, stores, model APIs) are extra.
 				</p>
-				<Link className="text-link" to="/contact">
-					Book a consultation <ArrowUpRight size={18} />
-				</Link>
+				<BookCallInlineLink className="text-link">
+					Book your slot <ArrowUpRight size={18} />
+				</BookCallInlineLink>
 			</section>
 			<ContactCallout />
 		</>

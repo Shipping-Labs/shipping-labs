@@ -1,8 +1,10 @@
 import { Link } from 'react-router';
 import type { Route } from './+types/contact';
 import { seo } from '@/lib/seo';
+import { BookCallButton } from '@/components/calendly/book-call-button';
+import { SiteSocialLinks } from '@/components/site-social-links';
 import { socialImage, studioContact } from '@/data/site';
-import { mailtoHref, telHref, whatsappUrl } from '@/lib/contact-links';
+import { mailtoHref, telHref } from '@/lib/contact-links';
 import { PageIntro } from '@/components/page-intro';
 import { InquiryForm } from '@/components/contact/inquiry-form';
 import { TrustBar } from '@/components/catalog/trust-bar';
@@ -32,24 +34,18 @@ export default function ContactPage() {
 					<div>
 						<p className="eyebrow">WHAT HAPPENS NEXT</p>
 						<h2>Reply, conversation, written estimate.</h2>
+						<BookCallButton className="button primary" />
 						<ul className="contact-next-list">
-							<li>We reply within one business day.</li>
-							<li>A consultation comes before a quote.</li>
+							<li>Pick a time on Calendly for a live call.</li>
+							<li>Or send the form below — we reply within one business day.</li>
 							<li>A written estimate within 48 hours of enough detail.</li>
 							<li>A written scope comes before any build.</li>
 						</ul>
 						<p className="section-copy">
 							Email:{' '}
 							<a href={mailtoHref({ email: studioContact.email })}>{studioContact.email}</a>. Phone:{' '}
-							<a href={telHref(studioContact.phone)}>{studioContact.phoneDisplay}</a>. WhatsApp:{' '}
-							<a href={whatsappUrl({ phone: studioContact.phone })} target="_blank" rel="noreferrer">
-								{studioContact.phoneDisplay}
-							</a>
-							. Instagram:{' '}
-							<a href="https://instagram.com/shipping.labs" target="_blank" rel="noreferrer">
-								@shipping.labs
-							</a>
-							.
+							<a href={telHref(studioContact.phone)}>{studioContact.phoneDisplay}</a>.{' '}
+							<SiteSocialLinks variant="inline" />
 						</p>
 						<p className="section-copy">Address: {studioContact.addressDisplay}</p>
 						<Link className="text-link" to="/free-website-audit">

@@ -1,5 +1,6 @@
-import { Link, NavLink, useLocation } from 'react-router';
-import { HomeContactLink } from '@/components/home/home-contact-link';
+import { Link, NavLink } from 'react-router';
+import { BookCallButton } from '@/components/calendly/book-call-button';
+import { studioBooking } from '@/data/site';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -11,8 +12,6 @@ import { useHeaderCompact } from '@/hooks/use-header-compact';
 import { useDisclosure } from '@/hooks/use-disclosure';
 
 export function SiteHeader() {
-	const location = useLocation();
-	const onHome = location.pathname === '/';
 	const menu = useDisclosure({ lockScroll: true });
 	const [openMega, setOpenMega] = useState<string | null>(null);
 	const [openPricing, setOpenPricing] = useState(false);
@@ -201,15 +200,9 @@ export function SiteHeader() {
 						})}
 					</nav>
 
-					{onHome ? (
-						<HomeContactLink className="header-cta" onClick={closeMenus}>
-							Let’s talk <ArrowUpRight size={16} />
-						</HomeContactLink>
-					) : (
-						<Link className="header-cta" to="/contact" onClick={closeMenus}>
-							Let’s talk <ArrowUpRight size={16} />
-						</Link>
-					)}
+					<BookCallButton className="header-cta" onClick={closeMenus}>
+						{studioBooking.bookCtaLabel} <ArrowUpRight size={16} />
+					</BookCallButton>
 
 					<button
 						className="menu-button"
@@ -284,10 +277,14 @@ export function SiteHeader() {
 										&& !megaMenus.some(m => m.to === item.to || m.label === item.label),
 								)
 								.map(item =>
-									onHome && item.to === '/contact' ? (
-										<HomeContactLink key={item.to} className="mobile-nav-contact" onClick={menu.close}>
-											{item.label}
-										</HomeContactLink>
+									item.to === '/contact' ? (
+										<BookCallButton
+											key={item.to}
+											className="mobile-nav-contact"
+											onClick={menu.close}
+										>
+											{studioBooking.bookCtaLabel}
+										</BookCallButton>
 									) : (
 										<NavLink key={item.to} to={item.to} end onClick={menu.close}>
 											{item.label}

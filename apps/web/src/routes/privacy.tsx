@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { BookCallButton } from '@/components/calendly/book-call-button';
 import { ArrowUpRight } from 'lucide-react';
 import type { Route } from './+types/privacy';
 import { socialImage, studioContact } from '@/data/site';
@@ -78,9 +79,9 @@ export default function PrivacyPage() {
 						Use the contact page or email{' '}
 						<a href={`mailto:${studioContact.email}`}>{studioContact.email}</a>.
 					</p>
-					<Link className="button secondary" to="/contact">
-						Contact Shipping Labs <ArrowUpRight size={18} />
-					</Link>
+					<BookCallButton className="button secondary">
+						Book your slot <ArrowUpRight size={18} />
+					</BookCallButton>
 				</aside>
 			</section>
 		</>

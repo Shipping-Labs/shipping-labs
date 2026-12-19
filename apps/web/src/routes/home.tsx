@@ -1,6 +1,6 @@
 import type { Route } from './+types/home';
 import { seo } from '@/lib/seo';
-import { socialImage } from '@/data/site';
+import { socialImage, studioSocialSameAs } from '@/data/site';
 import { Hero } from '@/components/home/hero';
 import { ServiceList } from '@/components/services/service-list';
 import { StudioBentoSection } from '@/components/home/studio-bento-section';
@@ -47,7 +47,7 @@ export function meta({ matches, location }: Route.MetaArgs) {
 					'@type': 'Organization',
 					name: 'Shipping Labs',
 					description: 'Custom software, web and mobile apps, and AI help for businesses.',
-					sameAs: ['https://instagram.com/shipping.labs'],
+					sameAs: studioSocialSameAs(),
 				},
 			],
 		},

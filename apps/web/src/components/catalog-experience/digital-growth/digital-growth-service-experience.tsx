@@ -154,9 +154,9 @@ export function DigitalGrowthServiceExperience({ config }: { config: ServiceExpe
 			<section className="cxp-final-cta cxp-band-dark">
 				<h2>{config.finalCta.h2}</h2>
 				<p>{config.finalCta.p}</p>
-				<Link className="button primary" to="/contact">
-					Book a consultation <ArrowUpRight size={18} />
-				</Link>
+				<BookCallButton className="button primary">
+					Book your slot <ArrowUpRight size={18} />
+				</BookCallButton>
 			</section>
 		</div>
 	);

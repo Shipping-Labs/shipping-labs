@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { ArrowUpRight } from 'lucide-react';
 import { Brand } from '@/components/brand';
+import { SiteSocialLinks } from '@/components/site-social-links';
 import { archivedCatalogHubs, coreMegaMenus } from '@/data/mega-menu';
 import { showArchivedCatalogInUI } from '@/lib/archived-catalog';
 
@@ -70,9 +71,7 @@ export function SiteFooter() {
 					<Link to="/privacy">Privacy</Link> / <Link to="/terms">Terms</Link> /{' '}
 					<Link to="/refund-policy">Refunds</Link>
 				</p>
-				<a className="instagram" href="https://instagram.com/shipping.labs" target="_blank" rel="noreferrer">
-					Instagram @shipping.labs
-				</a>
+				<SiteSocialLinks />
 			</div>
 		</footer>
 	);

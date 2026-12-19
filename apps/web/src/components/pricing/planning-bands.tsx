@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { BookCallInlineLink } from '@/components/calendly/book-call-inline-link';
 import { planningBands } from '@/data/catalog';
 
 export function PlanningBands({
@@ -50,7 +51,7 @@ export function PlanningBands({
 			</div>
 			<p className="section-copy band-note">
 				These bands are planning aids, not fixed packages. A written scope replaces them.{' '}
-				<Link to="/contact">Start an inquiry</Link>.
+				<BookCallInlineLink>Book your slot</BookCallInlineLink>.
 			</p>
 		</section>
 	);

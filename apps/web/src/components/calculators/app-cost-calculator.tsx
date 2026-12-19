@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
+import { BookCallButton } from '@/components/calendly/book-call-button';
 import { ArrowUpRight } from 'lucide-react';
 import { planningBands } from '@/data/catalog';
 
@@ -202,9 +203,7 @@ export function AppCostCalculator() {
 						<Link className="button secondary" to="/pricing">
 							See planning bands
 						</Link>
-						<Link className="button primary" to="/contact">
-							Book a consultation <ArrowUpRight size={18} />
-						</Link>
+						<BookCallButton className="button primary">Book your slot <ArrowUpRight size={18} /></BookCallButton>
 					</div>
 				</div>
 			) : null}

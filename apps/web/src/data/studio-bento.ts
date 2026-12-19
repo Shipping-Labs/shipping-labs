@@ -1,3 +1,5 @@
+import { showArchivedServiceClustersInUI } from '@/lib/archived-service-clusters';
+
 export type DeliveryBentoId = 'product-ui' | 'micro' | 'seo' | 'strategy' | 'full-stack';
 
 export type StudioBentoItem = {
@@ -55,3 +57,14 @@ export const studioBentoTiles: StudioBentoItem[] = [
 ];
 
 export const studioBentoTrustLine = '';
+
+/** Home bento — keep a 2×2 grid; when growth pages are archived, rename the SEO tile (same art). */
+export function homeStudioBentoTiles(): StudioBentoItem[] {
+	return studioBentoTiles.map(tile => {
+		if (tile.id !== 'seo' || showArchivedServiceClustersInUI()) return tile;
+		return {
+			...tile,
+			title: 'Technical launch setup',
+		};
+	});
+}

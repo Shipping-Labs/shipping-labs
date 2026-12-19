@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
+import { BookCallButton } from '@/components/calendly/book-call-button';
 import { ArrowUpRight } from 'lucide-react';
 import type { Route } from './+types/calculators.dev-team-cost-calculator';
 import { seo } from '@/lib/seo';
@@ -125,9 +126,7 @@ export default function DevTeamCostPage() {
 								<Link className="button secondary" to="/hire-developers">
 									Hire developers
 								</Link>
-								<Link className="button primary" to="/contact">
-									Book a consultation <ArrowUpRight size={18} />
-								</Link>
+								<BookCallButton className="button primary">Book your slot <ArrowUpRight size={18} /></BookCallButton>
 							</div>
 						</div>
 					) : null}

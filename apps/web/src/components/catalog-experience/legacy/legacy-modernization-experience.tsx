@@ -329,9 +329,9 @@ export function LegacyModernizationExperience({ config }: { config: ServiceExper
 					You do not need to commit to a full rewrite to start. Tell us what breaks, what you are
 					afraid to touch, and we will outline a realistic next step.
 				</p>
-				<Link className="button primary" to="/contact">
-					Schedule a free consultation <ArrowUpRight size={18} />
-				</Link>
+				<BookCallButton className="button primary">
+					Book your slot <ArrowUpRight size={18} />
+				</BookCallButton>
 			</section>
 		</div>
 	);

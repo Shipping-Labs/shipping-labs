@@ -49,9 +49,7 @@ export default function CaseStudyDetailPage({ loaderData }: Route.ComponentProps
 				<h1>{study.h1}</h1>
 				<p className="intro-description">{study.angle}</p>
 				<div className="button-row">
-					<Link className="button primary" to="/contact">
-						Book a consultation <ArrowUpRight size={18} />
-					</Link>
+					<BookCallButton className="button primary">Book your slot <ArrowUpRight size={18} /></BookCallButton>
 					<Link className="button secondary" to="/case-studies">
 						All case studies
 					</Link>

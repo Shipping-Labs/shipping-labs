@@ -1,37 +1,42 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
-import { openCalendlyPopup } from '@/lib/calendly.client';
+import { studioBooking } from '@/data/site';
 import { useCalendlyUrl } from '@/hooks/use-calendly-url';
 
 type Props = {
 	className?: string;
-	children: ReactNode;
+	children?: ReactNode;
 	fallbackTo?: string;
+	onClick?: () => void;
 };
 
-/** Primary CTA — opens Calendly popup when configured, otherwise `/contact`. */
-export function BookCallButton({ className = 'button primary', children, fallbackTo = '/contact' }: Props) {
+/** Primary booking CTA — opens Calendly in a new tab when configured, otherwise `/contact`. */
+export function BookCallButton({
+	className = 'button primary',
+	children,
+	fallbackTo = '/contact',
+	onClick,
+}: Props) {
 	const schedulingUrl = useCalendlyUrl();
+	const label = children ?? studioBooking.bookCtaLabel;
 
 	if (!schedulingUrl) {
 		return (
-			<Link className={className} to={fallbackTo}>
-				{children}
+			<Link className={className} to={fallbackTo} onClick={onClick}>
+				{label}
 			</Link>
 		);
 	}
 
 	return (
-		<button
-			type="button"
+		<a
 			className={className}
-			onClick={() => {
-				void openCalendlyPopup(schedulingUrl).catch(() => {
-					window.location.assign(fallbackTo);
-				});
-			}}
+			href={schedulingUrl}
+			target="_blank"
+			rel="noopener noreferrer"
+			onClick={onClick}
 		>
-			{children}
-		</button>
+			{label}
+		</a>
 	);
 }
