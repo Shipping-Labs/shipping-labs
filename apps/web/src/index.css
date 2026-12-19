@@ -183,6 +183,8 @@ button.button { font: inherit; cursor: pointer; color: inherit; }
 .service-row h3 { font-size: 23px; font-weight: 500; letter-spacing: -.7px; }
 .micro-label { display: block; font: 8px 'IBM Plex Mono',monospace; color: var(--subtle); letter-spacing: 1.1px; margin-top: 14px; }
 .service-row p { font-size: 13px; color: var(--subtle); line-height: 1.85; max-width: 455px; }
+.service-row-links a { color: #aab6ff; text-decoration: underline; text-underline-offset: 3px; }
+.service-row-links a:hover { color: var(--white); }
 .text-link { border: 0; padding: 0; background: transparent; color: var(--white); font-size: 12px; display: inline-flex; align-items: center; gap: 22px; margin-top: 26px; }
 .text-link svg { color: var(--indigo); }.text-link:hover { color: var(--indigo); }
 .process-section { background: var(--surface); }

@@ -15,23 +15,23 @@ export const studioBentoTiles: StudioBentoItem[] = [
 		id: 'product-ui',
 		title: 'Mobile, web & product UI',
 		summary:
-			'Authenticated apps, marketing sites, and dashboards—research, flows, and Figma your engineers can build from.',
+			'Authenticated web apps, marketing sites, dashboards and mobile apps. We research the flows and design them in Figma, with components, states and handoff notes your engineers can build from.',
 		hoverSummary:
-			'Component library, responsive breakpoints, and a post-build review so sprint one matches design intent.',
+			'Responsive breakpoints, loading and error states, and a post-build review so the build matches the design.',
 	},
 	{
 		id: 'micro',
 		title: 'AI features & automation',
 		summary:
-			'Chatbots, search over your docs, and workflow automations on data you control—not generic demos.',
+			'Chatbots for web, app and WhatsApp, search over your documents, and workflow automation on data you control. Every one answers from approved sources, hands off to a person, and logs what happened.',
 		hoverSummary:
-			'Approved sources, handoff to a human, and logs your ops team can audit after go-live.',
+			'Approved sources, human approval steps, and audit logs your ops team can check after go-live.',
 	},
 	{
 		id: 'seo',
 		title: 'SEO & digital growth',
 		summary:
-			'Technical crawl health, intent pages, and campaigns wired to forms and CRM—not vanity traffic.',
+			'Websites and landing pages with titles, metadata, structured data, speed and tracking set up before launch, so enquiries arrive with their source intact.',
 		hoverSummary:
 			'UTM discipline, conversion paths, and a scorecard your marketing team can run weekly.',
 	},
@@ -39,18 +39,18 @@ export const studioBentoTiles: StudioBentoItem[] = [
 		id: 'strategy',
 		title: 'Scope before code',
 		summary:
-			'A written first version: what ships, what waits, milestones, and repos you own from day one.',
+			'A written first version that says what ships, what waits, the milestones and the acceptance criteria. The work lands in a repository you own from day one.',
 		hoverSummary:
-			'Live walkthrough of flows and risks before anyone bills build hours.',
+			'A walkthrough of flows and risks before the build starts.',
 	},
 	{
 		id: 'full-stack',
 		wide: true,
 		title: 'Launch, handoff & support',
 		summary:
-			'Staging, production, PocketBase or your stack, runbooks, and optional maintenance after ship day.',
+			'Staging and production environments, tests on critical paths, runbooks and a handover session. At the end you can run the product without us, and maintenance is available as a separate retainer.',
 		hoverSummary:
-			'Deploy checklist green, monitoring hooks, and a handover session your team can replay.',
+			'Deploy and rollback steps documented, monitoring in place, and credentials handed to your team.',
 	},
 ];
 

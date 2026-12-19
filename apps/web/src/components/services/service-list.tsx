@@ -1,6 +1,11 @@
+import { Fragment } from 'react';
 import { Link } from 'react-router';
 import { ArrowUpRight } from 'lucide-react';
 import { services } from '@/data/site';
+import {
+	homeLandingServiceHeading,
+	homeLandingServicePreview,
+} from '@/data/home-landing';
 import { showArchivedServiceClustersInUI } from '@/lib/archived-service-clusters';
 
 const ARCHIVED_HOME_SERVICE_TITLES = new Set(['Design & experience', 'Digital growth']);
@@ -24,9 +29,15 @@ export function ServiceList({
 				<div>
 					<p className="eyebrow">OUR SERVICES</p>
 					<h2>
-						One partner for
-						<br />
-						the whole job.
+						{landing ? (
+							homeLandingServiceHeading
+						) : (
+							<>
+								One partner for
+								<br />
+								the whole job.
+							</>
+						)}
 					</h2>
 				</div>
 				{!landing ? (
@@ -38,18 +49,38 @@ export function ServiceList({
 				) : null}
 			</div>
 			<div className="service-list">
-				{visibleHomeServices()
-					.slice(0, preview ? 5 : undefined)
-					.map(service => (
-					<article key={service.number} className="service-row">
-						<span className="row-number">{service.number}</span>
-						<div>
-							<h3>{service.title}</h3>
-							{!landing ? <span className="micro-label">{service.tag}</span> : null}
-						</div>
-						<p>{service.description}</p>
-					</article>
-				))}
+				{landing
+					? homeLandingServicePreview.map(service => (
+							<article key={service.number} className="service-row">
+								<span className="row-number">{service.number}</span>
+								<div>
+									<h3>{service.title}</h3>
+								</div>
+								<p>
+									{service.description}{' '}
+									<span className="service-row-links">
+										{service.links.map((link, index) => (
+											<Fragment key={link.to}>
+												{index > 0 ? ' · ' : null}
+												<Link to={link.to}>{link.label}</Link>
+											</Fragment>
+										))}
+									</span>
+								</p>
+							</article>
+						))
+					: visibleHomeServices()
+							.slice(0, preview ? 5 : undefined)
+							.map(service => (
+								<article key={service.number} className="service-row">
+									<span className="row-number">{service.number}</span>
+									<div>
+										<h3>{service.title}</h3>
+										<span className="micro-label">{service.tag}</span>
+									</div>
+									<p>{service.description}</p>
+								</article>
+							))}
 			</div>
 			{preview ? (
 				<Link className="text-link" to="/services">

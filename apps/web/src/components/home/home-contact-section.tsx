@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { InquiryForm } from '@/components/contact/inquiry-form';
+import { homeContactLede } from '@/data/home-landing';
 import { studioContact } from '@/data/site';
 import { mailtoHref, telHref } from '@/lib/contact-links';
 import { HOME_CONTACT_SECTION_ID } from '@/components/home/home-contact-link';
@@ -31,10 +32,7 @@ export function HomeContactSection() {
 						<br />
 						you&apos;re building.
 					</h2>
-					<p className="home-contact-lede">
-						A few lines about the product, who it&apos;s for, and what the first version should do. We read every
-						message and reply within one business day.
-					</p>
+					<p className="home-contact-lede">{homeContactLede}</p>
 					<ul className="home-contact-meta">
 						<li>
 							<span className="micro-label">EMAIL</span>

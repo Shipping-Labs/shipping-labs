@@ -6,6 +6,7 @@ import { ServiceList } from '@/components/services/service-list';
 import { StudioBentoSection } from '@/components/home/studio-bento-section';
 import { ProjectSteps } from '@/components/process/project-steps';
 import { HomeContactSection } from '@/components/home/home-contact-section';
+import { homeLandingSteps } from '@/data/home-landing';
 import { Reveal } from '@/components/home/reveal';
 import { MotionConfig } from 'framer-motion';
 
@@ -21,7 +22,7 @@ export default function HomePage() {
 					<StudioBentoSection />
 				</Reveal>
 				<Reveal>
-					<ProjectSteps preview landing />
+					<ProjectSteps preview landing steps={[...homeLandingSteps]} />
 				</Reveal>
 				<Reveal>
 					<HomeContactSection />
@@ -35,9 +36,9 @@ export function meta({ matches, location }: Route.MetaArgs) {
 	return seo(
 		{ matches, location },
 		{
-			title: 'Shipping Labs — Software, web, and AI for your business',
+			title: 'AI & Custom Software Development Studio | Shipping Labs',
 			description:
-				'AI features and custom software on your data, with clear milestones and code you own. Web and mobile too. Start with a free conversation.',
+				'Shipping Labs builds AI features, chatbots and custom software on your data, plus web and mobile apps. Written scope first, code you own.',
 			image: socialImage,
 			jsonLd: [
 				{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Shipping Labs' },
