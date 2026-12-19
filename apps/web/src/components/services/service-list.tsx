@@ -1,6 +1,14 @@
 import { Link } from 'react-router';
 import { ArrowUpRight } from 'lucide-react';
 import { services } from '@/data/site';
+import { showArchivedServiceClustersInUI } from '@/lib/archived-service-clusters';
+
+const ARCHIVED_HOME_SERVICE_TITLES = new Set(['Design & experience', 'Digital growth']);
+
+function visibleHomeServices() {
+	if (showArchivedServiceClustersInUI()) return services;
+	return services.filter(service => !ARCHIVED_HOME_SERVICE_TITLES.has(service.title));
+}
 
 export function ServiceList({
 	preview = false,
@@ -30,7 +38,9 @@ export function ServiceList({
 				) : null}
 			</div>
 			<div className="service-list">
-				{services.slice(0, preview ? 5 : services.length).map(service => (
+				{visibleHomeServices()
+					.slice(0, preview ? 5 : undefined)
+					.map(service => (
 					<article key={service.number} className="service-row">
 						<span className="row-number">{service.number}</span>
 						<div>

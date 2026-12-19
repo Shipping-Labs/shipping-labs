@@ -7,6 +7,7 @@ import {
 	technologies,
 } from '@/data/catalog';
 import { showArchivedCatalogInUI } from '@/lib/archived-catalog';
+import { showArchivedServiceClustersInUI } from '@/lib/archived-service-clusters';
 
 export type MegaLink = { label: string; to: string; hint?: string };
 
@@ -70,19 +71,30 @@ const ENGAGEMENT_SLUGS = new Set([
 	'virtual-cto',
 ]);
 
-/** Live flagship clusters only — restore anchors here when pages are ready. */
-export const NAV_VISIBLE_SERVICE_CLUSTER_ANCHORS = new Set<string>([
+const LIVE_SERVICE_CLUSTER_ANCHORS = [
 	'/services#ai-and-data',
-	'/services#design-and-experience',
 	'/services#modernization',
 	'/services#mobile-and-web',
+] as const;
+
+const ARCHIVED_SERVICE_CLUSTER_ANCHOR_LIST = [
+	'/services#design-and-experience',
 	'/services#digital-growth',
-]);
+] as const;
+
+/** Live flagship clusters in nav; archived clusters return when VITE_SHOW_ARCHIVED_SERVICE_CLUSTERS is set. */
+export function navVisibleServiceClusterAnchors(): Set<string> {
+	const anchors = new Set<string>(LIVE_SERVICE_CLUSTER_ANCHORS);
+	if (showArchivedServiceClustersInUI()) {
+		for (const anchor of ARCHIVED_SERVICE_CLUSTER_ANCHOR_LIST) {
+			anchors.add(anchor);
+		}
+	}
+	return anchors;
+}
 
 export function visibleServiceClusters() {
-	return indexes.serviceClusters.filter(cluster =>
-		NAV_VISIBLE_SERVICE_CLUSTER_ANCHORS.has(cluster.anchor),
-	);
+	return indexes.serviceClusters.filter(cluster => navVisibleServiceClusterAnchors().has(cluster.anchor));
 }
 
 function chunkServiceMegaColumns(groups: MegaGroup[]): MegaGroup[][] {
@@ -126,7 +138,7 @@ const allMegaMenus: MegaMenu[] = [
 		aside: [
 			{
 				title: 'View all services',
-				description: 'Full catalog—AI, design, web, mobile, and growth.',
+				description: 'Full catalog—AI, web, mobile, and modernization.',
 				to: '/services',
 				tone: 'cta',
 			},

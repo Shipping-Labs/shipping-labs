@@ -8,8 +8,7 @@ import { HeroFluidBackdrop } from '@/components/catalog-experience/sections/hero
 import { ProblemMockup } from '@/components/catalog-experience/sections/problem-mockups';
 import { JourneyStory } from '@/components/catalog-experience/sections/journey-story';
 import { ReadinessSection } from '@/components/catalog-experience/sections/readiness-section';
-import { WhereToNextSection } from '@/components/catalog-experience/sections/where-to-next-section';
-import { aiReadinessCopy, aiWhereNext } from '@/data/catalog/flagships/ai-development';
+import { aiReadinessCopy } from '@/data/catalog/flagships/ai-development';
 import { useCatalogChrome } from '@/components/catalog-experience/use-catalog-chrome';
 import {
 	aiDevelopmentHero,
@@ -116,8 +115,6 @@ export function AiDevelopmentExperience() {
 					</div>
 				</div>
 			</section>
-
-			<WhereToNextSection groups={aiWhereNext} />
 
 			<section className="cxp-final-cta cxp-band-dark">
 				<h2>Ready when your data is — honest when it isn&apos;t.</h2>

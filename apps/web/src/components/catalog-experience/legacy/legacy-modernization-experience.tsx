@@ -24,7 +24,6 @@ import { BookCallButton } from '@/components/calendly/book-call-button';
 import { Breadcrumb } from '@/components/catalog/breadcrumb';
 import { HeroFluidBackdrop } from '@/components/catalog-experience/sections/hero-fluid-backdrop';
 import { JourneyStorySection } from '@/components/catalog-experience/sections/journey-story-section';
-import { WhereToNextSection } from '@/components/catalog-experience/sections/where-to-next-section';
 import { useCatalogChrome } from '@/components/catalog-experience/use-catalog-chrome';
 import {
 	LEGACY_APPROACHES,
@@ -323,8 +322,6 @@ export function LegacyModernizationExperience({ config }: { config: ServiceExper
 					</div>
 				</div>
 			</section>
-
-			<WhereToNextSection groups={config.whereNext} />
 
 			<section className="cxp-final-cta cxp-band-dark">
 				<h2>Still relying on software built for another era?</h2>

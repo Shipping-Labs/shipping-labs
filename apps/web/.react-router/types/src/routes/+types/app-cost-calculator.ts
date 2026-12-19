@@ -13,6 +13,9 @@ type Matches = | [{
   id: "root";
   module: typeof import("../../root.js");
 }, {
+  id: "routes/archived-catalog.layout";
+  module: typeof import("../archived-catalog.layout.js");
+}, {
   id: "routes/app-cost-calculator";
   loaderData: Info["loaderData"];
 }];

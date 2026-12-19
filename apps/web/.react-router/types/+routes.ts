@@ -28,28 +28,6 @@ type Pages = {
       "slug": string;
     };
   };
-  "/careers": {
-    params: {};
-  };
-  "/faq": {
-    params: {};
-  };
-  "/services": {
-    params: {};
-  };
-  "/services/:slug": {
-    params: {
-      "slug": string;
-    };
-  };
-  "/industries": {
-    params: {};
-  };
-  "/industries/:slug": {
-    params: {
-      "slug": string;
-    };
-  };
   "/solutions": {
     params: {};
   };
@@ -82,15 +60,6 @@ type Pages = {
       "slug": string;
     };
   };
-  "/how-it-works": {
-    params: {};
-  };
-  "/pricing": {
-    params: {};
-  };
-  "/contact": {
-    params: {};
-  };
   "/calculators": {
     params: {};
   };
@@ -112,6 +81,40 @@ type Pages = {
   "/free-website-audit": {
     params: {};
   };
+  "/archive/v1": {
+    params: {};
+  };
+  "/careers": {
+    params: {};
+  };
+  "/faq": {
+    params: {};
+  };
+  "/services": {
+    params: {};
+  };
+  "/services/:slug": {
+    params: {
+      "slug": string;
+    };
+  };
+  "/industries": {
+    params: {};
+  };
+  "/industries/:slug": {
+    params: {
+      "slug": string;
+    };
+  };
+  "/how-it-works": {
+    params: {};
+  };
+  "/pricing": {
+    params: {};
+  };
+  "/contact": {
+    params: {};
+  };
   "/privacy": {
     params: {};
   };
@@ -125,9 +128,6 @@ type Pages = {
     params: {};
   };
   "/refund-policy": {
-    params: {};
-  };
-  "/archive/v1": {
     params: {};
   };
   "/sitemap": {
@@ -152,7 +152,7 @@ type Pages = {
 type RouteFiles = {
   "root.tsx": | {
     id: "root";
-    page: "/" | "/about" | "/portfolio" | "/case-studies" | "/case-studies/:slug" | "/careers" | "/faq" | "/services" | "/services/:slug" | "/industries" | "/industries/:slug" | "/solutions" | "/solutions/:slug" | "/digital-transformation" | "/digital-transformation/:slug" | "/hire-developers" | "/hire-developers/:slug" | "/technologies" | "/technologies/:slug" | "/how-it-works" | "/pricing" | "/contact" | "/calculators" | "/app-cost-calculator" | "/calculators/mvp-timeline-estimator" | "/calculators/ai-roi-calculator" | "/calculators/cloud-cost-savings-calculator" | "/calculators/dev-team-cost-calculator" | "/free-website-audit" | "/privacy" | "/privacy-policy" | "/terms" | "/terms-and-conditions" | "/refund-policy" | "/archive/v1" | "/sitemap" | "/sitemap.xml" | "/robots.txt" | "/api/health" | "/api/*";
+    page: "/" | "/about" | "/portfolio" | "/case-studies" | "/case-studies/:slug" | "/solutions" | "/solutions/:slug" | "/digital-transformation" | "/digital-transformation/:slug" | "/hire-developers" | "/hire-developers/:slug" | "/technologies" | "/technologies/:slug" | "/calculators" | "/app-cost-calculator" | "/calculators/mvp-timeline-estimator" | "/calculators/ai-roi-calculator" | "/calculators/cloud-cost-savings-calculator" | "/calculators/dev-team-cost-calculator" | "/free-website-audit" | "/archive/v1" | "/careers" | "/faq" | "/services" | "/services/:slug" | "/industries" | "/industries/:slug" | "/how-it-works" | "/pricing" | "/contact" | "/privacy" | "/privacy-policy" | "/terms" | "/terms-and-conditions" | "/refund-policy" | "/sitemap" | "/sitemap.xml" | "/robots.txt" | "/api/health" | "/api/*";
   };
   "routes/home.tsx": | {
     id: "routes/home";
@@ -166,6 +166,10 @@ type RouteFiles = {
     id: "routes/portfolio";
     page: | "/portfolio";
   };
+  "routes/archived-catalog.layout.tsx": | {
+    id: "routes/archived-catalog.layout";
+    page: "/case-studies" | "/case-studies/:slug" | "/solutions" | "/solutions/:slug" | "/digital-transformation" | "/digital-transformation/:slug" | "/hire-developers" | "/hire-developers/:slug" | "/technologies" | "/technologies/:slug" | "/calculators" | "/app-cost-calculator" | "/calculators/mvp-timeline-estimator" | "/calculators/ai-roi-calculator" | "/calculators/cloud-cost-savings-calculator" | "/calculators/dev-team-cost-calculator" | "/free-website-audit" | "/archive/v1";
+  };
   "routes/case-studies.tsx": | {
     id: "routes/case-studies";
     page: | "/case-studies";
@@ -173,30 +177,6 @@ type RouteFiles = {
   "routes/case-studies.$slug.tsx": | {
     id: "routes/case-studies.$slug";
     page: | "/case-studies/:slug";
-  };
-  "routes/careers.tsx": | {
-    id: "routes/careers";
-    page: | "/careers";
-  };
-  "routes/faq.tsx": | {
-    id: "routes/faq";
-    page: | "/faq";
-  };
-  "routes/services.tsx": | {
-    id: "routes/services";
-    page: | "/services";
-  };
-  "routes/services.$slug.tsx": | {
-    id: "routes/services.$slug";
-    page: | "/services/:slug";
-  };
-  "routes/industries.tsx": | {
-    id: "routes/industries";
-    page: | "/industries";
-  };
-  "routes/industries.$slug.tsx": | {
-    id: "routes/industries.$slug";
-    page: | "/industries/:slug";
   };
   "routes/solutions.tsx": | {
     id: "routes/solutions";
@@ -230,18 +210,6 @@ type RouteFiles = {
     id: "routes/technologies.$slug";
     page: | "/technologies/:slug";
   };
-  "routes/how-it-works.tsx": | {
-    id: "routes/how-it-works";
-    page: | "/how-it-works";
-  };
-  "routes/pricing.tsx": | {
-    id: "routes/pricing";
-    page: | "/pricing";
-  };
-  "routes/contact.tsx": | {
-    id: "routes/contact";
-    page: | "/contact";
-  };
   "routes/calculators.tsx": | {
     id: "routes/calculators";
     page: | "/calculators";
@@ -270,6 +238,46 @@ type RouteFiles = {
     id: "routes/free-website-audit";
     page: | "/free-website-audit";
   };
+  "routes/archive.v1.tsx": | {
+    id: "routes/archive.v1";
+    page: | "/archive/v1";
+  };
+  "routes/careers.tsx": | {
+    id: "routes/careers";
+    page: | "/careers";
+  };
+  "routes/faq.tsx": | {
+    id: "routes/faq";
+    page: | "/faq";
+  };
+  "routes/services.tsx": | {
+    id: "routes/services";
+    page: | "/services";
+  };
+  "routes/services.$slug.tsx": | {
+    id: "routes/services.$slug";
+    page: | "/services/:slug";
+  };
+  "routes/industries.tsx": | {
+    id: "routes/industries";
+    page: | "/industries";
+  };
+  "routes/industries.$slug.tsx": | {
+    id: "routes/industries.$slug";
+    page: | "/industries/:slug";
+  };
+  "routes/how-it-works.tsx": | {
+    id: "routes/how-it-works";
+    page: | "/how-it-works";
+  };
+  "routes/pricing.tsx": | {
+    id: "routes/pricing";
+    page: | "/pricing";
+  };
+  "routes/contact.tsx": | {
+    id: "routes/contact";
+    page: | "/contact";
+  };
   "routes/privacy.tsx": | {
     id: "routes/privacy";
     page: | "/privacy";
@@ -289,10 +297,6 @@ type RouteFiles = {
   "routes/refund-policy.tsx": | {
     id: "routes/refund-policy";
     page: | "/refund-policy";
-  };
-  "routes/archive.v1.tsx": | {
-    id: "routes/archive.v1";
-    page: | "/archive/v1";
   };
   "routes/sitemap.tsx": | {
     id: "routes/sitemap";
@@ -321,14 +325,9 @@ type RouteModules = {
   "routes/home": typeof import("./src/routes/home.tsx");
   "routes/about": typeof import("./src/routes/about.tsx");
   "routes/portfolio": typeof import("./src/routes/portfolio.tsx");
+  "routes/archived-catalog.layout": typeof import("./src/routes/archived-catalog.layout.tsx");
   "routes/case-studies": typeof import("./src/routes/case-studies.tsx");
   "routes/case-studies.$slug": typeof import("./src/routes/case-studies.$slug.tsx");
-  "routes/careers": typeof import("./src/routes/careers.tsx");
-  "routes/faq": typeof import("./src/routes/faq.tsx");
-  "routes/services": typeof import("./src/routes/services.tsx");
-  "routes/services.$slug": typeof import("./src/routes/services.$slug.tsx");
-  "routes/industries": typeof import("./src/routes/industries.tsx");
-  "routes/industries.$slug": typeof import("./src/routes/industries.$slug.tsx");
   "routes/solutions": typeof import("./src/routes/solutions.tsx");
   "routes/solutions.$slug": typeof import("./src/routes/solutions.$slug.tsx");
   "routes/digital-transformation": typeof import("./src/routes/digital-transformation.tsx");
@@ -337,9 +336,6 @@ type RouteModules = {
   "routes/hire-developers.$slug": typeof import("./src/routes/hire-developers.$slug.tsx");
   "routes/technologies": typeof import("./src/routes/technologies.tsx");
   "routes/technologies.$slug": typeof import("./src/routes/technologies.$slug.tsx");
-  "routes/how-it-works": typeof import("./src/routes/how-it-works.tsx");
-  "routes/pricing": typeof import("./src/routes/pricing.tsx");
-  "routes/contact": typeof import("./src/routes/contact.tsx");
   "routes/calculators": typeof import("./src/routes/calculators.tsx");
   "routes/app-cost-calculator": typeof import("./src/routes/app-cost-calculator.tsx");
   "routes/calculators.mvp-timeline-estimator": typeof import("./src/routes/calculators.mvp-timeline-estimator.tsx");
@@ -347,12 +343,21 @@ type RouteModules = {
   "routes/calculators.cloud-cost-savings-calculator": typeof import("./src/routes/calculators.cloud-cost-savings-calculator.tsx");
   "routes/calculators.dev-team-cost-calculator": typeof import("./src/routes/calculators.dev-team-cost-calculator.tsx");
   "routes/free-website-audit": typeof import("./src/routes/free-website-audit.tsx");
+  "routes/archive.v1": typeof import("./src/routes/archive.v1.tsx");
+  "routes/careers": typeof import("./src/routes/careers.tsx");
+  "routes/faq": typeof import("./src/routes/faq.tsx");
+  "routes/services": typeof import("./src/routes/services.tsx");
+  "routes/services.$slug": typeof import("./src/routes/services.$slug.tsx");
+  "routes/industries": typeof import("./src/routes/industries.tsx");
+  "routes/industries.$slug": typeof import("./src/routes/industries.$slug.tsx");
+  "routes/how-it-works": typeof import("./src/routes/how-it-works.tsx");
+  "routes/pricing": typeof import("./src/routes/pricing.tsx");
+  "routes/contact": typeof import("./src/routes/contact.tsx");
   "routes/privacy": typeof import("./src/routes/privacy.tsx");
   "routes/privacy-policy": typeof import("./src/routes/privacy-policy.tsx");
   "routes/terms": typeof import("./src/routes/terms.tsx");
   "routes/terms-and-conditions": typeof import("./src/routes/terms-and-conditions.tsx");
   "routes/refund-policy": typeof import("./src/routes/refund-policy.tsx");
-  "routes/archive.v1": typeof import("./src/routes/archive.v1.tsx");
   "routes/sitemap": typeof import("./src/routes/sitemap.tsx");
   "routes/sitemap.xml": typeof import("./src/routes/sitemap.xml.ts");
   "routes/robots.txt": typeof import("./src/routes/robots.txt.ts");

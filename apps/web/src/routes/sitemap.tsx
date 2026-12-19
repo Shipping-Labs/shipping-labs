@@ -4,6 +4,7 @@ import { indexes } from '@/data/catalog';
 import { visibleServiceClusters } from '@/data/mega-menu';
 import { seo } from '@/lib/seo';
 import { showArchivedCatalogInUI } from '@/lib/archived-catalog';
+import { showArchivedServiceClustersInUI } from '@/lib/archived-service-clusters';
 import { socialImage } from '@/data/site';
 import { PageIntro } from '@/components/page-intro';
 
@@ -73,11 +74,20 @@ export default function HumanSitemapPage() {
 						items={cluster.items.map(item => ({ to: item.path, label: item.title }))}
 					/>
 				))}
-				{showArchived ? (
-					<p className="section-copy">
-						Archived catalog hubs (hire, solutions, calculators, and more) are listed only in staging builds.
-					</p>
-				) : null}
+				{(() => {
+					const notes: string[] = [];
+					if (!showArchivedServiceClustersInUI()) {
+						notes.push(
+							'Design & experience and digital growth service pages are hidden on the live site until we bring them back.',
+						);
+					}
+					if (showArchived) {
+						notes.push(
+							'Archived catalog hubs (hire, solutions, calculators, and more) are listed only in staging builds.',
+						);
+					}
+					return notes.length ? <p className="section-copy">{notes.join(' ')}</p> : null;
+				})()}
 			</section>
 		</>
 	);

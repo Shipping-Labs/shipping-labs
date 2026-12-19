@@ -23,6 +23,7 @@ import {
 	getServiceExperience,
 	hasCatalogServiceExperience,
 } from '@/data/catalog/flagships/get-service-experience';
+import { guardArchivedServiceRoute } from '@/lib/archived-service-clusters';
 
 const LEGACY_AI_DEVELOPMENT_SLUG = 'ai-development';
 const LEGACY_SOFTWARE_MODERNIZATION_SLUG = 'legacy-software-modernization';
@@ -88,7 +89,8 @@ export function meta({ matches, location, loaderData: pageData }: Route.MetaArgs
 	);
 }
 
-export function loader({ params }: Route.LoaderArgs) {
+export function loader({ params, request }: Route.LoaderArgs) {
+	guardArchivedServiceRoute(request);
 	const slug = params.slug ?? '';
 	if (slug === LEGACY_AI_DEVELOPMENT_SLUG) {
 		throw redirect(`/services/${AI_AUTOMATION_STUDIO_SLUG}`, 301);

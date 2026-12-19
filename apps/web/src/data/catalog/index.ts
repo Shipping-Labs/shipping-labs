@@ -8,6 +8,7 @@ import technologiesJson from './technologies.json';
 import caseStudiesJson from './case-studies.json';
 import indexesJson from './indexes.json';
 import { isArchivedCatalogPath, showArchivedCatalogInUI } from '@/lib/archived-catalog';
+import { archivedServicePaths, showArchivedServiceClustersInUI } from '@/lib/archived-service-clusters';
 
 export type CatalogFaq = { q: string; a: string };
 export type CatalogBenefit = { title: string; body: string };
@@ -98,7 +99,13 @@ export const indexes = indexesJson as {
 };
 
 export function liveServicePaths(): Set<string> {
-	return new Set(indexes.serviceClusters.flatMap(c => c.items.map(i => i.path)));
+	const paths = new Set(indexes.serviceClusters.flatMap(c => c.items.map(i => i.path)));
+	if (!showArchivedServiceClustersInUI()) {
+		for (const path of archivedServicePaths()) {
+			paths.delete(path);
+		}
+	}
+	return paths;
 }
 
 export function liveIndustryPaths(): Set<string> {
@@ -140,8 +147,12 @@ export function indexableCatalogDetailPaths(): string[] {
 		...indexable(technologies),
 		...cases,
 	];
-	if (showArchivedCatalogInUI()) return paths;
-	return paths.filter(path => !isArchivedCatalogPath(path));
+	if (showArchivedCatalogInUI() && showArchivedServiceClustersInUI()) return paths;
+	return paths.filter(path => {
+		if (!showArchivedCatalogInUI() && isArchivedCatalogPath(path)) return false;
+		if (!showArchivedServiceClustersInUI() && archivedServicePaths().has(path)) return false;
+		return true;
+	});
 }
 
 export function allCatalogPaths(): string[] {

@@ -13,7 +13,6 @@ import { getDesignPageData } from '@/data/catalog/flagships/design-flagship-data
 import { HeroFluidBackdrop } from '@/components/catalog-experience/sections/hero-fluid-backdrop';
 import { JourneyStorySection } from '@/components/catalog-experience/sections/journey-story-section';
 import { ReadinessSection } from '@/components/catalog-experience/sections/readiness-section';
-import { WhereToNextSection } from '@/components/catalog-experience/sections/where-to-next-section';
 import { useCatalogChrome } from '@/components/catalog-experience/use-catalog-chrome';
 import type { DesignExperienceData } from '@/data/catalog/flagships/design-experience-data';
 import type { ServiceExperienceConfig } from '@/data/catalog/flagships/service-experience-types';
@@ -165,8 +164,6 @@ export function DesignServiceExperience({
 					</div>
 				</div>
 			</section>
-
-			<WhereToNextSection groups={config.whereNext} />
 
 			<section className="cxp-final-cta cxp-band-dark">
 				<h2>{config.finalCta.h2}</h2>
