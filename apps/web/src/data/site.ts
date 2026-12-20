@@ -5,7 +5,7 @@ export const navigation = [
   { label: "Pricing", to: "/pricing" },
 ];
 
-/** Footer and sitemap — live pages only (matches header / mega menu). */
+/** Footer company + legal links (matches header-adjacent live IA). */
 export const liveFooterCompanyLinks = [
   { label: "How we work", to: "/how-it-works" },
   { label: "About", to: "/about" },
@@ -105,36 +105,24 @@ export const services = [
 	},
 	{
 		number: '04',
-		title: 'Design & experience',
-		description: 'Clear screens and clickable prototypes so everyone agrees before you spend on build.',
-		tag: 'PRODUCT DESIGN / UI / UX',
-	},
-	{
-		number: '05',
 		title: 'Cloud & updates',
 		description: 'Move apps to the cloud or refresh older systems so they are faster, safer, and easier to run.',
 		tag: 'CLOUD / MOVE & UPDATE',
 	},
 	{
-		number: '06',
+		number: '05',
 		title: 'Enterprise & automation',
 		description: 'Connect business systems and automate repetitive processes across your organization.',
 		tag: 'INTEGRATIONS / CRM / AUTOMATION',
 	},
 	{
-		number: '07',
+		number: '06',
 		title: 'Quality & security',
 		description: 'Testing and security considerations across the software development lifecycle.',
 		tag: 'QA / TESTING / SECURITY',
 	},
 	{
-		number: '08',
-		title: 'Digital growth',
-		description: 'Digital marketing, search and content to help people find and understand your business.',
-		tag: 'SEO / CONTENT / MARKETING',
-	},
-	{
-		number: '09',
+		number: '07',
 		title: 'Emerging technology',
 		description: 'Explore blockchain and other emerging technologies where they fit the problem.',
 		tag: 'BLOCKCHAIN / EMERGING TECH',
@@ -157,7 +145,7 @@ export const studioBeliefs = [
 
 export const studioStats = [
 	{ value: '4 stages', label: 'Discovery, design, build and launch shape the work.' },
-	{ value: '9 services', label: 'Product, engineering, AI, cloud and growth capabilities.' },
+	{ value: '7 services', label: 'Product, engineering, AI, cloud and automation capabilities.' },
 	{ value: '1 studio', label: 'A compact team designed for hands-on collaboration.' },
 	{ value: '0 fluff', label: 'Clear recommendations and practical next steps.' },
 ];
@@ -182,22 +170,3 @@ export const portfolioProjects = [
 		tags: ['CUSTOM SOFTWARE', 'AUTOMATION', 'INTEGRATIONS'],
 	},
 ];
-
-export const careerFocus = [
-	'Product-minded engineers who care about the details as much as delivery.',
-	'Designers who can move from rough thinking to usable interfaces.',
-	'People who communicate clearly and like working close to the problem.',
-];
-
-export const legalSummaries = {
-	privacy: [
-		'We use contact form data to reply, scope work and improve the site—we do not sell personal data.',
-		'Calendly, hosting and form providers process data on our behalf under this policy.',
-		`Questions: ${studioContact.email}.`,
-	],
-	terms: [
-		'Site use is governed by these terms; paid projects are governed by a signed scope or agreement.',
-		'You own bespoke deliverables when agreed and paid for; pre-existing studio tools stay ours.',
-		'Payment and cancellation rules live in your project agreement and in the payments section here.',
-	],
-};

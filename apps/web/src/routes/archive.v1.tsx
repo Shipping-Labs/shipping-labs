@@ -128,9 +128,7 @@ export default function ArchiveV1() {
 							'/calculators',
 							'/app-cost-calculator',
 							'/free-website-audit',
-							'/careers',
 							'/portfolio',
-							'/sitemap',
 						].map(path => (
 							<Link key={path} to={path}>
 								{path}

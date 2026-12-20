@@ -30,12 +30,11 @@ export function CatalogIndexPage({
 			<section className="section catalog-section">
 				{groups.map(group => (
 					<div key={group.label} className="index-group" id={group.anchor?.replace(/^.*#/, '')}>
-						<div className="section-heading">
+						<div className="section-heading section-heading--stack">
 							<div>
 								<p className="eyebrow">{group.label.toUpperCase()}</p>
 								<h2>{group.label}</h2>
 							</div>
-							<p>{group.items.length} pages</p>
 						</div>
 						<div className="index-list">
 							{group.items.map((item, index) => (

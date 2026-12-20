@@ -6,15 +6,6 @@ import {
 	homeLandingServiceHeading,
 	homeLandingServicePreview,
 } from '@/data/home-landing';
-import { showArchivedServiceClustersInUI } from '@/lib/archived-service-clusters';
-
-const ARCHIVED_HOME_SERVICE_TITLES = new Set(['Design & experience', 'Digital growth']);
-
-function visibleHomeServices() {
-	if (showArchivedServiceClustersInUI()) return services;
-	return services.filter(service => !ARCHIVED_HOME_SERVICE_TITLES.has(service.title));
-}
-
 export function ServiceList({
 	preview = false,
 	landing = false,
@@ -68,7 +59,7 @@ export function ServiceList({
 								</p>
 							</article>
 						))
-					: visibleHomeServices()
+					: services
 							.slice(0, preview ? 5 : undefined)
 							.map(service => (
 								<article key={service.number} className="service-row">
