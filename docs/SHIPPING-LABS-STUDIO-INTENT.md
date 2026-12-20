@@ -1,38 +1,93 @@
-# Shipping Labs — studio intent & catalog experience guide
+# Shipping Labs — studio intent & site guide
 
-This document is the **source of truth for tone, page architecture, and implementation patterns** for the Shipping Labs marketing site (design, development, AI, growth, cloud, QA). Use it when authoring new service pages, briefing agents, or reviewing whether a page matches the brand.
+**Source of truth** for what Shipping Labs is, how we sound, what the live site optimizes for, and how flagship service pages are built. Read this before authoring copy, designing sections, or briefing agents.
+
+**Canonical config:** [`apps/web/src/data/site.ts`](../apps/web/src/data/site.ts) (contact, CTAs, social, home service rows).
 
 ---
 
-## What Shipping Labs is
+## Business intent (one paragraph)
 
-**Shipping Labs** is a **design and development studio** (plus marketing and adjacent delivery) that helps businesses ship **real software and digital products**—not slide decks or orphaned mockups.
+**Shipping Labs** is a small **product engineering studio** in Mumbai serving businesses worldwide. We design and build **AI, web, mobile, and custom software on the client’s data**, with **written scope before heavy build**, **milestones they can track**, and **source code they own**. We are a **hands-on partner** from discovery through launch—not a sales-heavy agency or anonymous offshore bench.
 
-We combine:
+**Primary conversion:** book a discovery call (`BookCallButton` / Calendly) or **submit a proposal** (form on home/contact). Secondary: explore flagship services, then contact.
 
-- **Product and UX design** — research, flows, systems, brand-aligned UI  
-- **Engineering** — web, mobile, custom software, integrations, modernization  
-- **AI and automation** — assistants, workflows, and tooling where they reduce real operational load  
-- **Growth and marketing** — when it ties to measurable outcomes (sites, landing pages, SEO, campaigns)  
-- **Cloud, QA, and security** — when releases need to be defensible  
+**Domain:** [shipping-labs.in](https://shipping-labs.in) · **Deploy branch:** `develop`.
 
-**Positioning:** practical, operator-minded, **agency craft without agency fluff**. We speak to founders, product owners, and ops leads who are tired of vendors that over-promise and under-document.
+---
 
-**We are not:** a body shop selling hours, a template reseller, or a “AI will fix everything” shop.
+## Who we speak to
+
+- Founders, operators, and product owners who need **working software**, not decks.
+- Non-technical buyers who must understand **outcomes on first read**.
+- Teams that care about **ownership, handover, and honest scope**.
+
+**We are not (on the public live site):** a body-shop billboard, template reseller, or “AI fixes everything” vendor. Large archived catalogs (hire, solutions, hundreds of SEO pages) stay in the repo for staging, not in the main story.
+
+---
+
+## Positioning pillars
+
+| Pillar | Meaning on the site |
+|--------|---------------------|
+| **Built on your data** | AI/chatbots/search/automation use **approved** client content and systems—not generic demos. |
+| **Written scope first** | Planning bands and conversation → **scope document** → estimate/build. See `/how-it-works`. |
+| **You own the repo** | IP and repository to client when agreed and paid; handover is explicit. |
+| **Same people, end to end** | Person on the first call stays close to delivery—no black-box handoff chain. |
+| **One partner** | Design, engineering, QA, integrations (and growth where relevant) as one discipline. |
+| **Ship and learn** | First version with real users; launch, measure, iterate—not endless strategy. |
+
+**Studio beliefs** (home/about tone): speed without sloppy code; practical decisions; products shaped for launch and iteration. See `studioBeliefs` and About principles in [`about.tsx`](../apps/web/src/routes/about.tsx).
 
 ---
 
 ## Voice and copy rules
 
-1. **Lead with the business job** — what breaks in the real week, not technology buzzwords.  
-2. **Short paragraphs, strong headings** — scannable; no walls of generic SEO text.  
-3. **Specific outcomes** — store review, offline sync, redirect maps, role models, cutover plans—not “innovative solutions.”  
-4. **Honest scope** — we say what is in/out, what needs an assessment, and when custom is not worth it.  
-5. **Ownership** — client owns repo, accounts, and data; we document handover.  
-6. **No herd sections** — if a reference layout (e.g. three equal cards) does not fit the service, do not use it.  
-7. **Primary keyword once per key placement** — title, H1, intro; natural variants elsewhere (see SEO notes on flagship pages).
+Aligned with the site-wide **plain-English** pass (business owners, not developers, as the default reader).
 
-**Avoid:** “leverage,” “synergy,” “six ways we…,” “next-gen,” unnamed “team of experts,” fake metrics.
+1. **Speak to “you.”** Start with their problem or result, then how we help.
+2. **Short sentences** — mostly under ~18 words; headlines under ~10 words; subtitles under ~25.
+3. **Lead with the business job** — what breaks in their week, not stack names.
+4. **Tool names** — flagship heroes and company pages stay plain; **technologies** and deep service sections can name stacks for SEO.
+5. **Specific outcomes** — cutover plans, store submission, form routing, escalation rules—not “innovative solutions.”
+6. **Honest scope** — in/out, assessments, when custom is not worth it.
+7. **Buttons say what happens next** — e.g. “Book your slot”, “Submit a proposal”, “Explore what we build”.
+8. **No catalog noise** — do not show internal counts like “2 pages” on hub indexes; no vertical side rails (`SHIPPING LABS / …` edge labels).
+
+**Avoid:** leverage, synergy, ship/deploy/pipeline as filler, hype, fake metrics, unnamed “team of experts,” walls of generic SEO.
+
+**Good hero pattern:** eyebrow (category) → H1 (outcome) → lede (how) → sub (proof/detail) → primary + secondary CTA.
+
+---
+
+## Live information architecture (production)
+
+**Header (typical prod):** **Services** mega-menu only. Industries, Technologies, and Pricing are controlled by flags in [`mega-menu.ts`](../apps/web/src/data/mega-menu.ts) (`NAV_HIDDEN_MEGA_MENU_IDS`, `NAV_SHOW_PRICING`).
+
+**Live service clusters** (footer + `/services` hub):
+
+- AI and Data (`ai-automation-studio`, `ai-chatbot-development`, …)
+- Modernization (`legacy-modernization`, …)
+- Mobile and Web (mobile, website, web app, landing pages, …)
+
+**Archived service clusters** (404 in prod unless `VITE_SHOW_ARCHIVED_SERVICE_CLUSTERS=true`): Design & experience, Digital growth. See [`archived-service-clusters.ts`](../apps/web/src/lib/archived-service-clusters.ts).
+
+**Archived catalog** (hire, solutions, DT, case studies, calculators, careers, HTML sitemap, …): hidden from nav/sitemap XML unless `VITE_SHOW_ARCHIVED_CATALOG=true` or dev. See [`archived-catalog.ts`](../apps/web/src/lib/archived-catalog.ts). Index: `/archive/v1` when visible.
+
+**Footer:** company links from `liveFooterCompanyLinks` + legal (`Privacy`, `Terms`). Social: Instagram, WhatsApp, Facebook (`studioSocialLinks`). `/refund-policy` → redirect to `/terms#payments-and-cancellations`.
+
+**Homepage:** hero layout/animation is treated as **stable**; copy below hero lives in [`home-landing.ts`](../apps/web/src/data/home-landing.ts) and [`site.ts`](../apps/web/src/data/site.ts) service preview rows.
+
+---
+
+## Delivery model (what “how we work” means)
+
+1. **Consultation / discover** — goals, users, first-version must-haves; talk to people who build.
+2. **Written scope** — in/out, milestones, acceptance, ownership, running costs (incl. AI when relevant).
+3. **Build & check** — repo in client’s name where agreed; reviews, tests, staging.
+4. **Launch & handover** — they can run without us; maintenance/next phase scoped separately.
+
+**Pricing page:** **planning bands in USD**, not a quote. Real price = signed scope.
 
 ---
 
@@ -40,92 +95,100 @@ We combine:
 
 | Layer | Role |
 |--------|------|
-| **`services.json` + indexes** | Routing, SEO fields, internal links, cluster membership (`liveServicePaths`). |
-| **`SERVICE_SLUG_COPY`** (`service-copy/*.ts`) | Hero, problems tabs, FAQs, meta — single source for experience sync script. |
-| **`getServiceExperience()`** | Merges copy + cluster template (journey, bento, readiness) + per-slug overrides. |
-| **Flagship `*Experience` components** | Custom section stack, artifacts, grids — **only where generic UX is too weak**. |
-| **`catalog-xp.css`** | Scoped under `body[data-catalog-shell]`; compact header pill; dark/light bands. |
-| **`DetailView`** | Fallback long-form catalog content when no experience copy exists. |
+| **`services.json` + indexes** | Routing, SEO, internal links, cluster membership. |
+| **`SERVICE_SLUG_COPY`** (`service-copy/*.ts`) | Hero, problems, FAQs, meta — sync via `catalog:experience-sync`. |
+| **`getServiceExperience()`** | Copy + cluster template + per-slug overrides. |
+| **Flagship `*Experience` components** | Custom sections/artifacts where generic UX is too weak. |
+| **`catalog-xp.css`** | Scoped under `body[data-catalog-shell]`; immersive heroes; compact header pill on scroll. |
+| **`DetailView`** | Long-form catalog fallback when no experience component. |
 
-**Flagship examples today:**
+**Flagship examples:**
 
-- `ai-automation-studio` — immersive AI studio  
-- `ai-chatbot-development` — offerings + artifacts + types grid + embedded assistant demo  
-- `legacy-modernization` — long-form modernization narrative, approaches, handover bridge  
-- **Mobile & Web cluster** — `WebMobileServiceExperience` (see below)  
-- **Design slugs** — `DesignServiceExperience` + `design-experience-data`  
-- **Other services with copy** — `GenericServiceExperience` (problem tabs + journey)
+- `ai-automation-studio` — AI studio immersive page  
+- `ai-chatbot-development` — offerings, artifacts, assistant demo  
+- `legacy-modernization` — modernization narrative + handover  
+- **Mobile & Web** — `WebMobileServiceExperience` + `web-mobile-flagship-data.ts`  
+- **Design slugs** — `DesignServiceExperience` (archived cluster in prod)  
+- **Many slugs with copy** — `GenericServiceExperience`  
+
+`custom-web-development` **301** → `web-application-development`.
 
 ---
 
 ## Standard flagship section vocabulary
 
-Not every page uses every section. Pick what earns its place.
+Pick sections that earn their place; do not clone every block on every slug.
 
 | Section | Purpose |
 |---------|---------|
-| **Immersive hero** | Eyebrow, H1, lede, sub, primary CTA (`BookCallButton`), secondary anchor CTA, optional tagline. |
-| **Process strip** | 4–5 numbered steps (Discover → Ship); horizontal on desktop. |
-| **Offerings / services** | Numbered tab list + **artifact panel** (mock UI, not lorem circles). |
-| **Types / capabilities grid** | 6–9 cells, gradient separators on dark; icon + title + one line. |
-| **Problem band** | Tabs + **contextual mockup** per problem id (not generic placeholder). |
-| **Benefits / approaches band** | Dark gradient band, centered headline, icon tiles (3×2). |
-| **Journey + delivery bento** | `JourneyStorySection` + `StudioBentoItem[]` per slug. |
-| **Outcome CTA** | **Max 4 bullets** + primary CTA — conversion moment, not another FAQ. |
-| **Handover / conclusion** | Light band: narrative + pillars + optional bridge visual (no laundry-list tech dumps). |
-| **FAQ** | Accordion; 8–16 items; link to contact / NDA when relevant. |
-| **Where to next** | Related services from `internalLinks`. |
-| **Final CTA** | Short headline + contact. |
+| **Immersive hero** | Breadcrumb, eyebrow, H1, lede, sub, `BookCallButton`, secondary anchor CTA. |
+| **Process strip** | 4–5 steps (e.g. HOW WE DELIVER); horizontal on desktop. |
+| **Offerings / stalls** | Tabbed list + artifact/mock UI (not lorem tiles). |
+| **Types / capabilities grid** | 6–9 cells, icon + title + one line. |
+| **Problem band** | Tabs + mockup per problem id. |
+| **Journey + delivery bento** | `JourneyStorySection` + bento items per slug. |
+| **Outcome CTA** | Short bullets + primary CTA. |
+| **Handoff** | Light band: what they get in repo/accounts/docs. |
+| **FAQ** | Shared accordion (`FaqAccordion`); service FAQ section wrapper. |
+| **Final CTA** | Contact / book / proposal. |
 
-**Chrome:** `useCatalogChrome(slug)` sets `data-catalog-shell` on `body`. Compact navbar: scroll &gt; ~80px → floating pill (`site-header--compact`).
+**Chrome:** `useCatalogChrome(slug)` sets `data-catalog-shell` on `document.body`. Scroll → compact floating header (`site-header--compact`).
 
 ---
 
 ## Mobile and Web cluster (five live flagships)
 
-Slugs:
+Slugs: `mobile-app-development`, `website-development`, `web-application-development`, `landing-pages`, plus redirects from legacy `custom-web-development`.
 
-- `mobile-app-development`  
-- `website-development`  
-- `web-application-development`  
-- `custom-web-development`  
-- `landing-pages` (dedicated page; index path `/services/landing-pages`)
-
-Shared component: `WebMobileServiceExperience` + data in `web-mobile-flagship-data.ts`. Per-slug: offerings, types grid, journey steps, delivery bento, outcome CTA, handover copy, problem mockup ids.
+Shared: `WebMobileServiceExperience` + `web-mobile-flagship-data.ts`. Per slug: offerings, stalls, types grid, journey, bento, outcome CTA, handoff, FAQs.
 
 ---
 
 ## Implementation checklist for a new flagship page
 
-1. Add or update **`SERVICE_SLUG_COPY`** for the slug.  
-2. Add **`experienceId`** via `pnpm catalog:experience-sync` (or hand-edit `services.json`).  
-3. If custom UI: create data module + `*Experience.tsx`, wire in `services.$slug.tsx`.  
-4. Import **`catalog-xp.css`** in the experience component.  
+1. Add/update **`SERVICE_SLUG_COPY`** for the slug.  
+2. Run **`pnpm catalog:experience-sync`** (or update `services.json` + `experienceId`).  
+3. Custom UI: data module + `*Experience.tsx`, wire in [`services.$slug.tsx`](../apps/web/src/routes/services.$slug.tsx).  
+4. Import **`catalog-xp.css`** in the experience root.  
 5. Override journey/bento/FAQs in **`get-service-experience.ts`** if needed.  
-6. Ensure slug is in **`indexes.json`** `liveServicePaths` for the right cluster.  
-7. Verify compact header, light-band header contrast (`data-cxp-light-band`), mobile breakpoints.  
-8. Meta: title ~60 chars, description ~155 chars, FAQ schema via loader `jsonLd`.
+6. Add slug to **`liveServicePaths`** for the right cluster in catalog indexes.  
+7. Check compact header, light-band contrast, mobile hero backdrop containment.  
+8. Meta ~60 char title, ~155 char description; FAQ JSON-LD where applicable.
+
+---
+
+## Key files (quick map)
+
+| Area | Path |
+|------|------|
+| Site-wide copy & CTAs | `apps/web/src/data/site.ts` |
+| Home below-hero SEO | `apps/web/src/data/home-landing.ts` |
+| Nav / footer clusters | `apps/web/src/data/mega-menu.ts` |
+| Legal body copy | `apps/web/src/data/legal-copy.ts` |
+| Archived IA guards | `apps/web/src/lib/archived-catalog.ts`, `archived-service-clusters.ts` |
+| Calendly | `apps/web/src/lib/calendly-url.ts`, `BookCallButton` |
+| Proposal CTA | `apps/web/src/components/contact/proposal-form-link.tsx` |
 
 ---
 
 ## Repo commands
 
 ```bash
-pnpm dev                    # web + pocketbase
-pnpm typecheck
-pnpm catalog:experience-sync   # push copy → services.json for slugs in SERVICE_SLUG_COPY
+cd apps/web && PORT=3000 npm run dev   # local (Node 22)
+pnpm typecheck                         # from monorepo root when wired
+pnpm catalog:experience-sync           # push SERVICE_SLUG_COPY → services.json
 ```
 
 ---
 
 ## For AI agents / future sessions
 
-1. Read this file + the slug’s data module before editing.  
-2. Prefer **extending existing CSS classes** (`cxp-*`) over one-off inline styles.  
-3. Do **not** commit unless the user asks.  
-4. Match **completed flagships** (chatbot, legacy, web-mobile) before inventing new layout species.  
-5. When in doubt, **fewer sections, stronger artifacts** beat more generic bullets.
+1. Read **this file** and the slug’s data module before editing.  
+2. Match **tone** and **live IA** — do not surface archived clusters in prod copy paths.  
+3. Prefer **existing `cxp-*` classes** over one-off layout species.  
+4. **Fewer sections, stronger artifacts** beat generic bullet walls.  
+5. **Do not commit** unless the user asks.
 
 ---
 
-*Last updated: catalog flagship pass — Mobile & Web cluster + legacy modernization + AI chatbot patterns.*
+*Last updated: December 2026 — live IA, plain-English tone, hub UX (no page counts / edge labels), proposal + Calendly CTAs.*
