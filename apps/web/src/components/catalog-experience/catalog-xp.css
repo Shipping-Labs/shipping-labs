@@ -1,9 +1,5 @@
 /* Catalog experience — loaded only on flagship pages; homepage unchanged */
 
-body[data-catalog-shell] .edge-label {
-	display: none;
-}
-
 body[data-catalog-shell] .site-header {
 	background: var(--ink);
 	border: none;

@@ -26,7 +26,6 @@ export function PlanningBands({
 
 	return (
 		<section className="section pricing-section">
-			<span className="edge-label">PLANNING BANDS</span>
 			<div className="section-heading">
 				<div>
 					<p className="eyebrow">USD PLANNING BANDS</p>

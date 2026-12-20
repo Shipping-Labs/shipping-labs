@@ -33,8 +33,7 @@ export default function CaseStudyDetailPage({ loaderData }: Route.ComponentProps
 	const { study } = loaderData;
 	return (
 		<>
-			<section className="page-intro catalog-intro">
-				<span className="edge-label">SHIPPING LABS / CASE STUDIES</span>
+			<section className="page-intro page-intro--plain catalog-intro">
 				<Breadcrumb
 					items={[
 						{ label: 'Home', to: '/' },

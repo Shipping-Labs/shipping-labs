@@ -13,7 +13,6 @@ export function ProjectSteps({
 }) {
 	return (
 		<section className="section process-section">
-			{!landing ? <span className="edge-label">02 / HOW WE WORK</span> : null}
 			<div className={`section-heading${landing ? ' section-heading--stack' : ''}`}>
 				<div>
 					<p className="eyebrow">HOW WE WORK WITH YOU</p>

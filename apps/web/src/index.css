@@ -171,7 +171,7 @@
 .mobile-nav a.active { color: var(--white); }
 main { display: block; }
 .hero { max-width: none; width: 100%; margin: 0; padding: 78px var(--site-pad-x) 0; min-height: calc(100dvh - 100px); position: relative; display: grid; grid-template-columns: 1.4fr 1fr; }
-.edge-label { position: absolute; writing-mode: vertical-rl; transform: rotate(180deg); left: var(--site-pad-x); top: 82px; color: var(--subtle); font-family: 'IBM Plex Mono', monospace; font-size: 8px; letter-spacing: 2px; opacity: .65; }
+.edge-label { display: none !important; }
 .eyebrow { display: flex; align-items: center; gap: 10px; font-family: 'IBM Plex Mono', monospace; color: var(--subtle); font-size: 10px; letter-spacing: 1.7px; font-weight: 500; }
 .status-dot { width: 6px; height: 6px; background: var(--cyan); display: inline-block; border-radius: 50%; flex: 0 0 auto; }
 .hero h1 { font-size: clamp(52px, 5.05vw, 72px); line-height: 1.08; font-weight: 500; letter-spacing: -3.6px; margin-top: 28px; }

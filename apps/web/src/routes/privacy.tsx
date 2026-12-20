@@ -28,7 +28,6 @@ export default function PrivacyPage() {
 				label="PRIVACY"
 				title="Privacy policy."
 				description="How we handle personal data when you use our site, book a call, or send an inquiry."
-				showEdgeLabel={false}
 			/>
 			<LegalDocument
 				effectiveLabel={`LAST UPDATED · ${studioLegal.policyEffectiveDate.toUpperCase()}`}

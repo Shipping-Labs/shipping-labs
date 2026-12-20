@@ -2,19 +2,11 @@ type PageIntroProps = {
 	label: string;
 	title: string;
 	description: string;
-	/** Vertical “SHIPPING LABS / …” rail — off for plain legal pages. */
-	showEdgeLabel?: boolean;
 };
 
-export function PageIntro({
-	label,
-	title,
-	description,
-	showEdgeLabel = true,
-}: PageIntroProps) {
+export function PageIntro({ label, title, description }: PageIntroProps) {
 	return (
-		<section className={`page-intro${showEdgeLabel ? '' : ' page-intro--plain'}`}>
-			{showEdgeLabel ? <span className="edge-label">SHIPPING LABS / {label}</span> : null}
+		<section className="page-intro page-intro--plain">
 			<p className="eyebrow">
 				<span className="status-dot" />
 				{label}

@@ -30,8 +30,7 @@ export function DetailView({
 
 	return (
 		<>
-			<section className="page-intro catalog-intro">
-				<span className="edge-label">SHIPPING LABS / {parent.label.toUpperCase()}</span>
+			<section className="page-intro page-intro--plain catalog-intro">
 				<Breadcrumb
 					items={[
 						{ label: 'Home', to: '/' },

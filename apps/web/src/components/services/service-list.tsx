@@ -24,7 +24,6 @@ export function ServiceList({
 }) {
 	return (
 		<section className="section service-section">
-			{!landing ? <span className="edge-label">01 / WHAT WE DO</span> : null}
 			<div className={`section-heading${landing ? ' section-heading--stack' : ''}`}>
 				<div>
 					<p className="eyebrow">OUR SERVICES</p>
