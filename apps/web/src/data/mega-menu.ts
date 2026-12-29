@@ -6,7 +6,6 @@ import {
 	solutions,
 	technologies,
 } from '@/data/catalog';
-import { showArchivedCatalogInUI } from '@/lib/archived-catalog';
 import { showArchivedServiceClustersInUI } from '@/lib/archived-service-clusters';
 
 export type MegaLink = { label: string; to: string; hint?: string };
@@ -95,8 +94,20 @@ export function navVisibleServiceClusterAnchors(): Set<string> {
 	return anchors;
 }
 
+/** Service pages kept out of nav, footer and the services hub (not part of the live offer). */
+const NAV_HIDDEN_SERVICE_PATHS = new Set<string>([
+	'/services/software-product-engineering',
+	'/services/poc-development',
+	'/services/product-discovery',
+]);
+
 export function visibleServiceClusters() {
-	return indexes.serviceClusters.filter(cluster => navVisibleServiceClusterAnchors().has(cluster.anchor));
+	return indexes.serviceClusters
+		.filter(cluster => navVisibleServiceClusterAnchors().has(cluster.anchor))
+		.map(cluster => ({
+			...cluster,
+			items: cluster.items.filter(item => !NAV_HIDDEN_SERVICE_PATHS.has(item.path)),
+		}));
 }
 
 function chunkServiceMegaColumns(groups: MegaGroup[]): MegaGroup[][] {
@@ -490,29 +501,22 @@ export function megaMenuGroups(menu: MegaMenu): MegaGroup[] {
 /** Restore pricing in nav when the page is launch-ready. */
 export const NAV_SHOW_PRICING = true;
 
-export const primaryNav = [
-	...coreMegaMenus.map(menu => ({ label: menu.label, to: menu.to, mega: menu.id })),
-	...(NAV_SHOW_PRICING
-		? [
-				{
-					label: 'Pricing',
-					to: '/pricing',
-					dropdown: [
-						{ label: 'Price ranges', to: '/pricing' },
-						{ label: 'How a project works', to: '/how-it-works' },
-						{ label: 'Contact', to: '/contact' },
-					],
-				},
-			]
-		: []),
-] as const;
+export type PrimaryNavItem =
+	| { label: string; to: string; mega: string }
+	| { label: string; to: string; dropdown: { label: string; to: string }[] }
+	| { label: string; to: string };
 
-export const mobileNavLinks = [
-	...(NAV_SHOW_PRICING ? [{ label: 'Pricing', to: '/pricing' as const }] : []),
+export const primaryNav: PrimaryNavItem[] = [
+	...coreMegaMenus.map(menu => ({ label: menu.label, to: menu.to, mega: menu.id })),
 	{ label: 'How we work', to: '/how-it-works' },
+	...(NAV_SHOW_PRICING ? [{ label: 'Pricing', to: '/pricing' }] : []),
+	{ label: 'About', to: '/about' },
+];
+
+/** Mobile menu mirrors the desktop header (archived pages stay URL-only). */
+export const mobileNavLinks = [
+	{ label: 'How we work', to: '/how-it-works' },
+	...(NAV_SHOW_PRICING ? [{ label: 'Pricing', to: '/pricing' as const }] : []),
 	{ label: 'About', to: '/about' },
 	{ label: 'Contact', to: '/contact' },
-	...(showArchivedCatalogInUI()
-		? [{ label: 'Archived menus & pages', to: '/archive/v1' as const }]
-		: []),
 ];
