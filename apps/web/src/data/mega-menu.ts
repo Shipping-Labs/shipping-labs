@@ -73,6 +73,8 @@ const ENGAGEMENT_SLUGS = new Set([
 
 const LIVE_SERVICE_CLUSTER_ANCHORS = [
 	'/services#ai-and-data',
+	'/services#software-engineering',
+	'/services#erp-and-crm',
 	'/services#modernization',
 	'/services#mobile-and-web',
 ] as const;
@@ -486,7 +488,7 @@ export function megaMenuGroups(menu: MegaMenu): MegaGroup[] {
 }
 
 /** Restore pricing in nav when the page is launch-ready. */
-export const NAV_SHOW_PRICING = false;
+export const NAV_SHOW_PRICING = true;
 
 export const primaryNav = [
 	...coreMegaMenus.map(menu => ({ label: menu.label, to: menu.to, mega: menu.id })),
@@ -496,7 +498,7 @@ export const primaryNav = [
 					label: 'Pricing',
 					to: '/pricing',
 					dropdown: [
-						{ label: 'Planning bands', to: '/pricing' },
+						{ label: 'Price ranges', to: '/pricing' },
 						{ label: 'How a project works', to: '/how-it-works' },
 						{ label: 'Contact', to: '/contact' },
 					],

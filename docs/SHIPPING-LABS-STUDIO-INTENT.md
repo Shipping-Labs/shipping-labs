@@ -64,9 +64,10 @@ Shipping Labs helps businesses **get results in the real world**, not admire pro
 
 ## Live information architecture (production)
 
-**Header:** typically **Services** only (`NAV_HIDDEN_MEGA_MENU_IDS` hides Industries/Technologies; `NAV_SHOW_PRICING` off).
+**Header:** **Services** mega menu + **Pricing** (`NAV_SHOW_PRICING` on; `NAV_HIDDEN_MEGA_MENU_IDS` hides Industries/Technologies).  
+**Footer company links:** How we work · Pricing · About · Contact · FAQ.
 
-**Live service clusters:** AI and Data · Modernization · Mobile and Web.  
+**Live service clusters:** AI and Data · Software Engineering · ERP and CRM · Modernization · Mobile and Web.  
 **Archived clusters** (404 in prod unless `VITE_SHOW_ARCHIVED_SERVICE_CLUSTERS=true`): Design & experience, Digital growth — **do not** mention in live brand copy or home bento as active offers.
 
 **Archived catalog:** hire, solutions, DT, case studies, calculators, etc. — `archived-catalog.ts`.

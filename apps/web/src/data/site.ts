@@ -8,6 +8,7 @@ export const navigation = [
 /** Footer company + legal links (matches header-adjacent live IA). */
 export const liveFooterCompanyLinks = [
   { label: "How we work", to: "/how-it-works" },
+  { label: "Pricing", to: "/pricing" },
   { label: "About", to: "/about" },
   { label: "Contact", to: "/contact" },
   { label: "FAQ", to: "/faq" },

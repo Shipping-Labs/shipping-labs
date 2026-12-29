@@ -542,13 +542,13 @@ export const DESIGN_ENG_CLUSTER_COPY: Record<string, ServiceSlugCopy> = {
 			navTitle: 'Proof of Concept Development',
 			seoTitle: 'Proof of Concept (POC) Development | Shipping Labs',
 			metaDescription:
-				'Time-boxed POCs that answer one product or technical question before you fund an MVP. Clear success criteria, then a written conclusion from Shipping Labs.',
+				'Time-boxed POCs that answer one product or technical question before you fund an MVP. Clear success criteria, then a clear go / no-go answer from Shipping Labs.',
 		},
 		hero: {
 			eyebrow: 'PROOF OF CONCEPT',
 			h1: 'A proof of concept that answers a specific question.',
 			lede:
-				'We agree the question, success criteria, and time box — build the smallest experiment, then deliver a written conclusion: stop, pivot, or move to MVP.',
+				'We agree the question, success criteria, and time box — build the smallest experiment, then give you a clear answer: stop, pivot, or move to MVP.',
 			sub: 'A POC is not a disguised MVP. It exists to kill bad bets early.',
 		},
 		problemsEyebrow: 'UNCERTAINTY',
@@ -562,7 +562,7 @@ export const DESIGN_ENG_CLUSTER_COPY: Record<string, ServiceSlugCopy> = {
 			{
 				id: 'model-risk',
 				title: 'Leadership wants AI without a baseline',
-				summary: 'Accuracy, cost, and failure modes were never measured on your data — only on a slide.',
+				summary: 'Accuracy, cost, and failure modes were never measured on real examples — only on a slide.',
 			},
 			{
 				id: 'market-guess',
@@ -599,7 +599,7 @@ export const DESIGN_ENG_CLUSTER_COPY: Record<string, ServiceSlugCopy> = {
 			},
 			{
 				q: 'What does a POC cost?',
-				a: 'Quoted from the question, environments, and data access — smaller than MVP bands. Planning bands on /pricing still describe how deep we go.',
+				a: 'Quoted from the question, environments, and data access — smaller than an MVP. The price ranges on /pricing show how deep we go.',
 			},
 		],
 	},
@@ -614,7 +614,7 @@ export const DESIGN_ENG_CLUSTER_COPY: Record<string, ServiceSlugCopy> = {
 			eyebrow: 'PRODUCT DISCOVERY',
 			h1: 'A first version you can defend, before you hire a build team.',
 			lede:
-				'We clarify problem and audience, check competition and technical constraints, map journeys, and deliver a recommended v1 scope with risks and a planning band.',
+				'We clarify problem and audience, check competition and technical constraints, map journeys, and give you a recommended first release with risks, timeline and price range.',
 			sub: 'Leave with something you can hand to investors, engineering, or us — not a brainstorming wall.',
 		},
 		problemsEyebrow: 'EARLY CHAOS',
@@ -649,11 +649,11 @@ export const DESIGN_ENG_CLUSTER_COPY: Record<string, ServiceSlugCopy> = {
 		faqs: [
 			{
 				q: 'How long does discovery take?',
-				a: 'Typical engagements run a few weeks depending on stakeholders and research depth. We end on a fixed deliverable list, not when inspiration strikes.',
+				a: 'Typical engagements run a few weeks depending on stakeholders and research depth. You know upfront exactly what you will walk away with.',
 			},
 			{
 				q: 'What do we receive at the end?',
-				a: 'Problem statement, audience notes, journeys, recommended v1 scope, risks, planning band, and a prototype when it helps decision-making.',
+				a: 'A clear problem statement, audience notes, user journeys, a recommended first release, risks, a price range, and a prototype when it helps you decide.',
 			},
 			{
 				q: 'Do you also design and build after discovery?',
