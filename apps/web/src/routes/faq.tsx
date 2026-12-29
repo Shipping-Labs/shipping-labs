@@ -53,7 +53,7 @@ const groups = [
 			},
 			{
 				q: 'How long does a first version take?',
-				a: 'A focused first version is often 4–10 weeks; bigger products take longer. You get a realistic timeline with weekly demo dates in your proposal.',
+				a: 'Fast. A clickable prototype in about 1 week, a website in about 1 week, and a focused MVP in 2–3 weeks. Bigger products ship in phases. Your proposal has the exact dates.',
 			},
 		],
 	},

@@ -191,7 +191,7 @@ export function allCatalogPaths(): string[] {
 
 export const trustPromises = [
 	'Direct access to your project team',
-	'First versions live in weeks',
+	'Prototype in 1 week, MVP in 2–3',
 	'Fits the tools you already use',
 	'Support and growth after launch',
 ];

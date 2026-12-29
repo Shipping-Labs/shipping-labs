@@ -34,7 +34,7 @@ export const MVP_JOURNEY_STEPS: ServiceJourneyStep[] = [
 	{
 		title: 'Scope workshop',
 		summary:
-			'We pick the core job, the first paying user, and what can wait—so v1 launches in weeks, not quarters.',
+			'We pick the core job, the first paying user, and what can wait—so v1 launches in 2–3 weeks, not quarters.',
 	},
 	{
 		title: 'Prototype if it de-risks',

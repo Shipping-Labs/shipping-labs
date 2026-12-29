@@ -65,7 +65,7 @@ export const WEB_CLOUD_QA_CLUSTER_COPY: Record<string, ServiceSlugCopy> = {
 			},
 			{
 				q: 'How long until something is in TestFlight or internal testing?',
-				a: 'Often a few weeks for a focused first slice. Full store launch depends on scope, integrations, and how fast you approve designs.',
+				a: 'A clickable prototype in about 1 week and a focused first version in 2–3 weeks. App store review adds a few days on top.',
 			},
 			{
 				q: 'Do you maintain the app after launch?',
@@ -131,7 +131,7 @@ export const WEB_CLOUD_QA_CLUSTER_COPY: Record<string, ServiceSlugCopy> = {
 			},
 			{
 				q: 'How long does a marketing site take?',
-				a: 'A focused multi-page site is often six to ten weeks from kickoff—faster when content and approvals are ready.',
+				a: 'About 1 week for a focused multi-page site once content is ready. Bigger sites with many pages or integrations take a little longer.',
 			},
 			{
 				q: 'Will you host it?',
@@ -325,7 +325,7 @@ export const WEB_CLOUD_QA_CLUSTER_COPY: Record<string, ServiceSlugCopy> = {
 		faqs: [
 			{
 				q: 'How fast can a landing page go live?',
-				a: 'A single focused page is often two to four weeks from signed brief—assuming creative and legal approvals move on your side.',
+				a: 'Usually 2–3 days for a single focused page once the brief and content are ready.',
 			},
 			{
 				q: 'Do you work inside our existing site?',

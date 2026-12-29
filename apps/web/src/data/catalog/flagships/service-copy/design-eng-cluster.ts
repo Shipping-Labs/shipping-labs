@@ -327,7 +327,7 @@ export const DESIGN_ENG_CLUSTER_COPY: Record<string, ServiceSlugCopy> = {
 			},
 			{
 				q: 'How long does a first slice take?',
-				a: 'A first slice is sized to reduce a named risk — often weeks to a few months — not the entire estate. We quote after audit.',
+				a: 'The first phase usually goes live in 2–4 weeks and removes the biggest risk first — not the entire system at once. Bigger systems move in phases after that.',
 			},
 			{
 				q: 'How is modernization priced?',
@@ -472,11 +472,11 @@ export const DESIGN_ENG_CLUSTER_COPY: Record<string, ServiceSlugCopy> = {
 			navTitle: 'MVP Planning and Execution',
 			seoTitle: 'MVP Planning and Execution | Shipping Labs',
 			metaDescription:
-				'Plan and launch a production-ready MVP in weeks—a focused v1 real users can sign up for, pay for, and use. Shipping Labs helps founders get to market.',
+				'Launch a production-ready MVP in 2–3 weeks—a focused v1 real users can sign up for, pay for, and use. Shipping Labs helps founders get to market fast.',
 		},
 		hero: {
 			eyebrow: 'MVP DEVELOPMENT',
-			h1: 'Launch your MVP in weeks, not months.',
+			h1: 'Launch your MVP in 2–3 weeks, not months.',
 			lede:
 				'We help you pick the one job v1 must do, prototype when it helps, then build the smallest production-ready version — web, mobile, or both — with analytics you can show investors.',
 			sub: 'What is out of v1 is as important as what ships—that is how you launch while competitors are still planning.',
@@ -517,7 +517,7 @@ export const DESIGN_ENG_CLUSTER_COPY: Record<string, ServiceSlugCopy> = {
 			},
 			{
 				q: 'How long does an MVP usually take?',
-				a: 'A focused MVP is often 4–10 weeks, depending on screens, integrations, and how fast decisions get made. You get a realistic range after the first call — not an invented date.',
+				a: 'A focused MVP usually ships in 2–3 weeks, with a clickable prototype in week 1. More screens or integrations add time — you get exact dates after the first call.',
 			},
 			{
 				q: 'What happens after launch?',
@@ -587,7 +587,7 @@ export const DESIGN_ENG_CLUSTER_COPY: Record<string, ServiceSlugCopy> = {
 			},
 			{
 				q: 'How long does a POC take?',
-				a: 'Often two to six weeks depending on access and criteria. We refuse open-ended POCs without a decision date.',
+				a: 'Usually 1–2 weeks, depending on data access and the question we are answering. We never run open-ended POCs without a decision date.',
 			},
 			{
 				q: 'Will the code be reusable?',
@@ -649,7 +649,7 @@ export const DESIGN_ENG_CLUSTER_COPY: Record<string, ServiceSlugCopy> = {
 		faqs: [
 			{
 				q: 'How long does discovery take?',
-				a: 'Typical engagements run a few weeks depending on stakeholders and research depth. You know upfront exactly what you will walk away with.',
+				a: 'Usually about 1 week. You know upfront exactly what you will walk away with.',
 			},
 			{
 				q: 'What do we receive at the end?',

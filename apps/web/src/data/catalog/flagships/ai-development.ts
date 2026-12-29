@@ -238,7 +238,7 @@ export const aiFaqs: CatalogFaq[] = [
 	},
 	{
 		q: 'How long until we see something real?',
-		a: 'A clickable prototype usually comes early. Production depends on approvals and data access more than model training.',
+		a: 'A working prototype on real examples in about 1 week, and a first workflow live in 2–3 weeks. The main thing that slows it down is getting access to your systems.',
 	},
 	{
 		q: 'Do we need perfect data first?',
