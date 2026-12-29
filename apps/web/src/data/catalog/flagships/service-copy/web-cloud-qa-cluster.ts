@@ -908,7 +908,7 @@ export const WEB_CLOUD_QA_CLUSTER_COPY: Record<string, ServiceSlugCopy> = {
 			{
 				id: 'at-no-owner',
 				title: 'Nobody maintains tests after consultants leave',
-				summary: 'Docs, patterns, and handover so your engineers extend suites without fear.',
+				summary: 'Clear docs and patterns so your team can extend the tests with confidence.',
 			},
 			{
 				id: 'at-wrong-layer',

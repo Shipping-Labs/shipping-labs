@@ -1,3 +1,4 @@
+import type { CatalogPage } from '@/data/catalog';
 import { data, redirect } from 'react-router';
 import type { Route } from './+types/services.$slug';
 import { seo } from '@/lib/seo';
@@ -109,7 +110,26 @@ export function loader({ params, request }: Route.LoaderArgs) {
 			: null;
 	const designExperience =
 		experience?.variant === 'design' ? getDesignExperienceData(slug) : null;
-	return { page, experience, designExperience };
+	// Bespoke experiences render their own copy: send only identity fields, so the
+	// old imported catalog text is not shipped in the page data that search engines read.
+	const usesExperience = Boolean(experience) || isAiAutomationStudio(slug);
+	return { page: usesExperience ? slimCatalogPage(page) : page, experience, designExperience };
+}
+
+function slimCatalogPage(page: CatalogPage): CatalogPage {
+	return {
+		path: page.path,
+		slug: page.slug,
+		kind: page.kind,
+		navTitle: page.navTitle,
+		h1: '',
+		angle: '',
+		seoTitle: '',
+		metaDescription: '',
+		cluster: page.cluster,
+		clusterAnchor: page.clusterAnchor,
+		contentSource: page.contentSource,
+	};
 }
 
 export default function ServiceDetailPage({ loaderData }: Route.ComponentProps) {
