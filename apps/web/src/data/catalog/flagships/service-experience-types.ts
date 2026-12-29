@@ -25,13 +25,16 @@ export type ServiceJourneyStep = {
 	wide?: boolean;
 };
 
-export type ServiceProblemDemo = 'chatbot' | 'mvp';
+export type ServiceProblemDemo = 'chatbot' | 'mvp' | 'custom-software';
+export type ServiceBentoScene = 'ops' | 'product';
 export type ServiceExperienceVariant = 'default' | 'design';
 
 export type ServiceExperienceConfig = {
 	slug: string;
 	variant?: ServiceExperienceVariant;
 	problemDemo?: ServiceProblemDemo;
+	/** Illustration set for the delivery bento tiles (defaults to AI/ops scenes). */
+	bentoScene?: ServiceBentoScene;
 	meta: {
 		navTitle: string;
 		seoTitle: string;

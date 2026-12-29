@@ -32,30 +32,30 @@ export const CHATBOT_JOURNEY_STEPS: ServiceJourneyStep[] = [
 
 export const MVP_JOURNEY_STEPS: ServiceJourneyStep[] = [
 	{
-		title: 'Scope workshop',
+		title: 'Plan the first version',
 		summary:
 			'We pick the core job, the first paying user, and what can wait—so v1 launches in 2–3 weeks, not quarters.',
 	},
 	{
-		title: 'Prototype if it de-risks',
+		title: 'Clickable prototype in week 1',
 		summary:
-			'Clickable flows for the riskiest screens or investor conversations—not a substitute for production build.',
+			'Tap through the key screens before we build—test the idea with users or investors while changes are still cheap.',
 	},
 	{
 		title: 'Build the real product',
 		summary:
-			'Auth, billing, and core workflow in staging early. Tests on paths that cannot break in a demo or on launch day.',
+			'Sign-up, payments and the core flow come first, with a version you can click every week. Key paths are tested before launch.',
 	},
 	{
 		title: 'Launch rehearsal',
 		summary:
-			'Seed data, offline cases, and a script for what is stubbed. Founders and ops run the demo before outsiders see it.',
+			'We rehearse launch day and the investor demo with realistic data and edge cases—so your first users do not find the bugs.',
 	},
 	{
 		title: 'Ship and learn',
 		wide: true,
 		summary:
-			'Production deploy with analytics on activation. v1.1 backlog from real usage—not features guessed in month one.',
+			'Go live with analytics from day one. What we build next is decided by real usage—not features guessed in month one.',
 	},
 ];
 
@@ -98,7 +98,7 @@ export const MVP_DELIVERY_BENTO: StudioBentoItem[] = [
 		id: 'strategy',
 		title: 'A v1 that actually ships',
 		summary: 'One core job, one success metric, and a clear list of what waits for v2.',
-		hoverSummary: 'Cuts feature creep before sprint one.',
+		hoverSummary: 'Stops feature creep before the build starts.',
 	},
 	{
 		id: 'product-ui',
@@ -108,9 +108,9 @@ export const MVP_DELIVERY_BENTO: StudioBentoItem[] = [
 	},
 	{
 		id: 'micro',
-		title: 'Auth and billing in v1',
+		title: 'Accounts and payments in v1',
 		summary: 'Real accounts and checkout when revenue is part of the test.',
-		hoverSummary: 'Stripe or your processor—webhooks tested in staging.',
+		hoverSummary: 'Razorpay, Stripe or your preferred gateway—tested before launch.',
 	},
 	{
 		id: 'seo',

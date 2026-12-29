@@ -3,6 +3,7 @@ import type { ServiceJourneyStep } from '@/data/catalog/flagships/service-experi
 import { CatalogDeliveryBento } from '@/components/catalog-experience/sections/delivery-bento';
 import { JourneyThumb } from '@/components/catalog-experience/sections/journey-visual';
 import type { StudioBentoItem } from '@/data/studio-bento';
+import type { BentoSceneVariant } from '@/components/studio-bento/delivery-bento-scenes';
 
 export function JourneyStorySection({
 	eyebrow,
@@ -10,6 +11,7 @@ export function JourneyStorySection({
 	lede,
 	steps,
 	deliveryBento,
+	bentoScene,
 	art,
 }: {
 	eyebrow: string;
@@ -17,6 +19,7 @@ export function JourneyStorySection({
 	lede: string;
 	steps: ServiceJourneyStep[];
 	deliveryBento: StudioBentoItem[];
+	bentoScene?: BentoSceneVariant;
 	art?: (string | undefined)[];
 }) {
 	const rootRef = useRef<HTMLElement>(null);
@@ -130,7 +133,7 @@ export function JourneyStorySection({
 				</div>
 			</section>
 
-			<CatalogDeliveryBento items={deliveryBento} />
+			<CatalogDeliveryBento items={deliveryBento} sceneVariant={bentoScene} />
 		</>
 	);
 }

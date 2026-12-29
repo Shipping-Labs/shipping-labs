@@ -108,7 +108,14 @@ export function getServiceExperience(page: CatalogPage): ServiceExperienceConfig
 	return {
 		slug: page.slug,
 		variant: isDesign ? 'design' : 'default',
-		problemDemo: isChatbot ? 'chatbot' : isMvp ? 'mvp' : undefined,
+		problemDemo: isChatbot
+			? 'chatbot'
+			: isMvp
+				? 'mvp'
+				: page.slug === 'custom-software-development'
+					? 'custom-software'
+					: undefined,
+		bentoScene: isMvp || clusterKey === 'engineering' ? 'product' : 'ops',
 		meta: copy.meta,
 		hero: copy.hero,
 		problemsEyebrow: copy.problemsEyebrow,

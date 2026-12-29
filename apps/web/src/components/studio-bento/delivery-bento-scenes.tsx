@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { DeliveryBentoId } from '@/data/studio-bento';
 
-export type BentoSceneVariant = 'studio' | 'ops' | 'home';
+export type BentoSceneVariant = 'studio' | 'ops' | 'home' | 'product';
 
 export function DeliveryBentoScene({
 	id,
@@ -22,6 +22,23 @@ export function DeliveryBentoScene({
 				return <HomeScopeScene />;
 			case 'full-stack':
 				return <HomeLaunchScene />;
+			default:
+				return null;
+		}
+	}
+
+	if (variant === 'product') {
+		switch (id) {
+			case 'product-ui':
+				return <ProductUiScene />;
+			case 'micro':
+				return <ProductConnectedScene />;
+			case 'seo':
+				return <ProductUsageScene />;
+			case 'strategy':
+				return <ProductPlanScene />;
+			case 'full-stack':
+				return <ProductLiveScene />;
 			default:
 				return null;
 		}
@@ -551,6 +568,170 @@ function OpsFullStackScene() {
 				</div>
 				<div className="cxp-d-maint cxp-d-piece-c">
 					<p>Maintenance window · Thu 02:00 UTC</p>
+				</div>
+			</div>
+		</div>
+	);
+}
+/* —— Product (custom software, MVP, engineering services) —— */
+
+function ProductPlanScene() {
+	return (
+		<div className="cxp-delivery-stage">
+			<div className="cxp-delivery-layer cxp-delivery-layer--rest" aria-hidden>
+				<div className="cxp-d-mock cxp-d-mock--page cxp-d-piece-a">
+					<p className="cxp-d-page-h">First release plan</p>
+					<div className="cxp-d-page-lines">
+						<span />
+						<span />
+						<span />
+					</div>
+				</div>
+			</div>
+			<div className="cxp-delivery-layer cxp-delivery-layer--hover" aria-hidden>
+				<div className="cxp-d-call cxp-d-piece-a">
+					<div className="cxp-d-call-video">
+						<div className="cxp-d-call-avatar" />
+					</div>
+					<div className="cxp-d-call-pip cxp-d-piece-b" />
+				</div>
+				<div className="cxp-d-call-notes cxp-d-piece-c">
+					<p>Core flow in v1 · reports later · live in 3 weeks</p>
+				</div>
+			</div>
+		</div>
+	);
+}
+
+function ProductUiScene() {
+	return (
+		<div className="cxp-delivery-stage">
+			<div className="cxp-delivery-layer cxp-delivery-layer--rest" aria-hidden>
+				<div className="cxp-d-mock cxp-d-mock--browser cxp-d-piece-a">
+					<div className="cxp-d-browser-bar">
+						<span />
+						<span />
+						<span />
+					</div>
+					<div className="cxp-d-wire">
+						<div className="cxp-d-wire-hero" />
+						<div className="cxp-d-wire-grid">
+							<span />
+							<span />
+							<span />
+						</div>
+					</div>
+				</div>
+			</div>
+			<div className="cxp-delivery-layer cxp-delivery-layer--hover" aria-hidden>
+				<div className="cxp-d-mock cxp-d-mock--browser cxp-d-piece-a">
+					<div className="cxp-d-browser-bar">
+						<span />
+						<span />
+						<span />
+					</div>
+					<div className="cxp-d-polished">
+						<p className="cxp-d-polished-h">Today&apos;s orders</p>
+						<div className="cxp-d-polished-row">
+							<span className="cxp-d-pill cxp-d-pill--primary">Approve</span>
+							<span className="cxp-d-pill">Assign</span>
+						</div>
+						<div className="cxp-d-polished-cards">
+							<span />
+							<span />
+						</div>
+					</div>
+				</div>
+				<span className="cxp-d-float-badge cxp-d-piece-b">Weekly demo ready</span>
+			</div>
+		</div>
+	);
+}
+
+function ProductConnectedScene() {
+	return (
+		<div className="cxp-delivery-stage">
+			<div className="cxp-delivery-layer cxp-delivery-layer--rest" aria-hidden>
+				<div className="cxp-d-mock cxp-d-mock--phone cxp-d-piece-a">
+					<div className="cxp-d-phone-notch" />
+					<p className="cxp-d-phone-time">9:41</p>
+					<div className="cxp-d-phone-lock" />
+				</div>
+			</div>
+			<div className="cxp-delivery-layer cxp-delivery-layer--hover" aria-hidden>
+				<div className="cxp-d-mock cxp-d-mock--phone cxp-d-piece-a">
+					<div className="cxp-d-phone-notch" />
+					<div className="cxp-d-notif cxp-d-piece-b">
+						<span className="cxp-d-notif-dot" />
+						<div>
+							<strong>Payment received</strong>
+							<p>Order #1042 · receipt sent</p>
+						</div>
+					</div>
+					<div className="cxp-d-notif cxp-d-notif--2 cxp-d-piece-c">
+						<span className="cxp-d-notif-dot cxp-d-notif-dot--cyan" />
+						<div>
+							<strong>Synced</strong>
+							<p>Invoice added to accounting</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	);
+}
+
+function ProductUsageScene() {
+	return (
+		<div className="cxp-delivery-stage">
+			<div className="cxp-delivery-layer cxp-delivery-layer--rest" aria-hidden>
+				<div className="cxp-d-mock cxp-d-mock--page cxp-d-piece-a">
+					<p className="cxp-d-page-h">Week one</p>
+					<div className="cxp-d-page-lines">
+						<span />
+						<span />
+						<span />
+					</div>
+				</div>
+			</div>
+			<div className="cxp-delivery-layer cxp-delivery-layer--hover" aria-hidden>
+				<div className="cxp-d-mock cxp-d-mock--analytics cxp-d-piece-a">
+					<div className="cxp-d-analytics-bars">
+						<span style={{ height: '32%' }} />
+						<span style={{ height: '48%' }} />
+						<span style={{ height: '66%' }} />
+						<span style={{ height: '90%' }} />
+					</div>
+					<p className="cxp-d-analytics-cap">Active users by week</p>
+				</div>
+			</div>
+		</div>
+	);
+}
+
+function ProductLiveScene() {
+	return (
+		<div className="cxp-delivery-stage cxp-delivery-stage--wide">
+			<div className="cxp-delivery-layer cxp-delivery-layer--rest" aria-hidden>
+				<div className="cxp-d-globe cxp-d-piece-a" />
+				<div className="cxp-d-avatar-pin cxp-d-piece-b" style={{ top: '28%', left: '58%' }} />
+				<div className="cxp-d-avatar-pin cxp-d-piece-c" style={{ top: '42%', left: '38%' }} />
+				<div className="cxp-d-avatar-pin" style={{ top: '55%', left: '68%' }} />
+			</div>
+			<div className="cxp-delivery-layer cxp-delivery-layer--hover" aria-hidden>
+				<div className="cxp-d-ops cxp-d-piece-a">
+					<div className="cxp-d-ops-row">
+						<span>Status</span>
+						<strong className="cxp-d-ops-ok">Live</strong>
+					</div>
+					<div className="cxp-d-ops-row">
+						<span>Errors today</span>
+						<strong>None</strong>
+					</div>
+					<div className="cxp-d-ops-spark cxp-d-piece-b" />
+				</div>
+				<div className="cxp-d-maint cxp-d-piece-c">
+					<p>Next update · new report screen</p>
 				</div>
 			</div>
 		</div>

@@ -492,7 +492,7 @@ export const DESIGN_ENG_CLUSTER_COPY: Record<string, ServiceSlugCopy> = {
 			{
 				id: 'throwaway-code',
 				title: 'The agency delivered a demo, not a product',
-				summary: 'No tests, no real backend, no path to v2 — so you restart instead of iterating.',
+				summary: 'It looked fine in a meeting but could not handle real users—so you rebuild instead of improving.',
 			},
 			{
 				id: 'launch-blind',
@@ -502,12 +502,12 @@ export const DESIGN_ENG_CLUSTER_COPY: Record<string, ServiceSlugCopy> = {
 			{
 				id: 'paywall-late',
 				title: 'Payments and accounts were postponed',
-				summary: 'You cannot charge or onboard real customers because auth and billing were labeled later.',
+				summary: 'You cannot sign up or charge real customers because accounts and payments were pushed to later.',
 			},
 			{
 				id: 'investor-demo-gap',
 				title: 'The demo breaks in front of investors',
-				summary: 'Happy paths only. Edge cases and offline moments were never tested under pressure.',
+				summary: 'Only the happy path was tried. Real-world cases were never tested before the big meeting.',
 			},
 		],
 		faqs: [
@@ -529,11 +529,11 @@ export const DESIGN_ENG_CLUSTER_COPY: Record<string, ServiceSlugCopy> = {
 			},
 			{
 				q: 'Can you help with an investor-ready demo?',
-				a: 'Yes — with stable flows, seed data, and a script for what is real versus stubbed so you are not surprised in the room.',
+				a: 'Yes—stable flows, realistic sample data and a rehearsal before the meeting, so nothing surprises you in the room.',
 			},
 			{
 				q: 'What does an MVP usually cost?',
-				a: 'Most founders land in a mid band covering one primary platform, core auth, and one integration. /pricing explains depth — we confirm on the scoping call.',
+				a: 'Most focused MVPs sit in our first two price ranges, depending on screens, platforms and integrations. See the pricing page for ranges—we confirm an exact price after the first call.',
 			},
 		],
 	},

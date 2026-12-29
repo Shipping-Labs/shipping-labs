@@ -139,7 +139,7 @@ const QA_JOURNEY: ServiceJourneyStep[] = [
 function bentoEngineering(): StudioBentoItem[] {
 	return [
 		{
-			id: 'seo',
+			id: 'strategy',
 			title: 'Discovery that sticks',
 			summary: 'The goal, the people involved, and the risks agreed early—so the first release solves a real problem.',
 			hoverSummary: 'A short plan your business and tech leads both agree on.',
@@ -152,15 +152,15 @@ function bentoEngineering(): StudioBentoItem[] {
 		},
 		{
 			id: 'micro',
-			title: 'Integrations that fail safely',
-			summary: 'APIs, queues, and webhooks with logging and rollback paths.',
-			hoverSummary: 'Staging mirrors production permissions where possible.',
+			title: 'Connected to your tools',
+			summary: 'Accounting, CRM, WhatsApp and payments kept in sync—with alerts if anything fails.',
+			hoverSummary: 'No more copying data between systems by hand.',
 		},
 		{
-			id: 'strategy',
-			title: 'Reviews before merge',
-			summary: 'Architecture and security checks on critical paths.',
-			hoverSummary: 'We pair with your leads—not parallel shadow IT.',
+			id: 'seo',
+			title: 'Results you can see',
+			summary: 'Dashboards that show hours saved, errors caught and work moving faster.',
+			hoverSummary: 'So you know the software is paying for itself.',
 		},
 		{
 			id: 'full-stack',

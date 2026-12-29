@@ -233,27 +233,27 @@ export const AI_CLUSTER_COPY: Record<string, ServiceSlugCopy> = {
 			{
 				id: 'spreadsheets',
 				title: 'Critical operations still live in shared spreadsheets',
-				summary: 'A focused app with roles, validations, and exports—so version history is not your audit trail.',
+				summary: 'A focused app with roles, checks and exports—so the shared sheet stops being the system everyone fears breaking.',
 			},
 			{
 				id: 'workarounds',
 				title: 'Off-the-shelf tools force awkward workarounds',
-				summary: 'Custom workflows and fields that match your process, with APIs into the systems you cannot rip out.',
+				summary: 'Workflows and fields that match your process, connected to the systems you already rely on.',
 			},
 			{
 				id: 'manual-bridge',
 				title: 'Teams export CSVs to move data between systems',
-				summary: 'Scheduled or event-driven integrations with tests and alerts when a row fails—not silent drift.',
+				summary: 'Your systems update each other automatically, with an alert to the right person when something fails.',
 			},
 			{
 				id: 'vendor-lock',
-				title: 'A vendor holds the code you depend on',
-				summary: 'New software you fully control—with a safe path to move the data you must keep.',
+				title: 'Your current software cannot change as fast as you do',
+				summary: 'New software built around how you work today, with your existing records moved over and checked.',
 			},
 			{
 				id: 'scope-creep',
-				title: 'Every custom project grows because nobody wrote the cut line',
-				summary: 'A clear first release, phased delivery, and honest trade-offs so v1 ships something usable—not an endless wish list.',
+				title: 'Custom projects drag on with no clear first release',
+				summary: 'A first release in weeks, then planned improvements—so your team uses something real early, not an endless wish list.',
 			},
 		],
 		faqs: [
@@ -271,7 +271,7 @@ export const AI_CLUSTER_COPY: Record<string, ServiceSlugCopy> = {
 			},
 			{
 				q: 'Can you extend software we already run?',
-				a: 'Often yes. We audit the stack, document risks, and prefer incremental delivery over a big-bang replacement.',
+				a: 'Often yes. We review what you have, flag the risks, and improve it step by step instead of a risky big-bang replacement.',
 			},
 			{
 				q: 'What does maintenance look like after launch?',
@@ -279,7 +279,7 @@ export const AI_CLUSTER_COPY: Record<string, ServiceSlugCopy> = {
 			},
 			{
 				q: 'How are projects priced?',
-				a: 'Fixed phases for clear scope, or time-boxed discovery first when requirements are fuzzy. We quote after we understand the job—not from a generic rate card.',
+				a: 'A fixed price per phase once the job is clear, or a short paid discovery first when it is still fuzzy. See the pricing page for typical ranges—we confirm an exact price after the first call.',
 			},
 		],
 	},

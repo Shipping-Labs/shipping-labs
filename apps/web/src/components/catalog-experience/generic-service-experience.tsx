@@ -7,6 +7,7 @@ import { HeroFluidBackdrop } from '@/components/catalog-experience/sections/hero
 import { ChatbotProblemMockup } from '@/components/catalog-experience/sections/chatbot-problem-mockups';
 import { GenericProblemPanel } from '@/components/catalog-experience/sections/generic-problem-panel';
 import { MvpProblemMockup } from '@/components/catalog-experience/sections/mvp-problem-mockups';
+import { CustomSoftwareProblemMockup } from '@/components/catalog-experience/sections/custom-software-problem-mockups';
 import { JourneyStorySection } from '@/components/catalog-experience/sections/journey-story-section';
 import { ReadinessSection } from '@/components/catalog-experience/sections/readiness-section';
 import { useCatalogChrome } from '@/components/catalog-experience/use-catalog-chrome';
@@ -78,6 +79,13 @@ export function GenericServiceExperience({ config }: { config: ServiceExperience
 									title={active.title}
 									summary={active.summary}
 								/>
+							) : config.problemDemo === 'custom-software' ? (
+								<CustomSoftwareProblemMockup
+									key={active.id}
+									id={active.id}
+									title={active.title}
+									summary={active.summary}
+								/>
 							) : config.problemDemo === 'mvp' ? (
 								<MvpProblemMockup
 									key={active.id}
@@ -109,6 +117,7 @@ export function GenericServiceExperience({ config }: { config: ServiceExperience
 				lede={config.journey.lede}
 				steps={config.journey.steps}
 				deliveryBento={config.deliveryBento}
+				bentoScene={config.bentoScene}
 			/>
 
 			<ReadinessSection h2={config.readiness.h2} body={config.readiness.body} />
