@@ -24,9 +24,9 @@ export function SiteFooter() {
 						<Brand />
 					</Link>
 					<p className="footer-tagline">
-						AI and software built on your data.
+						Software products, AI automation and modernisation.
 						<br />
-						Design, build, and hand over code you own.
+						Built to launch faster, save hours and grow your business.
 					</p>
 					<p className="footer-contact-line">
 						<a href={mailtoHref({ email: studioContact.email })}>{studioContact.email}</a>

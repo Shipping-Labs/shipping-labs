@@ -15,7 +15,7 @@ const ENGINEERING_JOURNEY: ServiceJourneyStep[] = [
 	{
 		title: 'Scope the job',
 		summary:
-			'We name the outcome, systems involved, and who decides when something is wrong. Written scope before build—not a slide deck that drifts.',
+			'We agree the business result, the systems involved, and who decides when something looks wrong—so the build aims at one clear win.',
 	},
 	{
 		title: 'Design the first slice',
@@ -23,9 +23,9 @@ const ENGINEERING_JOURNEY: ServiceJourneyStep[] = [
 			'Flows, screens, or APIs for the smallest useful version. Your operators review while it is still cheap to change.',
 	},
 	{
-		title: 'Build in your repo',
+		title: 'Build and connect',
 		summary:
-			'Code, tests, and configs in repositories you control. Integrations wired with staging credentials and clear owners.',
+			'We build the working product and connect it to the tools you already use, with a staging version you can click through every week.',
 	},
 	{
 		title: 'Test like a real week',
@@ -33,10 +33,10 @@ const ENGINEERING_JOURNEY: ServiceJourneyStep[] = [
 			'We run scenarios that match how your team works—not only happy paths. Fixes land before production traffic hits.',
 	},
 	{
-		title: 'Ship and hand over',
+		title: 'Launch and grow',
 		wide: true,
 		summary:
-			'Go-live with rollback steps, runbooks, and optional support. You choose whether we stay on for improvements or you run it in-house.',
+			'We take it live, train your team, and keep improving it from real usage—so the software keeps paying for itself after launch.',
 	},
 ];
 
@@ -141,14 +141,14 @@ function bentoEngineering(): StudioBentoItem[] {
 		{
 			id: 'seo',
 			title: 'Discovery that sticks',
-			summary: 'Written scope, owners, and risks before code—not a workshop that evaporates.',
-			hoverSummary: 'One-pager your ops and engineering leads can both sign.',
+			summary: 'The goal, the people involved, and the risks agreed early—so the first release solves a real problem.',
+			hoverSummary: 'A short plan your business and tech leads both agree on.',
 		},
 		{
 			id: 'product-ui',
 			title: 'Product UI your team runs',
 			summary: 'Screens and states that match real workflows—not demo chrome.',
-			hoverSummary: 'Components in your repo with docs for handoff.',
+			hoverSummary: 'Designed around the tasks your team does every day.',
 		},
 		{
 			id: 'micro',
@@ -165,9 +165,9 @@ function bentoEngineering(): StudioBentoItem[] {
 		{
 			id: 'full-stack',
 			wide: true,
-			title: 'Deploy, monitor, hand over',
-			summary: 'Environments, CI, and runbooks in your accounts.',
-			hoverSummary: 'Optional support retainer with defined jobs only.',
+			title: 'Live, monitored, improving',
+			summary: 'Launched to real users, watched closely, and improved after go-live.',
+			hoverSummary: 'Ongoing support and new features when you need them.',
 		},
 	];
 }
@@ -273,9 +273,9 @@ function bentoCloud(): StudioBentoItem[] {
 		{
 			id: 'full-stack',
 			wide: true,
-			title: 'Handover and cost rhythm',
-			summary: 'Access, billing guardrails, and quarterly reviews.',
-			hoverSummary: 'You keep root—we document everything.',
+			title: 'Lower bills, steady ops',
+			summary: 'Billing guardrails, cost reviews, and alerts before problems hit customers.',
+			hoverSummary: 'Cloud spend you can predict and explain.',
 		},
 	];
 }
@@ -370,11 +370,11 @@ export function clusterTemplate(key: ClusterTemplateKey) {
 	};
 
 	const journeyLede: Record<ClusterTemplateKey, string> = {
-		ai: 'From scoped workflow to production—with humans in the loop when the decision matters.',
+		ai: 'From one painful workflow to an automation running every day—with people in control when it matters.',
 		design: 'From research to build-ready design—without throwaway mockups.',
 		enterprise: 'From legacy reality to a system your ops team can run.',
-		web: 'From first sketch to shipped web or mobile—owned by your team.',
-		engineering: 'From written scope to repository you control.',
+		web: 'From first sketch to a live web or mobile product your customers use.',
+		engineering: 'From a business problem to software your team relies on every day.',
 		growth: 'From baseline to measured execution—not vanity metrics.',
 		cloud: 'From estate map to environments you can operate.',
 		qa: 'From risk list to a release decision you can defend.',
@@ -390,7 +390,7 @@ export function clusterTemplate(key: ClusterTemplateKey) {
 		deliveryBento: bentoMap[key],
 		readiness: READINESS_DEFAULT,
 		finalCta: {
-			h2: 'Tell us the outcome. We scope the smallest step that proves it.',
+			h2: 'Tell us the result you want. We will show you the fastest way to get there.',
 			p: 'Book a call when you are ready—or ask a question first if something is still fuzzy.',
 		},
 	};

@@ -312,7 +312,7 @@ function HomeProductUiScene() {
 				</HomeMiniFrame>
 			</div>
 			<div className="cxp-delivery-layer cxp-delivery-layer--hover" aria-hidden>
-				<HomeMiniFrame title="Handoff — dev notes">
+				<HomeMiniFrame title="Build — ready to ship">
 					<div className="home-bento-spec">
 						<span>8pt grid</span>
 						<span>AA contrast</span>
@@ -365,7 +365,7 @@ function HomeGrowthScene() {
 					<div className="home-bento-serp">
 						<strong>Shipping Labs — custom software & AI</strong>
 						<span>shipping-labs.in</span>
-						<p>Research-led web, mobile, and AI on your data…</p>
+						<p>Software products, AI automation and legacy modernisation…</p>
 					</div>
 				</HomeMiniFrame>
 			</div>
@@ -391,20 +391,20 @@ function HomeScopeScene() {
 	return (
 		<div className="cxp-delivery-stage home-bento-stage">
 			<div className="cxp-delivery-layer cxp-delivery-layer--rest" aria-hidden>
-				<HomeMiniFrame title="Scope doc — v1">
+				<HomeMiniFrame title="Plan — v1">
 					<ul className="home-bento-checks">
 						<li>In: Auth, dashboard, exports</li>
 						<li>Later: Teams, SSO</li>
-						<li>Repo: your GitHub org</li>
+						<li>Goal: 10 hrs/week saved</li>
 					</ul>
 				</HomeMiniFrame>
 			</div>
 			<div className="cxp-delivery-layer cxp-delivery-layer--hover" aria-hidden>
-				<HomeMiniFrame title="Scope call — agenda">
+				<HomeMiniFrame title="Discovery call — agenda">
 					<ol className="home-bento-agenda">
 						<li>Walk happy path (12m)</li>
 						<li>Risks & integrations (8m)</li>
-						<li>Band + timeline (5m)</li>
+						<li>Budget + timeline (5m)</li>
 					</ol>
 				</HomeMiniFrame>
 			</div>
@@ -431,7 +431,7 @@ function HomeLaunchScene() {
 						<span className="done">Staging</span>
 						<span className="live">Production ✓</span>
 					</div>
-					<p className="home-bento-runbook">Runbook + handover recording sent</p>
+					<p className="home-bento-runbook">Live for customers · monitoring on</p>
 				</HomeMiniFrame>
 			</div>
 		</div>

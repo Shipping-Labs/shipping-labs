@@ -26,7 +26,7 @@ export const CHATBOT_JOURNEY_STEPS: ServiceJourneyStep[] = [
 		title: 'Launch and maintain',
 		wide: true,
 		summary:
-			'Go-live with analytics on resolution and handoff. You update sources when policies change—or we stay on for content and quality reviews.',
+			'Go-live with analytics on what the bot resolved and what it passed to people. We keep answers fresh as your policies and products change.',
 	},
 ];
 
@@ -34,7 +34,7 @@ export const MVP_JOURNEY_STEPS: ServiceJourneyStep[] = [
 	{
 		title: 'Scope workshop',
 		summary:
-			'We write v1 in and out with you—core job, first paying user, and what waits. Everyone signs before design or code starts.',
+			'We pick the core job, the first paying user, and what can wait—so v1 launches in weeks, not quarters.',
 	},
 	{
 		title: 'Prototype if it de-risks',
@@ -42,7 +42,7 @@ export const MVP_JOURNEY_STEPS: ServiceJourneyStep[] = [
 			'Clickable flows for the riskiest screens or investor conversations—not a substitute for production build.',
 	},
 	{
-		title: 'Build in your repo',
+		title: 'Build the real product',
 		summary:
 			'Auth, billing, and core workflow in staging early. Tests on paths that cannot break in a demo or on launch day.',
 	},
@@ -87,8 +87,8 @@ export const CHATBOT_DELIVERY_BENTO: StudioBentoItem[] = [
 	{
 		id: 'full-stack',
 		wide: true,
-		title: 'Integrations and ownership',
-		summary: 'CRM, helpdesk, and webhooks in your accounts. You own the bot config and code.',
+		title: 'Connected to your tools',
+		summary: 'Connected to your CRM, helpdesk, and WhatsApp—so every conversation lands where your team already works.',
 		hoverSummary: 'Optional support for content updates and quality reviews.',
 	},
 ];
@@ -96,8 +96,8 @@ export const CHATBOT_DELIVERY_BENTO: StudioBentoItem[] = [
 export const MVP_DELIVERY_BENTO: StudioBentoItem[] = [
 	{
 		id: 'strategy',
-		title: 'Written v1 scope',
-		summary: 'In/out lists and success metric on one page stakeholders sign.',
+		title: 'A v1 that actually ships',
+		summary: 'One core job, one success metric, and a clear list of what waits for v2.',
 		hoverSummary: 'Cuts feature creep before sprint one.',
 	},
 	{
@@ -121,8 +121,8 @@ export const MVP_DELIVERY_BENTO: StudioBentoItem[] = [
 	{
 		id: 'full-stack',
 		wide: true,
-		title: 'Repo, CI, and handover',
-		summary: 'Production deploy, tests on critical paths, runbook for your team.',
-		hoverSummary: 'Iterate with us or in-house—code is yours either way.',
+		title: 'Live and ready to grow',
+		summary: 'Production launch, tests on critical paths, and a team ready to build v1.1.',
+		hoverSummary: 'Keep growing with us, or build your own team around it.',
 	},
 ];

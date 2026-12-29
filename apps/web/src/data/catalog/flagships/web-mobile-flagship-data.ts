@@ -45,20 +45,20 @@ export type WebMobilePageData = {
 
 const SHARED_HANDOFF_PILLARS = [
 	{
-		title: 'Repo and accounts you own',
-		body: 'Git, hosting, analytics, and store accounts stay in your org—we hand credentials and docs to your leads.',
+		title: 'Live with real users',
+		body: 'Launched on proper hosting and app stores, with analytics showing who signs up, buys, and comes back.',
 	},
 	{
-		title: 'Specs that match what shipped',
-		body: 'Flows, env notes, and runbooks so the next person is not guessing from production.',
+		title: 'Easy to grow',
+		body: 'Built on mainstream technology, so adding features next quarter is fast and affordable—not a rebuild.',
 	},
 	{
 		title: 'Measurable baselines',
 		body: 'Speed, conversion, or crash baselines captured at launch so the next change has a reference.',
 	},
 	{
-		title: 'A clear support lane',
-		body: 'Optional post-launch block with a defined backlog—not an open-ended retainer.',
+		title: 'Support after launch',
+		body: 'Fixes, improvements, and new features on a simple monthly plan when you need them.',
 	},
 ] as const;
 
@@ -122,26 +122,26 @@ export const WEB_MOBILE_PAGE_DATA: Record<string, WebMobilePageData> = {
 			{ index: '03', label: 'Build' },
 			{ index: '04', label: 'Ship' },
 		],
-		outcomeHeadline: 'An app your team can patch without calling us every Tuesday',
-		outcomeLede: 'Store-ready builds, documented releases, and monitoring hooks—not a demo that stalls at v1.',
+		outcomeHeadline: 'An app customers keep opening—and you keep improving',
+		outcomeLede: 'Store-ready builds, smooth releases, and crash monitoring—not a demo that stalls at v1.',
 		outcomePoints: [
 			'Users on supported OS versions with a tested upgrade path',
 			'Offline and sync behaviour your field team trusts',
 			'Push and deep links tied to real backend events',
-			'Source and signing assets in repositories you control',
+			'Ratings and reviews that grow with every release',
 		],
-		handoffHeadline: 'From prototype to production builds your org owns',
+		handoffHeadline: 'From prototype to an app your customers keep opening',
 		handoffLede:
 			'We choose stack based on device needs, release cadence, and who maintains it—not a default framework slide.',
 		handoffPillars: SHARED_HANDOFF_PILLARS,
 		journeyEyebrow: 'FROM IDEA TO STORE',
 		journeyH2: 'How we ship mobile apps',
-		journeyLede: 'Written scope, device-ready builds, staged rollout, and handover to your operators.',
+		journeyLede: 'A focused first release, device-ready builds, staged rollout, and a team trained to run it.',
 		journeySteps: [
 			{
 				title: 'Define the first release',
 				summary:
-					'One workflow, supported devices, and integrations—written before UI exploration eats the budget.',
+					'One workflow, supported devices, and integrations—agreed before design exploration eats the budget.',
 			},
 			{
 				title: 'Design for thumbs and glare',
@@ -158,7 +158,7 @@ export const WEB_MOBILE_PAGE_DATA: Record<string, WebMobilePageData> = {
 			{
 				title: 'Launch and monitor',
 				wide: true,
-				summary: 'Phased rollout, crash dashboards, and a patch lane—optional ongoing work scoped to a backlog.',
+				summary: 'Phased rollout, crash dashboards, and fast fixes—then new features driven by what users actually do.',
 			},
 		],
 		deliveryBento: [
@@ -308,7 +308,7 @@ export const WEB_MOBILE_PAGE_DATA: Record<string, WebMobilePageData> = {
 			{
 				id: 'seo',
 				title: 'SEO pack',
-				summary: 'Titles, redirects, sitemap, and Search Console handover.',
+				summary: 'Titles, redirects, sitemap, and Search Console set up so Google finds you from day one.',
 				hoverSummary: 'Migration crawl compared when replatforming.',
 			},
 			{
@@ -322,7 +322,7 @@ export const WEB_MOBILE_PAGE_DATA: Record<string, WebMobilePageData> = {
 				wide: true,
 				title: 'Hosting and CI',
 				summary: 'Deploy pipeline, env vars, and DNS notes in your accounts.',
-				hoverSummary: 'You own uptime; we document the switches.',
+				hoverSummary: 'Fast, secure hosting with uptime monitoring.',
 			},
 		],
 	},
@@ -372,7 +372,7 @@ export const WEB_MOBILE_PAGE_DATA: Record<string, WebMobilePageData> = {
 			{ title: 'CI/CD and staging', body: 'Parity environments and rollback steps documented.' },
 			{ title: 'Data model clarity', body: 'Migrations, indexing, and pagination before tables hurt.' },
 			{ title: 'Observability', body: 'Logs and alerts tied to business workflows—not only server CPU.' },
-			{ title: 'Readable mainstream stack', body: 'Hire-friendly frameworks and handover pairing sessions.' },
+			{ title: 'Readable mainstream stack', body: 'Popular frameworks, so growing your team later is easy.' },
 		],
 		processSteps: [
 			{ index: '01', label: 'Discover' },
@@ -381,12 +381,12 @@ export const WEB_MOBILE_PAGE_DATA: Record<string, WebMobilePageData> = {
 			{ index: '04', label: 'Operate' },
 		],
 		outcomeHeadline: 'Software that survives real users and real Mondays',
-		outcomeLede: 'Staging that matches prod, integrations that fail loudly, and code your next hire can read.',
+		outcomeLede: 'Tested before launch, integrations that alert you when something breaks, and room to grow.',
 		outcomePoints: [
 			'Permissions and audit behaviour tested before go-live',
 			'Integrations with queues ops can see and replay',
 			'Deploy and rollback runbooks—not forbidden Friday releases',
-			'Repository and infra access transferred to your team',
+			'Dashboards that show how the business is running, in real time',
 		],
 		handoffHeadline: 'From spreadsheet chaos to a system of record',
 		handoffLede:
@@ -394,11 +394,11 @@ export const WEB_MOBILE_PAGE_DATA: Record<string, WebMobilePageData> = {
 		handoffPillars: SHARED_HANDOFF_PILLARS,
 		journeyEyebrow: 'FROM WORKFLOW TO PRODUCT',
 		journeyH2: 'How we ship web applications',
-		journeyLede: 'One painful workflow first, proved in staging, then expanded with written milestones.',
+		journeyLede: 'One painful workflow first, proved in staging, then expanded release by release.',
 		journeySteps: [
 			{
 				title: 'Model the workflow',
-				summary: 'Roles, states, integrations, and edge cases on paper—signed before sprint one.',
+				summary: 'Roles, steps, integrations, and edge cases mapped with your team before the build starts.',
 			},
 			{
 				title: 'Architect and spike',
@@ -413,17 +413,17 @@ export const WEB_MOBILE_PAGE_DATA: Record<string, WebMobilePageData> = {
 				summary: 'Monitoring, backups, on-call notes, and support playbooks for launch week.',
 			},
 			{
-				title: 'Handover or embed',
+				title: 'Launch and expand',
 				wide: true,
-				summary: 'Pairing with your engineers, docs, and optional support block for the next tranche.',
+				summary: 'Go live with your team, then add the next workflow once the first one is paying off.',
 			},
 		],
 		deliveryBento: [
 			{
 				id: 'strategy',
-				title: 'Written v1 scope',
-				summary: 'In/out list and success metric on one page.',
-				hoverSummary: 'Change orders when scope moves—not silent overrun.',
+				title: 'A clear first release',
+				summary: 'One workflow, one success metric, launched fast.',
+				hoverSummary: 'Changes priced upfront—no silent overruns.',
 			},
 			{
 				id: 'product-ui',
@@ -629,7 +629,7 @@ export const WEB_MOBILE_PAGE_DATA: Record<string, WebMobilePageData> = {
 			{ title: 'Sub-3s perceived load', body: 'Image discipline, font subsetting, and script budget on real throttled networks.' },
 			{ title: 'Tracking integrity', body: 'Pixels, events, and hidden fields mapped to CRM objects—not duplicate leads.' },
 			{ title: 'Accessibility', body: 'Forms and contrast that work for every visitor—and ad platform policies.' },
-			{ title: 'Handoff to marketing', body: 'Clone or template docs so the next page is not a ticket to engineering.' },
+			{ title: 'Reusable for marketing', body: 'Templates your team can clone, so the next campaign page is not a ticket to engineering.' },
 		],
 		processSteps: [
 			{ index: '01', label: 'Brief' },
@@ -647,7 +647,7 @@ export const WEB_MOBILE_PAGE_DATA: Record<string, WebMobilePageData> = {
 		],
 		handoffHeadline: 'Campaign URLs that marketing can run again',
 		handoffLede:
-			'We plug into your site stack or ship standalone—always with tracking, forms, and ownership documented.',
+			'We plug into your current site or ship a standalone page—always with tracking and forms that feed your CRM.',
 		handoffPillars: SHARED_HANDOFF_PILLARS,
 		journeyEyebrow: 'FROM BRIEF TO LIVE URL',
 		journeyH2: 'How we ship landing pages',

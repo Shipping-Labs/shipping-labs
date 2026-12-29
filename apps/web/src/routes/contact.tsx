@@ -16,7 +16,7 @@ export function meta({ matches, location }: Route.MetaArgs) {
 		{
 			title: 'Book a Consultation | Shipping Labs',
 			description:
-				'Tell Shipping Labs what you want to build and who it is for. We reply within one business day. A written estimate follows when the scope is clear.',
+				'Tell Shipping Labs what you want to build or automate. Free consultation, reply within one business day, and a clear proposal within 48 hours of the call.',
 			image: socialImage,
 		},
 	);
@@ -27,14 +27,14 @@ export default function ContactPage() {
 		<>
 			<PageIntro
 				label="CONTACT"
-				title="Book a consultation."
-				description="A few lines are enough. The next step is a conversation — not a checkout. The founder or studio lead reads every inquiry."
+				title="Book a free consultation."
+				description="A few lines are enough. The next step is a conversation — not a sales pitch. Our team reads every inquiry."
 			/>
 			<section className="section catalog-section">
 				<div className="studio-grid">
 					<div>
 						<p className="eyebrow">WHAT HAPPENS NEXT</p>
-						<h2>Reply, conversation, written estimate.</h2>
+						<h2>Reply, conversation, clear proposal.</h2>
 						<div className="button-row contact-hero-ctas">
 							<BookCallButton className="button primary" />
 							<ProposalFormLink className="button secondary" showArrow={false} />
@@ -42,8 +42,8 @@ export default function ContactPage() {
 						<ul className="contact-next-list">
 							<li>Pick a time on Calendly for a live call.</li>
 							<li>Or send the form below — we reply within one business day.</li>
-							<li>A written estimate within 48 hours of enough detail.</li>
-							<li>A written scope comes before any build.</li>
+							<li>A clear proposal with price and timeline within 48 hours of the call.</li>
+							<li>No commitment until you are happy with the plan.</li>
 						</ul>
 						<p className="section-copy">
 							Email:{' '}
@@ -52,9 +52,6 @@ export default function ContactPage() {
 							<SiteSocialLinks variant="icons" />
 						</p>
 						<p className="section-copy">Address: {studioContact.addressDisplay}</p>
-						<Link className="text-link" to="/free-website-audit">
-							Free website audit
-						</Link>
 					</div>
 					<div>
 						<TrustBar />

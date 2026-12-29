@@ -23,7 +23,7 @@ export const footerLinks = [...liveFooterCompanyLinks, ...liveFooterLegalLinks];
 
 export const studioLegal = {
   tradeName: "Shipping Labs",
-  policyEffectiveDate: "19 December 2026",
+  policyEffectiveDate: "29 December 2026",
   governingLaw: "India",
   jurisdiction: "Mumbai, Maharashtra",
 } as const;
@@ -33,9 +33,9 @@ export const socialImage = "/og-image.png";
 
 /** Public reach-out details shown on contact, footer-adjacent copy, and legal pages. */
 export const studioContact = {
-  email: "helllo@shipping-labs.in",
-  phone: "+91 8431739461",
-  phoneDisplay: "+91 84317 39461",
+  email: "hello@shipping-labs.in",
+  phone: "+91 7304931520",
+  phoneDisplay: "+91 73049 31520",
   addressDisplay: "Andheri, Mumbai, Maharashtra, India",
 } as const;
 
@@ -67,7 +67,7 @@ export const studioSocialLinks: StudioSocialLink[] = [
   {
     id: "whatsapp",
     label: "WhatsApp",
-    href: "https://wa.me/918431739461",
+    href: "https://wa.me/917304931520",
   },
   {
     id: "facebook",

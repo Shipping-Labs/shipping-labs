@@ -330,7 +330,7 @@ export const DESIGN_ENG_CLUSTER_COPY: Record<string, ServiceSlugCopy> = {
 				a: 'A first slice is sized to reduce a named risk — often weeks to a few months — not the entire estate. We quote after audit.',
 			},
 			{
-				q: 'How do planning bands work for modernization?',
+				q: 'How is modernization priced?',
 				a: 'Bands reflect audit depth, number of integrations, and how much we stay for hypercare. You see the plan before we commit builders.',
 			},
 		],
@@ -396,7 +396,7 @@ export const DESIGN_ENG_CLUSTER_COPY: Record<string, ServiceSlugCopy> = {
 				a: 'Manufacturing, distribution, and services are common. We reference similar workflows in discovery instead of pretending every plant is identical.',
 			},
 			{
-				q: 'How do planning bands map to ERP work?',
+				q: 'How is ERP work priced?',
 				a: 'Bands reflect modules in scope, migration complexity, and training depth. Phased go-live keeps one department from blocking everyone.',
 			},
 		],
@@ -413,7 +413,7 @@ export const DESIGN_ENG_CLUSTER_COPY: Record<string, ServiceSlugCopy> = {
 			h1: 'A CRM modelled on your pipeline, not a generic sales board.',
 			lede:
 				'We design the data model and stages your reps actually use, connect email billing and support, migrate history, and train the team before leads pile up again.',
-			sub: 'Packaged, tailored, or owned in your repository — we will recommend what matches your fees and control needs.',
+			sub: 'Packaged, tailored, or fully custom — we recommend what fits your budget, your team, and how you sell.',
 		},
 		problemsEyebrow: 'PIPELINE FRICTION',
 		problemsH2: 'Why deals stall and forecasts lie',
@@ -450,8 +450,8 @@ export const DESIGN_ENG_CLUSTER_COPY: Record<string, ServiceSlugCopy> = {
 				a: 'We compare per-user fees, integrations you need, and whether owning the code matters. Sometimes tailored packaged CRM wins. Sometimes custom does.',
 			},
 			{
-				q: 'Can we own the code if we build custom?',
-				a: 'Yes. Custom CRM work lands in a repository and environment you control, with documentation for your team or another vendor.',
+				q: 'Will our sales team actually use it?',
+				a: 'That is the whole point. We model stages on how your reps already sell, cut fields nobody fills, and train the team before go-live—so the CRM becomes where deals live, not a chore.',
 			},
 			{
 				q: 'How do you migrate existing data?',
@@ -462,7 +462,7 @@ export const DESIGN_ENG_CLUSTER_COPY: Record<string, ServiceSlugCopy> = {
 				a: 'Email, calendar, billing, support desk, and product usage signals — whichever sources your pipeline truth actually needs.',
 			},
 			{
-				q: 'How do planning bands work for CRM?',
+				q: 'How is CRM work priced?',
 				a: 'Bands reflect customisation depth, migration volume, and training. We quote after we understand stages, permissions, and reports.',
 			},
 		],
@@ -472,14 +472,14 @@ export const DESIGN_ENG_CLUSTER_COPY: Record<string, ServiceSlugCopy> = {
 			navTitle: 'MVP Planning and Execution',
 			seoTitle: 'MVP Planning and Execution | Shipping Labs',
 			metaDescription:
-				'Plan and build a production-ready MVP with a written scope, a clear cut, and code in your repository. Shipping Labs helps you launch the first version.',
+				'Plan and launch a production-ready MVP in weeks—a focused v1 real users can sign up for, pay for, and use. Shipping Labs helps founders get to market.',
 		},
 		hero: {
 			eyebrow: 'MVP DEVELOPMENT',
 			h1: 'Launch your MVP in weeks, not months.',
 			lede:
-				'We run a scope workshop, prototype when it helps, then build the smallest production-ready version — web, mobile, or both — with analytics and quality gates you can show investors.',
-			sub: 'Version one is written down before code. What is out of v1 is as important as what ships.',
+				'We help you pick the one job v1 must do, prototype when it helps, then build the smallest production-ready version — web, mobile, or both — with analytics you can show investors.',
+			sub: 'What is out of v1 is as important as what ships—that is how you launch while competitors are still planning.',
 		},
 		problemsEyebrow: 'FOUNDER PRESSURE',
 		problemsH2: 'Tap a problem. See how we keep v1 shippable.',
@@ -487,12 +487,12 @@ export const DESIGN_ENG_CLUSTER_COPY: Record<string, ServiceSlugCopy> = {
 			{
 				id: 'scope-creep',
 				title: 'Every stakeholder adds a must-have feature',
-				summary: 'Without a written cut, v1 never ships — and runway burns while debates continue.',
+				summary: 'Without a clear cut line, v1 never ships — and runway burns while debates continue.',
 			},
 			{
 				id: 'throwaway-code',
 				title: 'The agency delivered a demo, not a product',
-				summary: 'No tests, no repo access, no path to v2 — so you restart instead of iterating.',
+				summary: 'No tests, no real backend, no path to v2 — so you restart instead of iterating.',
 			},
 			{
 				id: 'launch-blind',
@@ -513,26 +513,26 @@ export const DESIGN_ENG_CLUSTER_COPY: Record<string, ServiceSlugCopy> = {
 		faqs: [
 			{
 				q: 'What should we leave out of v1?',
-				a: 'Anything that does not prove the core job, acquire the first paying user, or unlock learning you need this quarter. We list cuts in writing.',
+				a: 'Anything that does not prove the core job, win the first paying user, or teach you something you need this quarter. We help you make those cuts early.',
 			},
 			{
 				q: 'How long does an MVP usually take?',
-				a: 'Ranges depend on surfaces, integrations, and how fast you decide. We give bands after the scope workshop — not a single invented date.',
+				a: 'A focused MVP is often 4–10 weeks, depending on screens, integrations, and how fast decisions get made. You get a realistic range after the first call — not an invented date.',
 			},
 			{
-				q: 'Who owns the code?',
-				a: 'You do. Repository, environments, and accounts are yours from day one unless we agree otherwise in writing.',
+				q: 'What happens after launch?',
+				a: 'We keep building v1.1 with you from real usage data, or help you hire your own team when you are ready. Either way, the product keeps moving.',
 			},
 			{
 				q: 'Fixed scope or learn as we go?',
-				a: 'We fix v1 scope for predictability. After launch we can switch to iteration cadence for v1.1 with a backlog you prioritise.',
+				a: 'We lock v1 so you launch on time. After launch we switch to fast iterations for v1.1, driven by what real users do.',
 			},
 			{
 				q: 'Can you help with an investor-ready demo?',
 				a: 'Yes — with stable flows, seed data, and a script for what is real versus stubbed so you are not surprised in the room.',
 			},
 			{
-				q: 'Which planning band is common for MVPs?',
+				q: 'What does an MVP usually cost?',
 				a: 'Most founders land in a mid band covering one primary platform, core auth, and one integration. /pricing explains depth — we confirm on the scoping call.',
 			},
 		],

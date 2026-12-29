@@ -38,7 +38,7 @@ export function meta({ matches, location }: Route.MetaArgs) {
 		{
 			title: 'AI & Custom Software Development Studio | Shipping Labs',
 			description:
-				'Shipping Labs builds AI features, chatbots and custom software on your data, plus web and mobile apps. Written scope first, code you own.',
+				'Shipping Labs is a Mumbai software studio building software products, AI automations and chatbots, web and mobile apps, and modernising legacy systems—so businesses launch faster and cut manual work.',
 			image: socialImage,
 			jsonLd: [
 				{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Shipping Labs' },
@@ -46,7 +46,7 @@ export function meta({ matches, location }: Route.MetaArgs) {
 					'@context': 'https://schema.org',
 					'@type': 'Organization',
 					name: 'Shipping Labs',
-					description: 'Custom software, web and mobile apps, and AI help for businesses.',
+					description: 'Software products, AI automation, web and mobile apps, and legacy modernisation for growing businesses.',
 					sameAs: studioSocialSameAs(),
 				},
 			],

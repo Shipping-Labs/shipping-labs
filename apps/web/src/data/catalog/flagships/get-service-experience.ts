@@ -86,21 +86,21 @@ export function getServiceExperience(page: CatalogPage): ServiceExperienceConfig
 			? {
 					eyebrow: 'MODERNIZATION PROCESS',
 					h2: 'From legacy reality to software your team can run',
-					lede: 'Six phases with written deliverables—assessment, roadmap, incremental build, data validation, and cutover.',
+					lede: 'Six phases, each with a clear outcome—assessment, roadmap, step-by-step rebuild, data checks, and switch-over without downtime surprises.',
 					steps: LEGACY_JOURNEY_STEPS,
 				}
 			: isChatbot
 			? {
 					eyebrow: 'FROM BOT DESIGN TO LIVE',
 					h2: 'How we ship chatbots',
-					lede: 'Channel, content, handoff, pilot, launch—each step has an owner and a written done-state.',
+					lede: 'Channel, content, human handoff, pilot, launch—each step proven before the next one starts.',
 					steps: CHATBOT_JOURNEY_STEPS,
 				}
 			: isMvp
 				? {
-						eyebrow: 'FROM SCOPE TO LAUNCH',
+						eyebrow: 'FROM IDEA TO LAUNCH',
 						h2: 'How we ship an MVP',
-						lede: 'Written v1, production repo, analytics, and a demo that survives investor scrutiny.',
+						lede: 'A focused v1, a real production launch, analytics from day one, and a demo that survives investor scrutiny.',
 						steps: MVP_JOURNEY_STEPS,
 					}
 				: template.journey;

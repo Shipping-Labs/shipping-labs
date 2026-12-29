@@ -7,7 +7,7 @@ export const privacyPolicySections: LegalSection[] = [
 	{
 		title: 'Who we are',
 		paragraphs: [
-			`${studioLegal.tradeName} (“we”, “us”) is a software and AI engineering studio based in ${addressDisplay}. We build web, mobile, cloud and data products for businesses.`,
+			`${studioLegal.tradeName} (“we”, “us”) is a software studio based in ${addressDisplay}. We build software products, AI automations and chatbots, web and mobile apps, and modernise legacy software for businesses.`,
 			`For privacy questions or requests, email ${email} or call ${phoneDisplay}.`,
 		],
 	},
@@ -24,7 +24,8 @@ export const privacyPolicySections: LegalSection[] = [
 			'We collect only what you choose to give us or what is needed to run the site securely.',
 		],
 		list: [
-			'Contact and proposal forms: name, email, company or product name, budget band, build type, message, optional portfolio URL, and whether you requested an NDA.',
+			'Contact and proposal forms: name, email, company or product name (optional), what you want built, your message, how you prefer us to reply (email or WhatsApp), and whether you requested an NDA.',
+			'Email, phone and WhatsApp: if you contact us directly, we keep the messages and contact details you send so we can reply.',
 			'Booking: when you schedule through Calendly, Calendly processes your name, email and meeting details under their policy.',
 			'Technical logs: IP address, browser type, pages viewed, and similar server or analytics data used to keep the site reliable and to understand aggregate traffic.',
 		],
@@ -32,7 +33,7 @@ export const privacyPolicySections: LegalSection[] = [
 	{
 		title: 'How we use personal data',
 		paragraphs: [
-			'We use your data to respond to inquiries, prepare scopes and estimates, schedule calls, operate and improve the website, and meet legal obligations.',
+			'We use your data to respond to inquiries, prepare proposals and estimates, schedule calls, operate and improve the website, and meet legal obligations.',
 			'We do not sell personal data. We do not use contact details for unrelated mass marketing.',
 		],
 	},
@@ -101,21 +102,21 @@ export const termsSections: LegalSection[] = [
 	{
 		title: 'About Shipping Labs',
 		paragraphs: [
-			`${studioLegal.tradeName} is a software studio offering AI, web, mobile, cloud and custom engineering services from ${addressDisplay}.`,
+			`${studioLegal.tradeName} is a software studio offering software product development, AI automation and chatbots, web and mobile apps, and legacy modernisation from ${addressDisplay}.`,
 			`Contact: ${email} · ${phoneDisplay}.`,
 		],
 	},
 	{
 		title: 'Website content',
 		paragraphs: [
-			'Pages on this site describe our capabilities in general terms. Examples, planning bands, timelines and estimates are illustrative until confirmed in writing for your specific project.',
+			'Pages on this site describe our capabilities in general terms. Examples, price ranges, timelines and estimates are illustrative until confirmed in writing for your specific project. Prices may be shown in INR or USD depending on your location; your proposal states the final price and currency.',
 			'You may not misuse the site, attempt unauthorised access, interfere with its operation, or scrape it in a way that degrades service for others.',
 		],
 	},
 	{
 		title: 'Inquiries, Calendly and proposals',
 		paragraphs: [
-			'Submitting a contact form, booking a call, or asking for a proposal does not create a binding contract. A project begins only when both sides sign an agreed scope, statement of work, or similar document.',
+			'Submitting a contact form, booking a call, or asking for a proposal does not create a binding contract. A project begins only when both sides sign an agreed proposal, statement of work, or similar document.',
 			'Information you provide should be accurate and you should have the right to share any materials, data or credentials you supply.',
 		],
 	},

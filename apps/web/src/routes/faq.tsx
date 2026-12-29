@@ -11,66 +11,70 @@ const groups = [
 		title: 'Working together',
 		items: [
 			{
+				q: 'What do you build?',
+				a: 'Software products and MVPs, AI automations and chatbots, web and mobile apps, and upgrades of old (legacy) software. If it saves your team time or helps you sell more, we can probably build it.',
+			},
+			{
 				q: 'Who do you work with?',
-				a: 'Founders and product teams at startups and growing businesses worldwide — especially US, UK and EU — as well as teams in India and other markets.',
+				a: 'Founders, startups and growing businesses — in India and worldwide, including the US, UK and EU. Most clients come to us with one clear problem: launch something new, automate manual work, or replace software that slows them down.',
 			},
 			{
 				q: 'How do time zones work?',
-				a: 'The studio is based in India. We agree overlap windows with US, UK and EU teams in the written way of working.',
+				a: 'The studio is based in Mumbai, India. We agree overlap hours with US, UK and EU teams at the start, and you get updates and demos on a fixed weekly rhythm.',
 			},
 			{
 				q: 'How do we start?',
-				a: 'Book a consultation on /contact. If there is a fit, we reply within one business day and move toward a written scope.',
+				a: 'Book a free call or send a few lines through the contact form. We reply within one business day, and after the call you get a clear proposal with price and timeline.',
 			},
 			{
 				q: 'Can you work alongside an in-house team?',
-				a: 'Yes. Many engagements sit beside an internal product or engineering team. Ownership of the repository stays with you.',
+				a: 'Yes. We often build next to an internal product or engineering team — taking on a feature, an AI workflow, or a whole new product while your team keeps the lights on.',
 			},
 			{
-				q: 'Do you take over existing codebases?',
-				a: 'Yes, when a written scope defines what we will change, what we will leave alone, and how handover works.',
+				q: 'Do you take over existing software?',
+				a: 'Yes. We review what you have, tell you honestly what is worth keeping, and improve or rebuild it in stages so the business keeps running.',
 			},
 		],
 	},
 	{
-		title: 'Scope and pricing',
+		title: 'Pricing and timelines',
 		items: [
 			{
-				q: 'What is in a written scope?',
-				a: 'What the first version includes, what it leaves out, constraints, stack choices, and a planning band that becomes a written estimate once there is enough detail.',
+				q: 'How much does a project cost?',
+				a: 'It depends on what the first version needs to do and how many systems it connects to. After a free call you get a clear price — fixed for well-defined work, or phased when there is more to discover.',
 			},
 			{
-				q: 'Are planning bands a quote?',
-				a: 'No. The four USD bands on /pricing help frame size. A written scope is the real estimate.',
+				q: 'Are the ranges on the pricing page a quote?',
+				a: 'No. They help you see roughly where a project lands. Your proposal is the real price.',
 			},
 			{
 				q: 'What currency do you use?',
-				a: 'Planning bands on the site are in USD.',
+				a: 'Visitors in India see prices in INR; everyone else sees USD. Your proposal is quoted in your currency.',
 			},
 			{
 				q: 'How long does a first version take?',
-				a: 'Timelines are ranges, not promises. A focused first version is often weeks to a few months; broader products take longer. The written scope sets the calendar.',
+				a: 'A focused first version is often 4–10 weeks; bigger products take longer. You get a realistic timeline with weekly demo dates in your proposal.',
 			},
 		],
 	},
 	{
-		title: 'Ownership and security',
+		title: 'Trust and security',
 		items: [
 			{
-				q: 'Who owns the code and IP?',
-				a: 'For paid work, you own the code and IP unless a contract says otherwise. Delivery lands in a repository you control.',
+				q: 'Who owns what you build?',
+				a: 'You do. For paid work, the code and IP are yours unless your contract says otherwise.',
 			},
 			{
 				q: 'Can we sign an NDA first?',
-				a: 'Yes. Ask on the consultation form.',
+				a: 'Yes. Tick the NDA box on the contact form and we will send one before you share details.',
 			},
 			{
 				q: 'How do you handle AI running costs?',
-				a: 'Model and infrastructure usage is scoped separately from build cost. We plan for quality and cost per request before production traffic.',
+				a: 'We estimate model and hosting costs up front and design for a sensible cost per request, so there are no surprises once real traffic arrives.',
 			},
 			{
-				q: 'Do you include tests and CI/CD?',
-				a: 'Yes for production work. Critical paths get tests; CI is part of a sensible handover.',
+				q: 'Is the software tested?',
+				a: 'Yes. Every production release is tested on the paths your customers and team rely on most, and you click through a staging version before anything goes live.',
 			},
 		],
 	},
@@ -78,12 +82,12 @@ const groups = [
 		title: 'After launch',
 		items: [
 			{
-				q: 'What happens at handover?',
-				a: 'You can run the product without us — environments, docs and access are part of done.',
+				q: 'What happens after launch?',
+				a: 'We help your team get comfortable with the new software, fix anything that comes up, and plan the next improvements from real usage.',
 			},
 			{
-				q: 'Do you offer maintenance?',
-				a: 'Yes as a separate retainer. Typical annual range: [PLACEHOLDER: maintenance retainer, typical annual range].',
+				q: 'Do you offer ongoing support?',
+				a: 'Yes — monthly support plans for fixes, updates, monitoring and new features. Many clients keep building with us as their business grows.',
 			},
 		],
 	},
@@ -95,7 +99,7 @@ export function meta({ matches, location }: Route.MetaArgs) {
 		{
 			title: 'FAQ | Shipping Labs',
 			description:
-				'Answers about Shipping Labs’ process, planning bands, code ownership, timelines, AI work and how to start. Reply within one business day.',
+				'Answers about what Shipping Labs builds, pricing, timelines, AI work, support after launch and how to start. We reply within one business day.',
 			image: socialImageSafe,
 			jsonLd: {
 				'@context': 'https://schema.org',
@@ -118,7 +122,7 @@ export default function FaqPage() {
 			<PageIntro
 				label="FAQ"
 				title="Questions founders usually ask."
-				description="Process, pricing, ownership, security and working together — with links into deeper pages when you want more detail."
+				description="What we build, pricing, timelines, security and working together — with links into deeper pages when you want more detail."
 			/>
 			{groups.map(group => (
 				<FaqList key={group.title} title={group.title} items={group.items} />

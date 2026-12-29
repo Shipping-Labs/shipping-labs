@@ -113,7 +113,7 @@ export function WebMobileServiceExperience({ config }: { config: ServiceExperien
 				visualFromLabel="What you have today"
 				visualFromSub="Stack, workflows, and data as they run now"
 				visualToLabel="What you ship next"
-				visualToSub="Owned, documented, ready for your team"
+				visualToSub="Live, measured, ready to grow"
 				connectorTag="Discover · Build · Launch"
 			/>
 

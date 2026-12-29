@@ -10,7 +10,7 @@ export function meta({ matches, location }: Route.MetaArgs) {
 		{
 			title: 'Software & Product Development Services | Shipping Labs',
 			description:
-				'Explore Shipping Labs services: MVP, web and mobile apps, AI, cloud, QA, design and growth. A written scope before we build, and code in your repository.',
+				'Shipping Labs services: AI automation and chatbots, web and mobile apps, custom software and MVPs, and legacy modernisation—built to launch and pay off.',
 			image: socialImageSafe,
 			jsonLd: {
 				'@context': 'https://schema.org',
@@ -28,7 +28,7 @@ export default function ServicesPage() {
 		<CatalogIndexPage
 			label="SERVICES"
 			title="Software, AI and product development — from first version to launch."
-			description="The product you need, defined in writing before development. Browse our service clusters, then book a consultation for a written scope."
+			description="Pick the lane closest to your problem—automate ops, ship a product, or modernise legacy software—then book a call or send a proposal."
 			groups={visibleServiceClusters().map(cluster => ({
 				label: cluster.label,
 				anchor: cluster.anchor,

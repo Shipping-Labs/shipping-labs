@@ -10,7 +10,7 @@ export const aiDevelopmentMeta = {
 	navTitle: 'AI & Automation Studio',
 	seoTitle: 'AI & Automation Studio | Shipping Labs',
 	metaDescription:
-		'Custom AI and workflow automation on your data—bills into your books, support across channels, onboarding chat, staff answers from internal docs, and inbound leads routed to sales.',
+		'Custom AI and workflow automation for the jobs that eat your week—bills into your books, support across channels, onboarding chat, staff answers from internal docs, and inbound leads routed to sales.',
 };
 
 export const aiDevelopmentHero = {
@@ -66,10 +66,10 @@ export const aiJourneySteps: Array<{
 		summary:
 			'You choose the workflow you want to automate, from bills and support to site chat, internal answers, or inbound leads. We map your systems, name the owners, and agree what happens when the AI is wrong or unsure before we build.',
 		hoverSummary:
-			'If owners or data are still unclear, we pause here and write down what must be true first.',
+			'If owners or data are still unclear, we tell you what to sort out first—before you spend on the build.',
 	},
 	{
-		title: 'Prove it on your data',
+		title: 'Prove it on a real week',
 		summary:
 			'You get a working trial on sample invoices, tickets, guides, or form data from a normal week. The people who run it test the flow every day and we adjust quickly when something breaks in practice.',
 		hoverSummary:
@@ -78,24 +78,24 @@ export const aiJourneySteps: Array<{
 	{
 		title: 'Build into your stack',
 		summary:
-			'What passed the trial connects to your ERP, CRM, helpdesk, or site with the human approval steps and audit logs your policies need. Code and configuration live in repositories and environments you control.',
+			'What passed the trial connects to your ERP, CRM, helpdesk, or site with the human approval steps and audit logs your policies need. Your team keeps working in the tools they already know.',
 		hoverSummary:
-			'Documented prompts and rules plus runbooks so your team can operate without guesswork.',
+			'Clear rules for what the AI does on its own and what always goes to a person.',
 	},
 	{
 		title: 'Test, then go live',
 		summary:
 			'We run cases that look like a real operating week inside your environment. You turn it on with escalation paths and rollback steps your ops team can run without calling us first.',
 		hoverSummary:
-			'Your team gets a go or no-go they can sign, including what was tested and how to roll back.',
+			'Your team decides when it goes live—knowing what was tested and what happens if something goes wrong.',
 	},
 	{
 		title: 'Operate and improve',
 		wide: true,
 		summary:
-			'You can run the workflow yourselves with the handover package or keep us on to watch answer quality and running cost. We update the system when your process or policies change.',
+			'We watch answer quality and running cost after launch, then automate the next workflow once the first one pays off. When your process or policies change, the system changes with them.',
 		hoverSummary:
-			'Ongoing help only when there is a defined job, not an open-ended retainer.',
+			'Measure hours saved, then pick the next job to automate.',
 	},
 ];
 
@@ -106,7 +106,7 @@ export const aiDeliveryBento: StudioBentoItem[] = [
 		title: 'Screens inside your product',
 		summary: 'Review queues, chat, and admin views that fit how your team already works—not a bolt-on widget.',
 		hoverSummary:
-			'Wireframes turn into production UI in your repo: components, states, and handoff docs so ops and engineering share one surface.',
+			'Review screens your ops team actually opens—built into the product, not a separate tool to log into.',
 	},
 	{
 		id: 'micro',
@@ -234,7 +234,7 @@ export const aiWhereNext = [
 export const aiFaqs: CatalogFaq[] = [
 	{
 		q: 'How much does AI development cost?',
-		a: 'It depends on how much we build, how messy the data is, and how many systems connect. We start with a conversation and a written scope — not a surprise invoice.',
+		a: 'It depends on how much we build, how messy the data is, and how many systems connect. We start with a free call, then give you a clear price for the first workflow — no surprise invoices.',
 	},
 	{
 		q: 'How long until we see something real?',
@@ -246,11 +246,11 @@ export const aiFaqs: CatalogFaq[] = [
 	},
 	{
 		q: 'How do you handle privacy?',
-		a: 'NDA on request, least-privilege access, and deployment in your cloud when required. We do not move sensitive content without a clear decision.',
+		a: 'We sign an NDA if you want one, use only the access the job needs, and can deploy inside your own cloud. Sensitive data never moves without your say-so.',
 	},
 	{
 		q: 'What happens after launch?',
-		a: 'You can run it yourself, keep us for reviews and improvements, or mix both — spelled out in the scope.',
+		a: 'We stay on to monitor quality, cut running costs, and automate the next workflow — or train your team to run it. Most clients start with one workflow and add more once it pays off.',
 	},
 ];
 

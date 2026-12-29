@@ -17,7 +17,7 @@ export const studioBentoTiles: StudioBentoItem[] = [
 		id: 'product-ui',
 		title: 'Mobile, web & product UI',
 		summary:
-			'Authenticated web apps, marketing sites, dashboards and mobile apps. We research the flows and design them in Figma, with components, states and handoff notes your engineers can build from.',
+			'Web apps, marketing sites, dashboards and mobile apps. We research how your users work and design screens that feel obvious on day one—then build them.',
 		hoverSummary:
 			'Responsive breakpoints, loading and error states, and a post-build review so the build matches the design.',
 	},
@@ -25,7 +25,7 @@ export const studioBentoTiles: StudioBentoItem[] = [
 		id: 'micro',
 		title: 'AI features & automation',
 		summary:
-			'Chatbots for web, app and WhatsApp, search over your documents, and workflow automation on data you control. Every one answers from approved sources, hands off to a person, and logs what happened.',
+			'Chatbots for web, app and WhatsApp, instant search over your documents, and workflow automation that saves your team hours every week. Every one answers from approved sources and brings in a person when it matters.',
 		hoverSummary:
 			'Approved sources, human approval steps, and audit logs your ops team can check after go-live.',
 	},
@@ -39,20 +39,20 @@ export const studioBentoTiles: StudioBentoItem[] = [
 	},
 	{
 		id: 'strategy',
-		title: 'Scope before code',
+		title: 'First version, clear cut',
 		summary:
-			'A written first version that says what ships, what waits, the milestones and the acceptance criteria. The work lands in a repository you own from day one.',
+			'We agree what the first release must do for your business—one workflow automated, one product slice live, or one modernization phase—before the build expands.',
 		hoverSummary:
-			'A walkthrough of flows and risks before the build starts.',
+			'Flows and risks spelled out so v1 is usable, not a wish list.',
 	},
 	{
 		id: 'full-stack',
 		wide: true,
-		title: 'Launch, handoff & support',
+		title: 'Go live in production',
 		summary:
-			'Staging and production environments, tests on critical paths, runbooks and a handover session. At the end you can run the product without us, and maintenance is available as a separate retainer.',
+			'Staging and production environments, tests on critical paths, and launch support so customers and staff can rely on the product from day one.',
 		hoverSummary:
-			'Deploy and rollback steps documented, monitoring in place, and credentials handed to your team.',
+			'Deploy and rollback steps documented with monitoring your team can run.',
 	},
 ];
 

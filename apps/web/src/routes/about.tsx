@@ -11,17 +11,17 @@ export function meta({ matches, location }: Route.MetaArgs) {
 		{
 			title: 'About Shipping Labs | AI & Software Studio',
 			description:
-				'Shipping Labs is a hands-on studio in Mumbai building AI features, web and mobile products on your data—with clear scope and code you own.',
+				'Shipping Labs is a software studio in Mumbai building software products, AI automations, and web and mobile apps—for businesses that want software that launches and pays off.',
 			image: socialImage,
 		},
 	);
 }
 
 const principles = [
-	'Scope in writing before the build.',
-	'You own the repository and the deliverables we agree in contract.',
-	'You work with the people scoping and shipping the work.',
-	'Milestones you can track—not a black-box agency handoff.',
+	'We start from the business problem—not a technology shopping list.',
+	'You work with the people scoping and building the product.',
+	'First versions are sized to learn quickly, then expand.',
+	'Clear price, clear plan, weekly progress you can see—no surprises.',
 ];
 
 export default function AboutPage() {
@@ -29,8 +29,8 @@ export default function AboutPage() {
 		<>
 			<PageIntro
 				label="ABOUT"
-				title="A small studio for AI and software that ships."
-				description="We design and build on your data—with agreed milestones and full source ownership."
+				title="A product studio for AI and software that ships."
+				description="We help businesses launch products, automate operations, and modernise software that holds them back."
 			/>
 
 			<section className="section content-section about-page">
@@ -38,8 +38,10 @@ export default function AboutPage() {
 					<p className="eyebrow">WHO WE ARE</p>
 					<h2>Product engineering from Mumbai, for teams worldwide.</h2>
 					<p className="section-copy">
-						Shipping Labs helps businesses turn ideas into working AI features, customer-facing apps, and
-						internal tools. One senior team from discovery through launch.
+						Shipping Labs helps businesses turn ideas into working software products, AI automations,
+						customer-facing apps, and internal tools—and rebuild the legacy systems that slow them down. Our
+						team of designers and engineers works with you from first call to launch, and stays on to keep
+						improving what we build.
 					</p>
 					<p className="section-copy about-studio-line">
 						Studio: {studioContact.addressDisplay}. Reply by email or book a call when you are ready to talk

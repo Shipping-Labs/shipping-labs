@@ -18,7 +18,7 @@ type Props = {
 };
 
 export function CatalogHandoffSection({
-	eyebrow = 'HANDOVER',
+	eyebrow = 'AFTER LAUNCH',
 	headline,
 	lede,
 	pillars,
@@ -27,7 +27,7 @@ export function CatalogHandoffSection({
 	visualFromLabel = 'What runs in production',
 	visualFromSub = 'Your workflows, data, integrations',
 	visualToLabel = 'What you operate next',
-	visualToSub = 'Documented, testable, yours to extend',
+	visualToSub = 'Live, measured, ready to grow',
 	connectorTag = 'Assess · Build · Validate',
 }: Props) {
 	return (

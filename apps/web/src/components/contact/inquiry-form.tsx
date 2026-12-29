@@ -189,11 +189,11 @@ export function InquiryForm({ embedded = false }: { embedded?: boolean }) {
 					you’re working on.
 				</h2>
 				<p>
-					Share who the product is for and what the first version should do. NDA on request.
+					Share what you want to build or automate, and who it is for. Happy to sign an NDA first.
 				</p>
 				<div className="aside-note">
 					<span className="tiny-square" />
-					<p>We reply within one business day. A written estimate typically follows within 48 hours of enough detail.</p>
+					<p>We reply within one business day. A clear proposal with price and timeline follows within 48 hours of our call.</p>
 				</div>
 			</div>
 			{formColumn}

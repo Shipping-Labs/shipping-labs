@@ -14,7 +14,7 @@ export function JourneyStory() {
 					One ops workflow from first call to <span className="cxp-h2-accent">production</span>.
 				</>
 			}
-			lede="We scope the job, prove it on your data, wire your stack, and go live. Humans stay in control when the decision matters."
+			lede="We pick the job, prove it on a real week of work, connect your tools, and go live. People stay in control when the decision matters."
 			steps={aiJourneySteps}
 			deliveryBento={aiDeliveryBento}
 			art={aiJourneyArt}

@@ -8,6 +8,13 @@ import { PlanningBands } from '@/components/pricing/planning-bands';
 import { FaqList } from '@/components/catalog/faq-list';
 import { TrustBar } from '@/components/catalog/trust-bar';
 import { ContactCallout } from '@/components/contact-callout';
+import { currencyFromRequest } from '@/lib/visitor-currency';
+import { useVisitorCurrency } from '@/hooks/use-visitor-currency';
+import { showArchivedCatalogInUI } from '@/lib/archived-catalog';
+
+export function loader({ request }: Route.LoaderArgs) {
+	return { currency: currencyFromRequest(request) };
+}
 
 const drivers = [
 	'Platforms (web, iOS, Android, cross-platform)',
@@ -19,22 +26,22 @@ const drivers = [
 const models = [
 	{
 		title: 'Fixed-scope project',
-		body: 'A written scope, milestones and a delivery plan. Best when the first version is defined.',
+		body: 'One clear price, a timeline and weekly demos. Best when you know what the first version must do.',
 		to: '/how-it-works',
 	},
 	{
-		title: 'Dedicated developers or a small pod',
-		body: '[PLACEHOLDER: dedicated developer monthly rate card] — capacity confirmed per engagement.',
-		to: '/hire-developers',
+		title: 'Ongoing product team',
+		body: 'A monthly engagement to keep shipping features after launch — rate shared after a short call.',
+		to: '/contact',
 	},
 	{
 		title: 'Time and materials',
-		body: '[PLACEHOLDER: time-and-materials hourly rates by seniority] — weekly visibility into work.',
+		body: 'Pay for the time used, with a weekly summary of what shipped — best when requirements are still moving.',
 		to: '/contact',
 	},
 	{
 		title: 'Maintenance and support',
-		body: '[PLACEHOLDER: maintenance retainer, typical annual range] for patches, small changes and monitoring.',
+		body: 'A monthly plan for fixes, updates, monitoring and small improvements after launch.',
 		to: '/contact',
 	},
 ];
@@ -42,11 +49,11 @@ const models = [
 const faqs = [
 	{
 		q: 'Is this a quote?',
-		a: 'No. Planning bands are ranges for an early conversation. A written scope is the real estimate.',
+		a: 'No. These ranges help frame an early conversation. Your proposal after the call is the real price.',
 	},
 	{
 		q: 'Do you work in phases?',
-		a: 'Yes. Larger products are often phased platform work. Each phase has its own written scope.',
+		a: 'Yes. Larger products are often built in phases, each with its own price, so you only commit to the next step.',
 	},
 	{
 		q: 'Who owns the code?',
@@ -54,7 +61,7 @@ const faqs = [
 	},
 	{
 		q: 'What currency do you quote in?',
-		a: 'USD planning bands unless we agree otherwise in writing.',
+		a: 'Visitors in India see ranges in INR; everyone else sees USD. Your proposal is quoted in your currency.',
 	},
 ];
 
@@ -64,21 +71,22 @@ export function meta({ matches, location }: Route.MetaArgs) {
 		{
 			title: 'Software Project Pricing & Planning Bands | Shipping Labs',
 			description:
-				'USD planning bands from $10k–$25k to $100k+ for web, mobile and AI products. See what moves the price. A written scope replaces these bands.',
+				'Price ranges for software products, AI automation, and web and mobile apps — from a focused first version to a phased platform. See what moves the price.',
 			image: socialImage,
 		},
 	);
 }
 
-export default function PricingPage() {
+export default function PricingPage({ loaderData }: Route.ComponentProps) {
+	const currency = useVisitorCurrency(loaderData?.currency);
 	return (
 		<>
 			<PageIntro
 				label="PRICING"
-				title="Planning bands, not a quote."
-				description="Honest starting ranges in USD; the real price is the written scope after we understand what the first version must do."
+				title="Price ranges, not a quote."
+				description="Honest starting ranges; your real price comes in a clear proposal once we understand what the first version must do."
 			/>
-			<PlanningBands />
+			<PlanningBands currency={currency} />
 			<section className="section catalog-section">
 				<div className="section-heading">
 					<div>
@@ -112,13 +120,14 @@ export default function PricingPage() {
 					))}
 				</div>
 			</section>
+			{showArchivedCatalogInUI() ? (
 			<section className="section catalog-section">
 				<div className="section-heading">
 					<div>
 						<p className="eyebrow">CALCULATORS</p>
 						<h2>Start with an indicative range.</h2>
 					</div>
-					<p>Tools map to planning bands — not quotes.</p>
+					<p>Ranges help you plan — your proposal is the real price.</p>
 				</div>
 				<div className="related-grid">
 					{[
@@ -137,6 +146,7 @@ export default function PricingPage() {
 					))}
 				</div>
 			</section>
+			) : null}
 			<FaqList items={faqs} title="Pricing questions" />
 			<section className="section catalog-section">
 				<TrustBar />

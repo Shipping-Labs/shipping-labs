@@ -179,7 +179,7 @@ export function LegacyModernizationExperience({ config }: { config: ServiceExper
 				h2={
 					<>
 						{config.journey.h2}{' '}
-						<span className="cxp-h2-accent">with clear deliverables</span>.
+						<span className="cxp-h2-accent">without stopping the business</span>.
 					</>
 				}
 				lede={config.journey.lede}
@@ -253,9 +253,9 @@ export function LegacyModernizationExperience({ config }: { config: ServiceExper
 			>
 				<div className="cxp-wrap cxp-legacy-handoff-inner">
 					<div className="cxp-legacy-handoff-copy">
-						<p className="eyebrow cxp-eyebrow--dark">HANDOVER</p>
+						<p className="eyebrow cxp-eyebrow--dark">THE RESULT</p>
 						<h2 className="cxp-h2 cxp-h2--dark" id="legacy-handoff-heading">
-							From the system you run today to one your team can carry forward
+							From the system holding you back to one that helps you grow
 						</h2>
 						<p className="cxp-legacy-handoff-lede">
 							We work with whatever stack, database, and deployment model you have now—and land on
@@ -290,7 +290,7 @@ export function LegacyModernizationExperience({ config }: { config: ServiceExper
 						</div>
 						<div className="cxp-legacy-handoff-node cxp-legacy-handoff-node--to">
 							<span className="cxp-legacy-handoff-node-label">What you operate next</span>
-							<span className="cxp-legacy-handoff-node-sub">Documented, testable, yours to extend</span>
+							<span className="cxp-legacy-handoff-node-sub">Faster, safer, ready to grow</span>
 						</div>
 					</div>
 				</div>
@@ -305,7 +305,7 @@ export function LegacyModernizationExperience({ config }: { config: ServiceExper
 						<Link to="/contact" className="cxp-link-strong">
 							Schedule a consultation
 						</Link>{' '}
-						—we can discuss NDA and confidentiality before you share materials.
+						—we are happy to sign an NDA before you share anything sensitive.
 					</p>
 				}
 			/>

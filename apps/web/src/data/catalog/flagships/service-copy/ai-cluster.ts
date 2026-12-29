@@ -16,7 +16,7 @@ export const AI_CLUSTER_COPY: Record<string, ServiceSlugCopy> = {
 			navTitle: 'AI Chatbot Development',
 			seoTitle: 'AI Chatbot Development | Shipping Labs',
 			metaDescription:
-				'Web, app, and WhatsApp chatbots that answer from approved content, hand off to a person, capture leads, and log what happened. Scoped by Shipping Labs.',
+				'Web, app, and WhatsApp chatbots that answer customer questions 24/7, capture qualified leads, and pass tricky conversations to your team. Built by Shipping Labs.',
 		},
 		hero: {
 			eyebrow: 'AI CHATBOT DEVELOPMENT',
@@ -73,11 +73,11 @@ export const AI_CLUSTER_COPY: Record<string, ServiceSlugCopy> = {
 			},
 			{
 				q: 'Who updates answers when policies change?',
-				a: 'We hand over a clear process—who edits sources, how the index refreshes, and who approves public-facing replies.',
+				a: 'Your team updates the source content and the bot picks it up. We set up who edits, who approves, and can manage updates for you if you prefer.',
 			},
 			{
 				q: 'How do you price chatbot work?',
-				a: 'By scope: channels, integrations, and content readiness. We write it down after a short discovery call—no surprise invoice at the end.',
+				a: 'By channels, integrations, and how ready your content is. After a short free call you get a clear price—no surprise invoice at the end.',
 			},
 		],
 	},
@@ -218,14 +218,14 @@ export const AI_CLUSTER_COPY: Record<string, ServiceSlugCopy> = {
 			navTitle: 'Custom Software Development',
 			seoTitle: 'Custom Software Development | Shipping Labs',
 			metaDescription:
-				'Custom software around your process, integrated with tools you use today, delivered in repos and cloud you control—with a written scope from Shipping Labs.',
+				'Custom software built around how your team works—replacing spreadsheets and workarounds, connected to the tools you already use. Shipping Labs, Mumbai.',
 		},
 		hero: {
 			eyebrow: 'CUSTOM SOFTWARE DEVELOPMENT',
 			h1: 'Software shaped around your process, not the other way around.',
 			lede:
-				'We design and build systems for how your team actually works—wired to the tools you already pay for and delivered in repositories you own.',
-			sub: 'We write the scope before heavy build, prove the riskiest integration early, and hand over runbooks ops can use day one.',
+				'We design and build systems for how your team actually works—wired to the tools you already pay for, so work moves faster with fewer mistakes.',
+			sub: 'We start with the workflow that costs you the most time, prove the riskiest integration early, and launch something your team uses from day one.',
 		},
 		problemsEyebrow: 'WHERE SPREADSHEETS STOP WORKING',
 		problemsH2: 'Tap a problem. See what we would build.',
@@ -248,12 +248,12 @@ export const AI_CLUSTER_COPY: Record<string, ServiceSlugCopy> = {
 			{
 				id: 'vendor-lock',
 				title: 'A vendor holds the code you depend on',
-				summary: 'New software in your repos and cloud—with migration paths for the data you must keep.',
+				summary: 'New software you fully control—with a safe path to move the data you must keep.',
 			},
 			{
 				id: 'scope-creep',
 				title: 'Every custom project grows because nobody wrote the cut line',
-				summary: 'Written scope, phased delivery, and change control so v1 ships something usable—not a endless wish list.',
+				summary: 'A clear first release, phased delivery, and honest trade-offs so v1 ships something usable—not an endless wish list.',
 			},
 		],
 		faqs: [
@@ -262,12 +262,12 @@ export const AI_CLUSTER_COPY: Record<string, ServiceSlugCopy> = {
 				a: 'We pressure-test that on your timeline and budget. If buy wins, we say so. If build wins, we name the smallest version worth funding.',
 			},
 			{
-				q: 'How do you control scope?',
-				a: 'A signed scope document, phased milestones, and a visible backlog. Changes go through a simple impact note—not silent additions.',
+				q: 'How do you keep the project on track?',
+				a: 'We agree what the first release must do, demo progress every week, and flag the cost of any change before it happens—no silent additions.',
 			},
 			{
-				q: 'Who owns the code and IP?',
-				a: 'You do—repos, credentials, and deployment in your accounts unless we agree otherwise in writing.',
+				q: 'Can it connect to the tools we already use?',
+				a: 'Yes. Accounting, CRM, ERP, WhatsApp, payment gateways, spreadsheets—we connect what you rely on so data stops being copied by hand.',
 			},
 			{
 				q: 'Can you extend software we already run?',
@@ -275,7 +275,7 @@ export const AI_CLUSTER_COPY: Record<string, ServiceSlugCopy> = {
 			},
 			{
 				q: 'What does maintenance look like after launch?',
-				a: 'Handover with runbooks, optional retainers for fixes and small changes, or training your team to own releases—we pick one in the scope.',
+				a: 'We stay on for fixes, improvements, and new features on a monthly plan—or train your team to take over. Most clients keep improving the software as the business grows.',
 			},
 			{
 				q: 'How are projects priced?',

@@ -9,11 +9,11 @@ import { TrustBar } from '@/components/catalog/trust-bar';
 import { ContactCallout } from '@/components/contact-callout';
 
 const scopeItems = [
-	'Included features and acceptance criteria',
-	'Explicit out-of-scope list for the first version',
-	'Milestones, owners and review cadence',
-	'Repository, environments and handover checklist',
-	'Running costs (including AI cost per request when relevant)',
+	'What the first version will do for your business—and how we will measure it',
+	'What waits for later, so v1 launches on time',
+	'Price and timeline, with weekly demo dates',
+	'Which of your tools and systems it connects to',
+	'Running costs (hosting, and AI cost per request when relevant)',
 ];
 
 export function meta({ matches, location }: Route.MetaArgs) {
@@ -22,7 +22,7 @@ export function meta({ matches, location }: Route.MetaArgs) {
 		{
 			title: 'How a Project Works | Shipping Labs',
 			description:
-				'Consultation, written scope, build and handover. Talk with the people doing the work, own the repository, and run your product when we finish.',
+				'Free consultation, a clear plan and price, a build with weekly demos, then launch and growth. Work directly with the people building your product.',
 			image: socialImage,
 		},
 	);
@@ -34,43 +34,43 @@ export default function ProcessPage() {
 			<PageIntro
 				label="HOW A PROJECT WORKS"
 				title="How a Shipping Labs project works."
-				description="A clear path from the first message to a product you own. The person you talk to at the start stays close to the code."
+				description="A clear path from the first message to software your customers and team use every day. The team you meet at the start stays with you through launch."
 			/>
 			<ProjectSteps
 				steps={[
 					{
 						title: 'Consultation',
 						description: 'Talk through goals, users and what the first version must do.',
-						detail: 'You speak with people close to the work — not a handoff chain.',
+						detail: 'Free, no obligation. You speak with the people who will build it.',
 					},
 					{
-						title: 'Written scope',
-						description: 'What is in, what is out, milestones and a planning band on paper.',
-						detail: 'A written scope comes before the build and before a fixed quote.',
+						title: 'Plan & price',
+						description: 'What v1 will do, what waits, the timeline and the price.',
+						detail: 'You know exactly what you are paying for before we start.',
 					},
 					{
 						title: 'Build',
-						description: 'Design and engineering in your repository, with reviews and tests.',
-						detail: 'Quality gates and staging environments are part of delivery — not launch surprises.',
+						description: 'Design and engineering with a demo you can click every week.',
+						detail: 'Tested on the paths your customers and team use most — no launch-day surprises.',
 					},
 					{
-						title: 'Handover',
-						description: 'You can run the product without us.',
-						detail: 'Repo, docs, environments and optional maintenance are scoped separately.',
+						title: 'Launch & grow',
+						description: 'We take it live and train your team.',
+						detail: 'Then we keep improving it from real usage — support plans available.',
 					},
 				]}
 			/>
 			<section className="section catalog-section">
 				<div className="studio-grid">
 					<div>
-						<p className="eyebrow">WRITTEN SCOPE</p>
-						<h2>What the scope document contains.</h2>
+						<p className="eyebrow">BEFORE WE START</p>
+						<h2>What your plan covers.</h2>
 						<p className="section-copy">
-							Before development starts, you get a written scope — not a slide deck. It is the document that turns a planning band into an
-							estimate, and an estimate into work everyone can point at.
+							Before development starts, you get a short, plain-English plan — not a slide deck. It says what you get, when, and what it
+							costs, so everyone is pointing at the same goal.
 						</p>
 						<Link className="text-link" to="/pricing">
-							See planning bands <ArrowUpRight size={18} />
+							See pricing <ArrowUpRight size={18} />
 						</Link>
 					</div>
 					<div className="simple-list">
@@ -94,17 +94,17 @@ export default function ProcessPage() {
 					<li>
 						<span className="step-number">01</span>
 						<h3>Send a few lines.</h3>
-						<p>Tell us what you want built, who it is for, and your planning band if you have one.</p>
+						<p>Tell us what you want built, who it is for, and your budget if you have one in mind.</p>
 					</li>
 					<li>
 						<span className="step-number">02</span>
-						<h3>Reply within one business day.</h3>
-						<p>We read the inquiry and schedule a consultation — not a checkout.</p>
+						<h3>We reply within one business day.</h3>
+						<p>Our team reads it and sets up a free call — no sales script.</p>
 					</li>
 					<li>
 						<span className="step-number">03</span>
-						<h3>Written estimate within 48 hours.</h3>
-						<p>Once we have enough detail, you get a written estimate. A full written scope comes before the build.</p>
+						<h3>Proposal within 48 hours.</h3>
+						<p>After the call, you get a clear proposal with price and timeline. Then we start building.</p>
 					</li>
 				</ol>
 			</section>

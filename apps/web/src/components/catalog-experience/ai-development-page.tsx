@@ -92,8 +92,8 @@ export function AiDevelopmentExperience() {
 			<ServicePageFaqSection items={aiFaqs} />
 
 			<section className="cxp-final-cta cxp-band-dark">
-				<h2>Ready when your data is — honest when it isn&apos;t.</h2>
-				<p>Tell us the outcome. We will scope the smallest step that proves it.</p>
+				<h2>Pick one workflow. We will show you what it saves.</h2>
+				<p>Tell us the job that eats your team&apos;s week. We will map the fastest way to automate it.</p>
 				<BookCallButton className="button primary">
 					Book your slot <ArrowUpRight size={18} />
 				</BookCallButton>

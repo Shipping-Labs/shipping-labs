@@ -4,7 +4,9 @@ Monorepo for **shipping-labs.in** — React Router web app, PocketBase, and cata
 
 ## Studio intent (read this first)
 
-**[docs/SHIPPING-LABS-STUDIO-INTENT.md](docs/SHIPPING-LABS-STUDIO-INTENT.md)** — what Shipping Labs is, voice and copy rules, live vs archived pages, and how flagship service experiences are built. Use it for content, design, and agent briefs.
+**[docs/SHIPPING-LABS-STUDIO-INTENT.md](docs/SHIPPING-LABS-STUDIO-INTENT.md)** — what Shipping Labs is, voice and copy rules, live vs archived pages, and how flagship service experiences are built.
+
+**[docs/MESSAGING-AUDIT.md](docs/MESSAGING-AUDIT.md)** — where delivery language (scope, repo, SLA) appears on the site and what to say instead (outcomes first).
 
 ## Quick start
 

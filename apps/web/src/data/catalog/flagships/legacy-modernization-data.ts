@@ -143,7 +143,7 @@ export const LEGACY_JOURNEY_STEPS: ServiceJourneyStep[] = [
 
 /** Max four — shown in the outcome CTA band after the journey */
 export const LEGACY_OUTCOME_CTA_POINTS = [
-	'Less maintenance drag—and code your team can actually own',
+	'Lower maintenance costs—and software that is easy to hire for',
 	'Security and supportability without betting on end-of-life runtimes',
 	'Room to ship features and integrations without weekend heroics',
 	'A documented path from what runs today to what comes next',
@@ -160,11 +160,11 @@ export const LEGACY_HANDOFF_PILLARS = [
 	},
 	{
 		title: 'Software ready for what’s next',
-		body: 'Modernized modules, APIs, and integrations your engineers can extend after handover.',
+		body: 'Modern modules, APIs, and integrations—so new features ship in weeks, not quarters.',
 	},
 	{
 		title: 'Transition without surprises',
-		body: 'Cutover planning, runbooks, and sign-off before legacy is retired.',
+		body: 'Careful switch-over planning, so the old system retires only when the new one is proven.',
 	},
 ] as const;
 
@@ -201,11 +201,11 @@ export const LEGACY_WHY_US = [
 	},
 	{
 		title: 'Maintainable engineering',
-		body: 'Code your team can own, extend, and support after handover.',
+		body: 'Clean, modern code that is easy to extend and hire for.',
 	},
 	{
 		title: 'Transparent delivery',
-		body: 'Milestones and technical choices explained to the people accountable for outcomes.',
+		body: 'Progress and technical choices explained in plain business language.',
 	},
 ];
 
@@ -257,9 +257,9 @@ export const LEGACY_DELIVERY_BENTO: StudioBentoItem[] = [
 	{
 		id: 'full-stack',
 		wide: true,
-		title: 'Cutover and handover',
-		summary: 'Runbooks, monitoring, rollback, and retirement of legacy only after sign-off.',
-		hoverSummary: 'Optional post-go-live support scoped in the engagement.',
+		title: 'Switch-over and support',
+		summary: 'Monitoring, rollback plans, and retirement of legacy only after the new system is proven.',
+		hoverSummary: 'Support after go-live while your team settles in.',
 	},
 ];
 

@@ -16,7 +16,7 @@ export const WEB_CLOUD_QA_CLUSTER_COPY: Record<string, ServiceSlugCopy> = {
 			navTitle: 'Mobile App Development',
 			seoTitle: 'Mobile App Development | Shipping Labs',
 			metaDescription:
-				'iOS and Android apps built for real users—store-ready releases, device features that matter, and source code you own. Start with one workflow to ship.',
+				'iOS and Android apps built for real users—store-ready releases, device features that matter, and analytics from day one. Start with one workflow and ship fast.',
 		},
 		hero: {
 			eyebrow: 'MOBILE APP DEVELOPMENT',
@@ -82,7 +82,7 @@ export const WEB_CLOUD_QA_CLUSTER_COPY: Record<string, ServiceSlugCopy> = {
 			navTitle: 'Website Development',
 			seoTitle: 'Website Development | Shipping Labs',
 			metaDescription:
-				'Fast marketing sites on Next.js or a CMS you control—clear messaging, Core Web Vitals, analytics, and handover docs. Fixed scope before build starts.',
+				'Fast marketing websites that turn visitors into enquiries—clear messaging, strong SEO basics, analytics, and a CMS your team can update without a developer.',
 		},
 		hero: {
 			eyebrow: 'WEBSITE DEVELOPMENT',
@@ -131,7 +131,7 @@ export const WEB_CLOUD_QA_CLUSTER_COPY: Record<string, ServiceSlugCopy> = {
 			},
 			{
 				q: 'How long does a marketing site take?',
-				a: 'A focused multi-page site is often six to ten weeks from signed scope—not including long approval chains on your side.',
+				a: 'A focused multi-page site is often six to ten weeks from kickoff—faster when content and approvals are ready.',
 			},
 			{
 				q: 'Will you host it?',
@@ -148,7 +148,7 @@ export const WEB_CLOUD_QA_CLUSTER_COPY: Record<string, ServiceSlugCopy> = {
 			navTitle: 'Web Application Development',
 			seoTitle: 'Web Application Development | Shipping Labs',
 			metaDescription:
-				'Portals, dashboards, and SaaS on secure auth, APIs you own, and CI that your team can run. Scope one workflow first, then expand.',
+				'Customer portals, ops dashboards, and SaaS products that replace spreadsheets and manual work. Launch one workflow first, then expand.',
 		},
 		hero: {
 			eyebrow: 'WEB APPLICATION DEVELOPMENT',
@@ -183,7 +183,7 @@ export const WEB_CLOUD_QA_CLUSTER_COPY: Record<string, ServiceSlugCopy> = {
 			{
 				id: 'wa-vendor-trap',
 				title: 'You cannot hire because the stack is weird',
-				summary: 'Mainstream frameworks, readable repos, and handover sessions so your next developer is productive in days.',
+				summary: 'Mainstream frameworks and clean code, so adding features—or growing your own team—stays fast and affordable.',
 			},
 		],
 		faqs: [
@@ -209,7 +209,7 @@ export const WEB_CLOUD_QA_CLUSTER_COPY: Record<string, ServiceSlugCopy> = {
 			},
 			{
 				q: 'How do you estimate?',
-				a: 'Written scope with milestones. Change requests are priced when they change outcomes—not buried in hourly drift.',
+				a: 'A clear plan with weekly demos. Changes are priced before we build them—never buried in hourly drift.',
 			},
 		],
 	},

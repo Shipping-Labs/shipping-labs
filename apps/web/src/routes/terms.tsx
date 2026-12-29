@@ -15,7 +15,7 @@ export function meta({ matches, location }: Route.MetaArgs) {
 		{
 			title: 'Terms and Conditions | Shipping Labs',
 			description:
-				'Terms for using shipping-labs.in and starting a project with Shipping Labs — scope, ownership, payments and acceptable use.',
+				'Terms for using shipping-labs.in and starting a project with Shipping Labs — agreements, ownership, payments and acceptable use.',
 			image: socialImage,
 		},
 	);
@@ -35,10 +35,10 @@ export default function TermsPage() {
 				aside={
 					<>
 						<p className="micro-label">START A PROJECT</p>
-						<strong>Scope lives in a written agreement</strong>
+						<strong>Every project starts with a clear agreement</strong>
 						<p className="legal-aside-copy">
-							Exploring an idea is free. Paid work starts after we align on scope, timeline and
-							fees.
+							Exploring an idea is free. Paid work starts after we agree what we will build, the
+							timeline and the price.
 						</p>
 						<div className="legal-aside-actions">
 							<ProposalFormLink className="button primary" showArrow={false} />

@@ -190,15 +190,19 @@ export function allCatalogPaths(): string[] {
 }
 
 export const trustPromises = [
-	'NDA on request',
-	'You own the IP and the repository',
-	'Reply within one business day',
-	'Written estimate within 48 hours of enough detail',
+	'Direct access to your project team',
+	'First versions live in weeks',
+	'Fits the tools you already use',
+	'Support and growth after launch',
 ];
 
+/**
+ * Price ranges. Visitors in India see `inr`; everyone else sees `range` (USD).
+ * Edit both columns together when prices change.
+ */
 export const planningBands = [
-	{ range: '$10k–$25k', label: 'A focused first version' },
-	{ range: '$25k–$50k', label: 'A broader product' },
-	{ range: '$50k–$100k', label: 'A product with more than one surface' },
-	{ range: '$100k+', label: 'A phased platform' },
+	{ range: '$2k–$6k', inr: '₹1.5L–₹5L', label: 'A focused first version' },
+	{ range: '$8k–$20k', inr: '₹7L–₹17L', label: 'A broader product' },
+	{ range: '$30k–$50k', inr: '₹25L–₹40L', label: 'A product with more than one surface' },
+	{ range: '$50k+', inr: '₹40L+', label: 'A phased platform' },
 ];

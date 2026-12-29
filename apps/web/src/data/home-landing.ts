@@ -17,7 +17,7 @@ export const homeLandingServicePreview: HomeServicePreviewRow[] = [
 		number: '01',
 		title: 'AI & data',
 		description:
-			'Chatbots, document search and workflow automation built on your data. Supplier bills go into your books, support messages get answered from approved content, and staff find answers in your internal docs, with a human stepping in when it matters.',
+			'AI automations and chatbots for the work that piles up. Supplier bills go into your books, customer messages get answered 24/7, leads get sorted for sales, and staff find answers in seconds—with a person stepping in when it matters.',
 		links: [
 			{ label: 'AI & automation studio', to: '/services/ai-automation-studio' },
 			{ label: 'AI chatbot development', to: '/services/ai-chatbot-development' },
@@ -27,7 +27,7 @@ export const homeLandingServicePreview: HomeServicePreviewRow[] = [
 		number: '02',
 		title: 'Web & mobile',
 		description:
-			'Marketing websites, landing pages, customer portals, dashboards and iOS or Android apps, built for real users and handed over with store accounts, hosting and analytics in your name.',
+			'Websites that bring in enquiries, customer portals and dashboards that run your operations, and iOS or Android apps your customers keep opening.',
 		links: [
 			{ label: 'Website development', to: '/services/website-development' },
 			{ label: 'Web application development', to: '/services/web-application-development' },
@@ -39,7 +39,7 @@ export const homeLandingServicePreview: HomeServicePreviewRow[] = [
 		number: '03',
 		title: 'Custom software',
 		description:
-			'Software shaped around how your team works, including a first version you can put in front of real users. It replaces shared spreadsheets and CSV handoffs, and it connects to the tools you already pay for.',
+			'Software shaped around how your team works—from an MVP you can put in front of real users to the internal tool that replaces spreadsheets and copy-paste between systems.',
 		links: [
 			{ label: 'Custom software development', to: '/services/custom-software-development' },
 			{ label: 'MVP development', to: '/services/mvp-development' },
@@ -47,16 +47,16 @@ export const homeLandingServicePreview: HomeServicePreviewRow[] = [
 	},
 	{
 		number: '04',
-		title: 'Cloud & updates',
+		title: 'Legacy modernisation',
 		description:
-			'Move apps to the cloud, or modernise older systems in stages with a cutover you can reverse, so they are faster, safer and easier to run.',
+			'Old software slowing you down? We rebuild or upgrade it in stages—moving it to the cloud, keeping the business running—so it is faster, safer and easier to grow.',
 		links: [{ label: 'Legacy software modernisation', to: '/services/legacy-modernization' }],
 	},
 	{
 		number: '05',
 		title: 'Enterprise & automation',
 		description:
-			'ERP and CRM set up around your process, plus integrations that stop teams exporting CSVs between systems.',
+			'ERP and CRM set up around how you actually sell and operate, plus integrations that stop teams copying data between systems.',
 		links: [
 			{ label: 'ERP solutions', to: '/services/erp-solutions' },
 			{ label: 'CRM solutions', to: '/services/crm-solutions' },
@@ -68,7 +68,7 @@ export const homeLandingSteps = [
 	{
 		title: 'Discover',
 		description:
-			'We learn your goals, who will use it, and the problem the first version has to solve. You talk to people close to the work, not a handoff chain.',
+			'We learn your goals, who will use it, and the problem the first version has to solve. You talk directly to the people building it—no account-manager relay.',
 	},
 	{
 		title: 'Design',
@@ -78,14 +78,14 @@ export const homeLandingSteps = [
 	{
 		title: 'Build & check',
 		description:
-			'Design and engineering happen in your repository, with reviews, tests on critical paths and a staging environment. Change requests are priced when they change outcomes.',
+			'We build and test the main paths your team will use every day, with staging you can click through before go-live.',
 	},
 	{
 		title: 'Launch & improve',
 		description:
-			'We help you go live and hand over the repo, docs, environments and access. After that you can run the product without us, and we can stay on for improvements if you want.',
+			'We help you go live, train your team on what changed, and plan the next improvements from real usage—not guesses.',
 	},
 ] as const;
 
 export const homeContactLede =
-	'A few lines about the product, who it is for, and what the first version should do are enough. The founder or studio lead reads every inquiry and replies within one business day. After that comes a consultation, then a written estimate within 48 hours of enough detail.';
+	'A few lines about the product, who it is for, and what the first version should do are enough. Our team reads every inquiry and replies with honest advice and clear next steps—even if we are not the right fit.';
