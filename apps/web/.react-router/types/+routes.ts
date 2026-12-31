@@ -154,6 +154,9 @@ type Pages = {
   "/robots.txt": {
     params: {};
   };
+  "/llms.txt": {
+    params: {};
+  };
   "/api/health": {
     params: {};
   };
@@ -167,7 +170,7 @@ type Pages = {
 type RouteFiles = {
   "root.tsx": | {
     id: "root";
-    page: "/" | "/about" | "/portfolio" | "/case-studies" | "/case-studies/:slug" | "/solutions" | "/solutions/:slug" | "/digital-transformation" | "/digital-transformation/:slug" | "/hire-developers" | "/hire-developers/:slug" | "/technologies" | "/technologies/:slug" | "/calculators" | "/app-cost-calculator" | "/calculators/mvp-timeline-estimator" | "/calculators/ai-roi-calculator" | "/calculators/cloud-cost-savings-calculator" | "/calculators/dev-team-cost-calculator" | "/free-website-audit" | "/archive/v1" | "/careers" | "/sitemap" | "/faq" | "/services" | "/services/:slug" | "/industries" | "/industries/:slug" | "/how-it-works" | "/pricing" | "/start" | "/products" | "/products/chatkeep-extension" | "/products/chatkeep-extension/privacy" | "/products/lemon-squeezy-migration" | "/contact" | "/privacy" | "/privacy-policy" | "/terms" | "/terms-and-conditions" | "/refund-policy" | "/sitemap.xml" | "/robots.txt" | "/api/health" | "/api/*";
+    page: "/" | "/about" | "/portfolio" | "/case-studies" | "/case-studies/:slug" | "/solutions" | "/solutions/:slug" | "/digital-transformation" | "/digital-transformation/:slug" | "/hire-developers" | "/hire-developers/:slug" | "/technologies" | "/technologies/:slug" | "/calculators" | "/app-cost-calculator" | "/calculators/mvp-timeline-estimator" | "/calculators/ai-roi-calculator" | "/calculators/cloud-cost-savings-calculator" | "/calculators/dev-team-cost-calculator" | "/free-website-audit" | "/archive/v1" | "/careers" | "/sitemap" | "/faq" | "/services" | "/services/:slug" | "/industries" | "/industries/:slug" | "/how-it-works" | "/pricing" | "/start" | "/products" | "/products/chatkeep-extension" | "/products/chatkeep-extension/privacy" | "/products/lemon-squeezy-migration" | "/contact" | "/privacy" | "/privacy-policy" | "/terms" | "/terms-and-conditions" | "/refund-policy" | "/sitemap.xml" | "/robots.txt" | "/llms.txt" | "/api/health" | "/api/*";
   };
   "routes/home.tsx": | {
     id: "routes/home";
@@ -345,6 +348,10 @@ type RouteFiles = {
     id: "routes/robots.txt";
     page: | "/robots.txt";
   };
+  "routes/llms.txt.ts": | {
+    id: "routes/llms.txt";
+    page: | "/llms.txt";
+  };
   "routes/api.health.ts": | {
     id: "routes/api.health";
     page: | "/api/health";
@@ -401,6 +408,7 @@ type RouteModules = {
   "routes/refund-policy": typeof import("./src/routes/refund-policy.tsx");
   "routes/sitemap.xml": typeof import("./src/routes/sitemap.xml.ts");
   "routes/robots.txt": typeof import("./src/routes/robots.txt.ts");
+  "routes/llms.txt": typeof import("./src/routes/llms.txt.ts");
   "routes/api.health": typeof import("./src/routes/api.health.ts");
   "routes/api.$": typeof import("./src/routes/api.$.ts");
 };

@@ -6,6 +6,9 @@ import type { RenderToPipeableStreamOptions } from 'react-dom/server';
 import { renderToPipeableStream } from 'react-dom/server';
 import type { EntryContext, RouterContextProvider } from 'react-router';
 import { ServerRouter } from 'react-router';
+import { pageMarkdown, wantsMarkdown } from '@/lib/agent-markdown.server';
+import { siteOrigin } from '@/lib/site-origin.server';
+import { currencyFromRequest } from '@/lib/visitor-currency';
 
 export const streamTimeout = 5_000;
 
@@ -36,6 +39,22 @@ export default function handleRequest(
 	routerContext: EntryContext,
 	loadContext: RouterContextProvider,
 ) {
+	// Agents that ask for Markdown get a Markdown view of key pages (lib/agent-markdown.server.ts).
+	responseHeaders.append('Vary', 'Accept');
+	if (responseStatusCode === 200 && wantsMarkdown(request)) {
+		const markdown = pageMarkdown(new URL(request.url).pathname, {
+			origin: siteOrigin(request),
+			currency: currencyFromRequest(request) ?? 'USD',
+		});
+		if (markdown !== null) {
+			responseHeaders.set('Content-Type', 'text/markdown; charset=utf-8');
+			return new Response(request.method.toUpperCase() === 'HEAD' ? null : markdown, {
+				status: 200,
+				headers: responseHeaders,
+			});
+		}
+	}
+
 	// https://httpwg.org/specs/rfc9110.html#HEAD
 	if (request.method.toUpperCase() === 'HEAD') {
 		return new Response(null, {

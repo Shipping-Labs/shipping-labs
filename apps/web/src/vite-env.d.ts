@@ -1,5 +1,8 @@
 /// <reference types="vite/client" />
 
+/** YYYY-MM-DD of the build, injected by vite.config.ts. */
+declare const __SITE_BUILD_DATE__: string;
+
 type HorizonsBannerAttrs = {
 	src: string;
 	'template-redirect-url': string;

@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { ArrowUpRight } from 'lucide-react';
 import type { Route } from './+types/pricing';
 import { seo } from '@/lib/seo';
+import { faqSchema } from '@/lib/business-schema';
 import { socialImage } from '@/data/site';
 import { PageIntro } from '@/components/page-intro';
 import { PlanningBands } from '@/components/pricing/planning-bands';
@@ -74,6 +75,7 @@ export function meta({ matches, location }: Route.MetaArgs) {
 			description:
 				'Price ranges for software products, AI automation, and web and mobile apps — from a focused first version to a phased platform. See what moves the price.',
 			image: socialImage,
+			jsonLd: faqSchema(faqs),
 		},
 	);
 }

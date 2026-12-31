@@ -18,6 +18,7 @@ import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
 import { GoogleAnalyticsTags, GoogleTagManagerNoscript } from '@/components/analytics/google-analytics';
 import { ConsentBanner } from '@/components/analytics/consent-banner';
+import { WebMcpTools } from '@/components/agents/webmcp-tools';
 import { CONSENT_REQUIRED_REGIONS, normalizeContainerId, normalizeMeasurementId } from '@/lib/analytics';
 import { countryFromRequest } from '@/lib/visitor-currency';
 
@@ -115,7 +116,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
-	return <><a className="skip-link" href="#main-content">Skip to content</a><SiteHeader/><main id="main-content"><Outlet /></main><SiteFooter/></>;
+	return <><a className="skip-link" href="#main-content">Skip to content</a><SiteHeader/><main id="main-content"><Outlet /></main><SiteFooter/><WebMcpTools/></>;
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {

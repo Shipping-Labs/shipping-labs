@@ -38,6 +38,10 @@ const domainCheckoutDevPlugin: Plugin = {
 };
 
 export default defineConfig({
+	// Date of the build (Hostinger builds on each deploy): sitemap <lastmod>.
+	define: {
+		__SITE_BUILD_DATE__: JSON.stringify(new Date().toISOString().slice(0, 10)),
+	},
 	server: {
 		port: 3000,
 		host: '::',

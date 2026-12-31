@@ -20,6 +20,14 @@ const buildTypes = [
 	'Not sure yet',
 ];
 
+/** WebMCP declarative annotations: agents can fill the form; the visitor still presses send. */
+const agentFormAttrs: Record<string, string> = {
+	toolname: 'request_quote',
+	tooldescription:
+		'Send Shipping Labs a project inquiry to get a fixed quote. Needs the person\'s name, email, what they want built and a short message. The person reviews and presses send.',
+};
+const agentParam = (description: string): Record<string, string> => ({ toolparamdescription: description });
+
 export function InquiryForm({ embedded = false }: { embedded?: boolean }) {
 	const [searchParams] = useSearchParams();
 	const intent = searchParams.get('intent');
@@ -66,13 +74,14 @@ export function InquiryForm({ embedded = false }: { embedded?: boolean }) {
 						</button>
 					</div>
 				) : (
-					<form onSubmit={form.onSubmit}>
+					<form onSubmit={form.onSubmit} {...agentFormAttrs}>
 						<input {...form.honeypotProps} />
 						<div className="form-grid">
 							<label>
 								Name
 								<input
 									name="name"
+									{...agentParam('Full name of the person asking')}
 									autoComplete="name"
 									placeholder="Your name"
 									maxLength={120}
@@ -85,6 +94,7 @@ export function InquiryForm({ embedded = false }: { embedded?: boolean }) {
 								Email
 								<input
 									name="email"
+									{...agentParam('Email address for the reply')}
 									type="email"
 									autoComplete="email"
 									placeholder="you@company.com"
@@ -110,6 +120,7 @@ export function InquiryForm({ embedded = false }: { embedded?: boolean }) {
 							What you want built
 							<select
 								name="build_type"
+								{...agentParam('What they want built; one of the listed options')}
 								defaultValue={presetBuild}
 								required
 								aria-invalid={Boolean(form.fieldErrors.build_type)}
@@ -129,6 +140,7 @@ export function InquiryForm({ embedded = false }: { embedded?: boolean }) {
 							Short message
 							<textarea
 								name="message"
+								{...agentParam('A few lines about the project, who it is for and what the first version should do')}
 								rows={5}
 								defaultValue={presetMessage}
 								placeholder="A few lines about the product, who it is for, and what you want the first version to do."

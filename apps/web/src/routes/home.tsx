@@ -1,6 +1,7 @@
 import type { Route } from './+types/home';
-import { seo } from '@/lib/seo';
-import { socialImage, studioSocialSameAs } from '@/data/site';
+import { seo, siteOriginFrom } from '@/lib/seo';
+import { socialImage } from '@/data/site';
+import { businessSchema, websiteSchema } from '@/lib/business-schema';
 import { Hero } from '@/components/home/hero';
 import { ServiceList } from '@/components/services/service-list';
 import { StudioBentoSection } from '@/components/home/studio-bento-section';
@@ -44,16 +45,7 @@ export function meta({ matches, location }: Route.MetaArgs) {
 			description:
 				'Shipping Labs is a Mumbai software studio building software products, AI automations and chatbots, web and mobile apps, and modernising legacy systems—so businesses launch faster and cut manual work.',
 			image: socialImage,
-			jsonLd: [
-				{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Shipping Labs' },
-				{
-					'@context': 'https://schema.org',
-					'@type': 'Organization',
-					name: 'Shipping Labs',
-					description: 'Software products, AI automation, web and mobile apps, and legacy modernisation for growing businesses.',
-					sameAs: studioSocialSameAs(),
-				},
-			],
+			jsonLd: [websiteSchema(siteOriginFrom(matches)), businessSchema(siteOriginFrom(matches))],
 		},
 	);
 }

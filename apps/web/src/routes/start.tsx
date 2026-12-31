@@ -1,5 +1,6 @@
 import type { Route } from './+types/start';
-import { seo } from '@/lib/seo';
+import { seo, siteOriginFrom } from '@/lib/seo';
+import { entryOffersSchema, faqSchema } from '@/lib/business-schema';
 import { socialImage } from '@/data/site';
 import { PageIntro } from '@/components/page-intro';
 import { EntryOffers } from '@/components/start/entry-offers';
@@ -47,7 +48,7 @@ const faqs = [
 	},
 ];
 
-export function meta({ matches, location }: Route.MetaArgs) {
+export function meta({ matches, location, loaderData }: Route.MetaArgs) {
 	return seo(
 		{ matches, location },
 		{
@@ -55,6 +56,10 @@ export function meta({ matches, location }: Route.MetaArgs) {
 			description:
 				'Start small with a free automation check, a paid audit, or one workflow live in about two weeks at a fixed price. Lead follow-up, invoice entry, inbox sorting and more.',
 			image: socialImage,
+			jsonLd: [
+				entryOffersSchema(siteOriginFrom(matches), loaderData?.currency ?? 'USD'),
+				faqSchema(faqs),
+			],
 		},
 	);
 }

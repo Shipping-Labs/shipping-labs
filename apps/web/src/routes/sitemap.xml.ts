@@ -73,7 +73,8 @@ export async function loader({ request }: Route.LoaderArgs) {
 		path => !staticPaths.includes(path) && path !== '/portfolio' && path !== '/privacy-policy' && path !== '/terms-and-conditions',
 	);
 	const unique = [...new Set([...staticPaths, ...dynamic])];
-	const entries: SitemapEntry[] = unique.map(path => ({ path }));
+	// No per-page change dates are tracked: the deploy date is when any page last changed.
+	const entries: SitemapEntry[] = unique.map(path => ({ path, lastmod: __SITE_BUILD_DATE__ }));
 
 	return new Response(serializeSitemap(origin, entries), {
 		headers: {
