@@ -9,6 +9,7 @@ export const navigation = [
 export const liveFooterCompanyLinks = [
   { label: "Start here", to: "/start" },
   { label: "How we work", to: "/how-it-works" },
+  { label: "Products", to: "/products" },
   { label: "Pricing", to: "/pricing" },
   { label: "About", to: "/about" },
   { label: "Contact", to: "/contact" },

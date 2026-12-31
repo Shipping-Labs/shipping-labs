@@ -118,6 +118,9 @@ type Pages = {
   "/start": {
     params: {};
   };
+  "/products": {
+    params: {};
+  };
   "/products/chatkeep-extension": {
     params: {};
   };
@@ -161,7 +164,7 @@ type Pages = {
 type RouteFiles = {
   "root.tsx": | {
     id: "root";
-    page: "/" | "/about" | "/portfolio" | "/case-studies" | "/case-studies/:slug" | "/solutions" | "/solutions/:slug" | "/digital-transformation" | "/digital-transformation/:slug" | "/hire-developers" | "/hire-developers/:slug" | "/technologies" | "/technologies/:slug" | "/calculators" | "/app-cost-calculator" | "/calculators/mvp-timeline-estimator" | "/calculators/ai-roi-calculator" | "/calculators/cloud-cost-savings-calculator" | "/calculators/dev-team-cost-calculator" | "/free-website-audit" | "/archive/v1" | "/careers" | "/sitemap" | "/faq" | "/services" | "/services/:slug" | "/industries" | "/industries/:slug" | "/how-it-works" | "/pricing" | "/start" | "/products/chatkeep-extension" | "/products/chatkeep-extension/privacy" | "/contact" | "/privacy" | "/privacy-policy" | "/terms" | "/terms-and-conditions" | "/refund-policy" | "/sitemap.xml" | "/robots.txt" | "/api/health" | "/api/*";
+    page: "/" | "/about" | "/portfolio" | "/case-studies" | "/case-studies/:slug" | "/solutions" | "/solutions/:slug" | "/digital-transformation" | "/digital-transformation/:slug" | "/hire-developers" | "/hire-developers/:slug" | "/technologies" | "/technologies/:slug" | "/calculators" | "/app-cost-calculator" | "/calculators/mvp-timeline-estimator" | "/calculators/ai-roi-calculator" | "/calculators/cloud-cost-savings-calculator" | "/calculators/dev-team-cost-calculator" | "/free-website-audit" | "/archive/v1" | "/careers" | "/sitemap" | "/faq" | "/services" | "/services/:slug" | "/industries" | "/industries/:slug" | "/how-it-works" | "/pricing" | "/start" | "/products" | "/products/chatkeep-extension" | "/products/chatkeep-extension/privacy" | "/contact" | "/privacy" | "/privacy-policy" | "/terms" | "/terms-and-conditions" | "/refund-policy" | "/sitemap.xml" | "/robots.txt" | "/api/health" | "/api/*";
   };
   "routes/home.tsx": | {
     id: "routes/home";
@@ -291,6 +294,10 @@ type RouteFiles = {
     id: "routes/start";
     page: | "/start";
   };
+  "routes/products.tsx": | {
+    id: "routes/products";
+    page: | "/products";
+  };
   "routes/products.chatkeep-extension.tsx": | {
     id: "routes/products.chatkeep-extension";
     page: | "/products/chatkeep-extension";
@@ -375,6 +382,7 @@ type RouteModules = {
   "routes/how-it-works": typeof import("./src/routes/how-it-works.tsx");
   "routes/pricing": typeof import("./src/routes/pricing.tsx");
   "routes/start": typeof import("./src/routes/start.tsx");
+  "routes/products": typeof import("./src/routes/products.tsx");
   "routes/products.chatkeep-extension": typeof import("./src/routes/products.chatkeep-extension.tsx");
   "routes/products.chatkeep-extension.privacy": typeof import("./src/routes/products.chatkeep-extension.privacy.tsx");
   "routes/contact": typeof import("./src/routes/contact.tsx");

@@ -509,6 +509,7 @@ export type PrimaryNavItem =
 export const primaryNav: PrimaryNavItem[] = [
 	...coreMegaMenus.map(menu => ({ label: menu.label, to: menu.to, mega: menu.id })),
 	{ label: 'How we work', to: '/how-it-works' },
+	{ label: 'Products', to: '/products' },
 	...(NAV_SHOW_PRICING ? [{ label: 'Pricing', to: '/pricing' }] : []),
 	{ label: 'About', to: '/about' },
 ];
@@ -516,6 +517,7 @@ export const primaryNav: PrimaryNavItem[] = [
 /** Mobile menu mirrors the desktop header (archived pages stay URL-only). */
 export const mobileNavLinks = [
 	{ label: 'How we work', to: '/how-it-works' },
+	{ label: 'Products', to: '/products' },
 	...(NAV_SHOW_PRICING ? [{ label: 'Pricing', to: '/pricing' as const }] : []),
 	{ label: 'About', to: '/about' },
 	{ label: 'Contact', to: '/contact' },
