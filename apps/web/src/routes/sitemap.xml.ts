@@ -18,6 +18,7 @@ const STATIC_PATHS = [
 	'/products',
 	'/products/chatkeep-extension',
 	'/products/chatkeep-extension/privacy',
+	'/products/lemon-squeezy-migration',
 	'/contact',
 	'/faq',
 	'/privacy',

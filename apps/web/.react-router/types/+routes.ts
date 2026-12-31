@@ -127,6 +127,9 @@ type Pages = {
   "/products/chatkeep-extension/privacy": {
     params: {};
   };
+  "/products/lemon-squeezy-migration": {
+    params: {};
+  };
   "/contact": {
     params: {};
   };
@@ -164,7 +167,7 @@ type Pages = {
 type RouteFiles = {
   "root.tsx": | {
     id: "root";
-    page: "/" | "/about" | "/portfolio" | "/case-studies" | "/case-studies/:slug" | "/solutions" | "/solutions/:slug" | "/digital-transformation" | "/digital-transformation/:slug" | "/hire-developers" | "/hire-developers/:slug" | "/technologies" | "/technologies/:slug" | "/calculators" | "/app-cost-calculator" | "/calculators/mvp-timeline-estimator" | "/calculators/ai-roi-calculator" | "/calculators/cloud-cost-savings-calculator" | "/calculators/dev-team-cost-calculator" | "/free-website-audit" | "/archive/v1" | "/careers" | "/sitemap" | "/faq" | "/services" | "/services/:slug" | "/industries" | "/industries/:slug" | "/how-it-works" | "/pricing" | "/start" | "/products" | "/products/chatkeep-extension" | "/products/chatkeep-extension/privacy" | "/contact" | "/privacy" | "/privacy-policy" | "/terms" | "/terms-and-conditions" | "/refund-policy" | "/sitemap.xml" | "/robots.txt" | "/api/health" | "/api/*";
+    page: "/" | "/about" | "/portfolio" | "/case-studies" | "/case-studies/:slug" | "/solutions" | "/solutions/:slug" | "/digital-transformation" | "/digital-transformation/:slug" | "/hire-developers" | "/hire-developers/:slug" | "/technologies" | "/technologies/:slug" | "/calculators" | "/app-cost-calculator" | "/calculators/mvp-timeline-estimator" | "/calculators/ai-roi-calculator" | "/calculators/cloud-cost-savings-calculator" | "/calculators/dev-team-cost-calculator" | "/free-website-audit" | "/archive/v1" | "/careers" | "/sitemap" | "/faq" | "/services" | "/services/:slug" | "/industries" | "/industries/:slug" | "/how-it-works" | "/pricing" | "/start" | "/products" | "/products/chatkeep-extension" | "/products/chatkeep-extension/privacy" | "/products/lemon-squeezy-migration" | "/contact" | "/privacy" | "/privacy-policy" | "/terms" | "/terms-and-conditions" | "/refund-policy" | "/sitemap.xml" | "/robots.txt" | "/api/health" | "/api/*";
   };
   "routes/home.tsx": | {
     id: "routes/home";
@@ -306,6 +309,10 @@ type RouteFiles = {
     id: "routes/products.chatkeep-extension.privacy";
     page: | "/products/chatkeep-extension/privacy";
   };
+  "routes/products.lemon-squeezy-migration.tsx": | {
+    id: "routes/products.lemon-squeezy-migration";
+    page: | "/products/lemon-squeezy-migration";
+  };
   "routes/contact.tsx": | {
     id: "routes/contact";
     page: | "/contact";
@@ -385,6 +392,7 @@ type RouteModules = {
   "routes/products": typeof import("./src/routes/products.tsx");
   "routes/products.chatkeep-extension": typeof import("./src/routes/products.chatkeep-extension.tsx");
   "routes/products.chatkeep-extension.privacy": typeof import("./src/routes/products.chatkeep-extension.privacy.tsx");
+  "routes/products.lemon-squeezy-migration": typeof import("./src/routes/products.lemon-squeezy-migration.tsx");
   "routes/contact": typeof import("./src/routes/contact.tsx");
   "routes/privacy": typeof import("./src/routes/privacy.tsx");
   "routes/privacy-policy": typeof import("./src/routes/privacy-policy.tsx");

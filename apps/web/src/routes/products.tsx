@@ -6,6 +6,7 @@ import { socialImage } from '@/data/site';
 import { PageIntro } from '@/components/page-intro';
 import { ContactCallout } from '@/components/contact-callout';
 import { CHATKEEP_PATH, chatkeepIsLive } from '@/components/chatkeep/launch';
+import { LS_MIGRATION_PATH } from '@/components/ls-migration/config';
 
 /** Our own products. Add an entry here when a new one gets a page. */
 const products = [
@@ -17,6 +18,14 @@ const products = [
 		body: 'Saves every ChatGPT, Claude and Gemini chat as a file in your own folder or Obsidian vault. Runs on your computer, no account.',
 		cta: () => (chatkeepIsLive() ? 'See ChatKeep' : 'Join the waitlist'),
 	},
+	{
+		to: LS_MIGRATION_PATH,
+		name: 'Lemon Squeezy migration',
+		kind: 'Done-for-you service',
+		status: () => 'Until 31 March 2027',
+		body: 'Lemon Squeezy stops payments on 31 March 2027. We move your subscriptions, license keys and files, and fix the license checks in your app.',
+		cta: () => 'See packages',
+	},
 ];
 
 export function meta({ matches, location }: Route.MetaArgs) {
@@ -25,7 +34,7 @@ export function meta({ matches, location }: Route.MetaArgs) {
 		{
 			title: 'Products by Shipping Labs',
 			description:
-				'Small, focused software we build and sell ourselves, starting with ChatKeep: automatic backup of your ChatGPT, Claude and Gemini chats.',
+				'Small, focused software we build and sell ourselves: ChatKeep for backing up your AI chats, and done-for-you Lemon Squeezy migrations.',
 			image: socialImage,
 		},
 	);
