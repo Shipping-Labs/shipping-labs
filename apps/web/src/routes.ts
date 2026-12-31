@@ -36,6 +36,8 @@ export default [
 	route('how-it-works', 'routes/how-it-works.tsx'),
 	route('pricing', 'routes/pricing.tsx'),
 	route('start', 'routes/start.tsx'),
+	route('products/chatkeep-extension', 'routes/products.chatkeep-extension.tsx'),
+	route('products/chatkeep-extension/privacy', 'routes/products.chatkeep-extension.privacy.tsx'),
 	route('contact', 'routes/contact.tsx'),
 	route('privacy', 'routes/privacy.tsx'),
 	route('privacy-policy', 'routes/privacy-policy.tsx'),
