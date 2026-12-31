@@ -41,24 +41,26 @@ const AI_ANSWER_AGENTS = [
 ];
 
 /**
- * Tokens whose meaning is permission to train generative models on the content.
- * `Google-Extended` and `Applebot-Extended` are not crawlers and never fetch
- * anything — they read robots.txt as a usage licence, so `Disallow: /` is the
- * only way to express `ai-train=no` to them. The rest are the crawlers that
- * collect training corpora. Most have an answer-engine counterpart above that
- * keeps the site citable in exchange; `Bytespider` is last because ByteDance
- * runs no answer engine to trade the access for.
- *
- * Blocking `Google-Extended` also gives up grounding in the Gemini app. Google
- * Search, and the AI Overviews built from its index, are unaffected, and
- * `Applebot-Extended` works the same way for Siri and Spotlight. `Googlebot`
- * and `Applebot` themselves keep their access through the wildcard group, which
- * is why neither is named above.
+ * Model trainers the site lets in. Being in their training data is how the
+ * studio's name comes up when someone asks ChatGPT, Claude or Gemini for an
+ * agency, and `Google-Extended` also gates grounding in the Gemini app. Each
+ * gets a group of its own that grants `ai-train=yes`, so the permission is
+ * stated to them and to no one else.
  */
-const AI_TRAINING_AGENTS = [
-	'GPTBot',
-	'ClaudeBot',
-	'Google-Extended',
+const AI_TRAINING_AGENTS_ALLOWED = ['GPTBot', 'ClaudeBot', 'Google-Extended'];
+
+/**
+ * Tokens whose meaning is permission to train generative models on the content,
+ * still refused. `Applebot-Extended` is not a crawler and never fetches anything
+ * — it reads robots.txt as a usage licence, so `Disallow: /` is the only way to
+ * express `ai-train=no` to it. The rest are the crawlers that collect training
+ * corpora. `Bytespider` stays blocked because ByteDance runs no answer engine
+ * that would send readers back.
+ *
+ * `Googlebot` and `Applebot` themselves keep their access through the wildcard
+ * group, which is why neither is named here or above.
+ */
+const AI_TRAINING_AGENTS_BLOCKED = [
 	'Applebot-Extended',
 	'meta-externalagent',
 	'Amazonbot',
@@ -68,14 +70,16 @@ const AI_TRAINING_AGENTS = [
 /**
  * Content signals (contentsignals.org) state what crawlers may do with the
  * content once fetched: appear in search results, ground an AI answer, or train
- * a model. Search and AI answers are allowed because they bring readers back;
- * training is not, which is the default every publisher starts from.
+ * a model. Search and AI answers are allowed because they bring readers back.
+ * Training is refused by default and granted only to the agents named in
+ * `AI_TRAINING_AGENTS_ALLOWED`.
  *
  * A named group replaces the wildcard group for that agent rather than adding
  * to it, so the signal is repeated inside each one — otherwise the agents it is
  * aimed at are the only ones that never read it.
  */
 const CONTENT_SIGNAL = 'Content-Signal: search=yes, ai-input=yes, ai-train=no';
+const TRAINING_CONTENT_SIGNAL = 'Content-Signal: search=yes, ai-input=yes, ai-train=yes';
 
 function publishedRules(origin: string): string[] {
 	return [
@@ -84,7 +88,8 @@ function publishedRules(origin: string): string[] {
 		'Allow: /',
 		'',
 		...AI_ANSWER_AGENTS.flatMap(agent => [`User-agent: ${agent}`, CONTENT_SIGNAL, 'Allow: /', '']),
-		...AI_TRAINING_AGENTS.flatMap(agent => [`User-agent: ${agent}`, 'Disallow: /', '']),
+		...AI_TRAINING_AGENTS_ALLOWED.flatMap(agent => [`User-agent: ${agent}`, TRAINING_CONTENT_SIGNAL, 'Allow: /', '']),
+		...AI_TRAINING_AGENTS_BLOCKED.flatMap(agent => [`User-agent: ${agent}`, 'Disallow: /', '']),
 		`Sitemap: ${origin}/sitemap.xml`,
 	];
 }
