@@ -46,8 +46,9 @@ export const privacyPolicySections: LegalSection[] = [
 	{
 		title: 'Cookies and analytics',
 		paragraphs: [
-			'We may use essential cookies required for the site to function and light analytics to understand how pages are used. You can limit cookies in your browser settings.',
-			'If we add marketing or non-essential cookies that require consent in your region, we will update this policy and provide a clear choice before they are set.',
+			'We use essential storage required for the site to work, and Google Analytics 4 (provided by Google) to understand which pages are visited, how visitors arrive and which buttons they use. Analytics data is aggregated; we do not use advertising cookies or ad personalisation.',
+			'If you are in the EEA, UK or Switzerland, analytics cookies are only set after you choose “Allow analytics”. Elsewhere, analytics runs by default and you can decline. You can change your choice at any time with “Cookie settings” in the footer, or block cookies in your browser settings.',
+			'Your consent choice is stored in your browser. Google may process analytics data outside your country; see Google’s privacy policy for how it handles this information.',
 		],
 	},
 	{

@@ -6,6 +6,7 @@ import {
 	Outlet,
 	Scripts,
 	ScrollRestoration,
+	useRouteLoaderData,
 } from 'react-router';
 import type { Route } from './+types/root';
 import stylesheet from '@/index.css?url';
@@ -15,6 +16,10 @@ import { siteOrigin } from '@/lib/site-origin.server';
 import { HorizonsPreviewScripts } from './horizons-preview-scripts';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
+import { GoogleAnalyticsTags } from '@/components/analytics/google-analytics';
+import { ConsentBanner } from '@/components/analytics/consent-banner';
+import { CONSENT_REQUIRED_REGIONS, normalizeMeasurementId } from '@/lib/analytics';
+import { countryFromRequest } from '@/lib/visitor-currency';
 
 export const links: Route.LinksFunction = () => [
 	{ rel: 'stylesheet', href: stylesheet, precedence: 'default' },
@@ -51,8 +56,14 @@ export function loader({ request }: Route.LoaderArgs) {
 		normalizeCalendlyUrl(process.env.CALENDLY_SCHEDULING_URL)
 		?? normalizeCalendlyUrl(studioBooking.calendlySchedulingPath);
 
+	const gaMeasurementId = normalizeMeasurementId(process.env.GA_MEASUREMENT_ID);
+	const country = countryFromRequest(request);
+	const consentRegion = country
+		? (CONSENT_REQUIRED_REGIONS as readonly string[]).includes(country)
+		: null;
+
 	return data(
-		{ origin, calendlySchedulingUrl },
+		{ origin, calendlySchedulingUrl, gaMeasurementId, consentRegion },
 		{ headers: { Link: `<${origin}/sitemap.xml>; rel="sitemap"; type="application/xml"` } },
 	);
 }
@@ -65,7 +76,11 @@ export function headers({ loaderHeaders }: Route.HeadersArgs) {
 	return loaderHeaders;
 }
 
+type RootData = { gaMeasurementId?: string | null; consentRegion?: boolean | null };
+
 export function Layout({ children }: { children: React.ReactNode }) {
+	const root = useRouteLoaderData('root') as RootData | undefined;
+	const gaMeasurementId = root?.gaMeasurementId ?? null;
 	return (
 		// suppressHydrationWarning absorbs attributes injected by browser extensions
 		// and theme scripts before hydration; attribute-only, one element deep. Keep both.
@@ -78,9 +93,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
 				<Meta />
 				<Links />
 				<HorizonsPreviewScripts />
+				<GoogleAnalyticsTags measurementId={gaMeasurementId} />
 			</head>
 			<body suppressHydrationWarning>
 				<div id="root">{children}</div>
+				<ConsentBanner enabled={Boolean(gaMeasurementId)} consentRegion={root?.consentRegion ?? null} />
 				<ScrollRestoration />
 				<Scripts />
 			</body>

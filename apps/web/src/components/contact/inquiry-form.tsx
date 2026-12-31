@@ -1,6 +1,7 @@
 import { ArrowUpRight, Check } from 'lucide-react';
 import { useSearchParams } from 'react-router';
 import { useFormSubmission } from '@/hooks/use-form-submission';
+import { trackEvent } from '@/lib/analytics';
 import { pocketbaseClient } from '@/lib/pocketbase-client';
 import { studioBooking, studioContact } from '@/data/site';
 import { CONTACT_INQUIRY_FORM_ID } from '@/components/contact/inquiry-form-ids';
@@ -38,7 +39,13 @@ export function InquiryForm({ embedded = false }: { embedded?: boolean }) {
 				if (value === '' && (key === 'company' || key === 'reply_preference')) continue;
 				record[key] = value;
 			}
-			return pocketbaseClient.collection('inquiries').create(record);
+			return pocketbaseClient
+				.collection('inquiries')
+				.create(record)
+				.then(result => {
+					trackEvent('generate_lead', { form: embedded ? 'home' : 'contact' });
+					return result;
+				});
 		},
 	});
 	const fieldError = (name: string) =>

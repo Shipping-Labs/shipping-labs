@@ -1,4 +1,5 @@
-import { Link } from 'react-router';
+import { Link, useRouteLoaderData } from 'react-router';
+import { openConsentSettings } from '@/lib/analytics';
 import { Brand } from '@/components/brand';
 import { SiteSocialLinks } from '@/components/site-social-links';
 import { visibleServiceClusters } from '@/data/mega-menu';
@@ -15,6 +16,8 @@ import { ArrowUpRight } from 'lucide-react';
 
 export function SiteFooter() {
 	const serviceClusters = visibleServiceClusters();
+	const root = useRouteLoaderData('root') as { gaMeasurementId?: string | null } | undefined;
+	const analyticsOn = Boolean(root?.gaMeasurementId);
 
 	return (
 		<footer className="site-footer">
@@ -76,6 +79,14 @@ export function SiteFooter() {
 							<Link to={link.to}>{link.label}</Link>
 						</span>
 					))}
+					{analyticsOn ? (
+						<span>
+							{' · '}
+							<button type="button" className="footer-cookie-settings" onClick={openConsentSettings}>
+								Cookie settings
+							</button>
+						</span>
+					) : null}
 				</p>
 				<SiteSocialLinks variant="icons" />
 			</div>

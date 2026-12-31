@@ -25,7 +25,7 @@ export const footerLinks = [...liveFooterCompanyLinks, ...liveFooterLegalLinks];
 
 export const studioLegal = {
   tradeName: "Shipping Labs",
-  policyEffectiveDate: "29 December 2026",
+  policyEffectiveDate: "31 December 2026",
   governingLaw: "India",
   jurisdiction: "Mumbai, Maharashtra",
 } as const;

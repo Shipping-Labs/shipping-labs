@@ -9,13 +9,19 @@ const COUNTRY_HEADERS = [
 	'x-geo-country',
 ] as const;
 
-/** Server-side guess from a geo header. `null` when the host sends no country header. */
-export function currencyFromRequest(request: Request): VisitorCurrency | null {
+/** ISO country code from a geo header, or `null` when the host sends none. */
+export function countryFromRequest(request: Request): string | null {
 	for (const name of COUNTRY_HEADERS) {
 		const value = request.headers.get(name)?.trim().toUpperCase();
-		if (value && value !== 'XX') return value === 'IN' ? 'INR' : 'USD';
+		if (value && value !== 'XX') return value;
 	}
 	return null;
+}
+
+/** Server-side guess from a geo header. `null` when the host sends no country header. */
+export function currencyFromRequest(request: Request): VisitorCurrency | null {
+	const country = countryFromRequest(request);
+	return country ? (country === 'IN' ? 'INR' : 'USD') : null;
 }
 
 const INDIA_TIME_ZONES = new Set(['Asia/Kolkata', 'Asia/Calcutta']);
