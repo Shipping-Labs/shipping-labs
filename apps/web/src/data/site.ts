@@ -45,6 +45,14 @@ export const studioContact = {
 /**
  * Edit these paths/URLs — production can override Calendly with `CALENDLY_SCHEDULING_URL` in env.
  */
+/**
+ * Public tag IDs (they appear in page source anyway). Env vars override at runtime:
+ * GTM_CONTAINER_ID (set to `off` to disable) and GA_MEASUREMENT_ID.
+ */
+export const studioAnalytics = {
+  gtmContainerId: "GTM-5NLLVWXT",
+} as const;
+
 export const studioBooking = {
   calendlySchedulingPath: "https://calendly.com/devs-vipul/discovery-call",
   bookCtaLabel: "Book a free call",

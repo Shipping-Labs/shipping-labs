@@ -10,15 +10,15 @@ import {
 } from 'react-router';
 import type { Route } from './+types/root';
 import stylesheet from '@/index.css?url';
-import { studioBooking } from '@/data/site';
+import { studioAnalytics, studioBooking } from '@/data/site';
 import { normalizeCalendlyUrl } from '@/lib/calendly-url';
 import { siteOrigin } from '@/lib/site-origin.server';
 import { HorizonsPreviewScripts } from './horizons-preview-scripts';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
-import { GoogleAnalyticsTags } from '@/components/analytics/google-analytics';
+import { GoogleAnalyticsTags, GoogleTagManagerNoscript } from '@/components/analytics/google-analytics';
 import { ConsentBanner } from '@/components/analytics/consent-banner';
-import { CONSENT_REQUIRED_REGIONS, normalizeMeasurementId } from '@/lib/analytics';
+import { CONSENT_REQUIRED_REGIONS, normalizeContainerId, normalizeMeasurementId } from '@/lib/analytics';
 import { countryFromRequest } from '@/lib/visitor-currency';
 
 export const links: Route.LinksFunction = () => [
@@ -57,13 +57,15 @@ export function loader({ request }: Route.LoaderArgs) {
 		?? normalizeCalendlyUrl(studioBooking.calendlySchedulingPath);
 
 	const gaMeasurementId = normalizeMeasurementId(process.env.GA_MEASUREMENT_ID);
+	const gtmEnv = process.env.GTM_CONTAINER_ID?.trim();
+	const gtmContainerId = normalizeContainerId(gtmEnv ? gtmEnv : studioAnalytics.gtmContainerId);
 	const country = countryFromRequest(request);
 	const consentRegion = country
 		? (CONSENT_REQUIRED_REGIONS as readonly string[]).includes(country)
 		: null;
 
 	return data(
-		{ origin, calendlySchedulingUrl, gaMeasurementId, consentRegion },
+		{ origin, calendlySchedulingUrl, gaMeasurementId, gtmContainerId, consentRegion },
 		{ headers: { Link: `<${origin}/sitemap.xml>; rel="sitemap"; type="application/xml"` } },
 	);
 }
@@ -76,11 +78,17 @@ export function headers({ loaderHeaders }: Route.HeadersArgs) {
 	return loaderHeaders;
 }
 
-type RootData = { gaMeasurementId?: string | null; consentRegion?: boolean | null };
+type RootData = {
+	gaMeasurementId?: string | null;
+	gtmContainerId?: string | null;
+	consentRegion?: boolean | null;
+};
 
 export function Layout({ children }: { children: React.ReactNode }) {
 	const root = useRouteLoaderData('root') as RootData | undefined;
 	const gaMeasurementId = root?.gaMeasurementId ?? null;
+	const gtmContainerId = root?.gtmContainerId ?? null;
+	const analyticsOn = Boolean(gaMeasurementId || gtmContainerId);
 	return (
 		// suppressHydrationWarning absorbs attributes injected by browser extensions
 		// and theme scripts before hydration; attribute-only, one element deep. Keep both.
@@ -93,11 +101,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
 				<Meta />
 				<Links />
 				<HorizonsPreviewScripts />
-				<GoogleAnalyticsTags measurementId={gaMeasurementId} />
+				<GoogleAnalyticsTags measurementId={gaMeasurementId} containerId={gtmContainerId} />
 			</head>
 			<body suppressHydrationWarning>
+				<GoogleTagManagerNoscript containerId={gtmContainerId} />
 				<div id="root">{children}</div>
-				<ConsentBanner enabled={Boolean(gaMeasurementId)} consentRegion={root?.consentRegion ?? null} />
+				<ConsentBanner enabled={analyticsOn} consentRegion={root?.consentRegion ?? null} />
 				<ScrollRestoration />
 				<Scripts />
 			</body>

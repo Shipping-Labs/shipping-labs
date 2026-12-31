@@ -16,8 +16,10 @@ import { ArrowUpRight } from 'lucide-react';
 
 export function SiteFooter() {
 	const serviceClusters = visibleServiceClusters();
-	const root = useRouteLoaderData('root') as { gaMeasurementId?: string | null } | undefined;
-	const analyticsOn = Boolean(root?.gaMeasurementId);
+	const root = useRouteLoaderData('root') as
+		| { gaMeasurementId?: string | null; gtmContainerId?: string | null }
+		| undefined;
+	const analyticsOn = Boolean(root?.gaMeasurementId || root?.gtmContainerId);
 
 	return (
 		<footer className="site-footer">
