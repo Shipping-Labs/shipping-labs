@@ -44,6 +44,16 @@ function resolvePocketBaseDataDir() {
 }
 
 process.env.NODE_ENV ??= 'production';
+
+// Hostinger can route Node's outgoing HTTP through an env proxy (HTTP_PROXY + NODE_USE_ENV_PROXY),
+// which cannot reach 127.0.0.1 here. Talk to the local PocketBase directly, never via a proxy.
+for (const key of ['NO_PROXY', 'no_proxy']) {
+	const current = process.env[key] ? `${process.env[key]},` : '';
+	process.env[key] = `${current}127.0.0.1,localhost,::1`;
+}
+const localAgent = new http.Agent({ keepAlive: true });
+const proxyEnvVars = ['HTTP_PROXY', 'HTTPS_PROXY', 'http_proxy', 'https_proxy', 'NODE_USE_ENV_PROXY'].filter(k => process.env[k]);
+if (proxyEnvVars.length) console.log(`[hostinger] proxy env present (${proxyEnvVars.join(', ')}); local PocketBase calls bypass it`);
 process.env.POCKETBASE_URL ??= `http://${pocketbaseHost}:${pocketbasePort}`;
 
 const app = express();
@@ -57,6 +67,7 @@ let stopping = false;
 let restartDelayMs = 1000;
 let restartTimer = null;
 let lastHealthyAt = 0;
+let lastHealthError = '';
 /** @type {Promise<boolean> | null} */
 let ensuring = null;
 /** @type {string | null | undefined} */
@@ -68,14 +79,18 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 function pocketBaseHealthy(timeoutMs = 800) {
 	return new Promise(resolve => {
 		const request = http.get(
-			{ hostname: pocketbaseHost, port: pocketbasePort, path: '/api/health', timeout: timeoutMs },
+			{ hostname: pocketbaseHost, port: pocketbasePort, path: '/api/health', timeout: timeoutMs, agent: localAgent },
 			response => {
 				response.resume();
+				if (response.statusCode !== 200) lastHealthError = `HTTP ${response.statusCode}`;
 				resolve(response.statusCode === 200);
 			},
 		);
-		request.on('timeout', () => request.destroy());
-		request.on('error', () => resolve(false));
+		request.on('timeout', () => request.destroy(new Error('timeout')));
+		request.on('error', error => {
+			lastHealthError = error?.code ?? error?.message ?? String(error);
+			resolve(false);
+		});
 	});
 }
 
@@ -174,7 +189,7 @@ function ensurePocketBase(waitMs = 15_000) {
 			// Our child died (e.g. the port was taken); a leftover instance may still answer.
 			if (!pocketbaseProcess && (await pocketBaseHealthy())) return markHealthy();
 		}
-		console.error('[hostinger] pocketbase did not become healthy in time');
+		console.error(`[hostinger] pocketbase did not become healthy in time (last health check: ${lastHealthError || 'no answer'})`);
 		return false;
 	})().finally(() => {
 		ensuring = null;
@@ -197,43 +212,77 @@ function stopPocketBase() {
 	}
 }
 
+const MAX_PROXY_BODY = 2 * 1024 * 1024;
+
+function readBody(req) {
+	return new Promise((resolve, reject) => {
+		const chunks = [];
+		let size = 0;
+		req.on('data', chunk => {
+			size += chunk.length;
+			if (size > MAX_PROXY_BODY) {
+				reject(Object.assign(new Error('body too large'), { status: 413 }));
+				req.destroy();
+				return;
+			}
+			chunks.push(chunk);
+		});
+		req.on('end', () => resolve(Buffer.concat(chunks)));
+		req.on('error', reject);
+	});
+}
+
+function forward(req, res, body) {
+	return new Promise((resolve, reject) => {
+		const targetPath = req.originalUrl.replace(/^\/api\/pb/, '') || '/';
+		const headers = { ...req.headers, host: `${pocketbaseHost}:${pocketbasePort}` };
+		delete headers['transfer-encoding'];
+		headers['content-length'] = String(body.length);
+
+		const upstream = http.request(
+			{ hostname: pocketbaseHost, port: pocketbasePort, path: targetPath, method: req.method, headers, agent: localAgent },
+			proxyRes => {
+				res.writeHead(proxyRes.statusCode ?? 502, proxyRes.headers);
+				proxyRes.pipe(res);
+				proxyRes.on('end', resolve);
+				proxyRes.on('error', resolve);
+			},
+		);
+		upstream.on('error', reject);
+		upstream.end(body);
+	});
+}
+
+function unavailable(res) {
+	if (!res.headersSent) res.status(502).type('text/plain').send('Inquiry service unavailable. Try again in a moment.');
+}
+
 async function proxyPocketBase(req, res) {
-	// Wait (briefly) for PocketBase instead of failing while it boots or restarts.
-	const ready = await ensurePocketBase(8_000);
-	if (!ready) {
-		res.status(502).type('text/plain').send('Inquiry service unavailable. Try again in a moment.');
+	let body;
+	try {
+		body = await readBody(req);
+	} catch (error) {
+		if (!res.headersSent) res.status(error?.status ?? 400).type('text/plain').send('Bad request.');
 		return;
 	}
 
-	const targetPath = req.originalUrl.replace(/^\/api\/pb/, '') || '/';
+	// Wait (briefly) for PocketBase instead of failing while it boots or restarts.
+	if (!(await ensurePocketBase(8_000))) return unavailable(res);
 
-	const upstream = http.request(
-		{
-			hostname: pocketbaseHost,
-			port: pocketbasePort,
-			path: targetPath,
-			method: req.method,
-			headers: {
-				...req.headers,
-				host: `${pocketbaseHost}:${pocketbasePort}`,
-			},
-		},
-		proxyRes => {
-			res.writeHead(proxyRes.statusCode ?? 502, proxyRes.headers);
-			proxyRes.pipe(res);
-		},
-	);
-
-	upstream.on('error', error => {
-		console.error('[hostinger] pocketbase proxy error', error);
+	try {
+		await forward(req, res, body);
+	} catch (error) {
+		// Connection failed before any response: PocketBase just went away. Bring it back, retry once.
+		console.error('[hostinger] pocketbase proxy error; retrying once', error?.code ?? error);
 		lastHealthyAt = 0;
-		void ensurePocketBase();
-		if (!res.headersSent) {
-			res.status(502).type('text/plain').send('Inquiry service unavailable. Try again in a moment.');
+		if (res.headersSent || !(await ensurePocketBase(8_000))) return unavailable(res);
+		try {
+			await forward(req, res, body);
+		} catch (retryError) {
+			console.error('[hostinger] pocketbase proxy retry failed', retryError?.code ?? retryError);
+			unavailable(res);
 		}
-	});
-
-	req.pipe(upstream);
+	}
 }
 
 // PocketBase can boot in parallel; Hostinger only requires the HTTP server to listen quickly.
