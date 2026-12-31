@@ -136,7 +136,7 @@ export default function AiRoiCalculatorPage() {
 								<Link className="button secondary" to="/services/ai-consulting">
 									AI consulting
 								</Link>
-								<BookCallButton className="button primary">Book your slot <ArrowUpRight size={18} /></BookCallButton>
+								<BookCallButton className="button primary">Book a free call <ArrowUpRight size={18} /></BookCallButton>
 							</div>
 						</div>
 					) : null}

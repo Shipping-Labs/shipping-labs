@@ -43,7 +43,7 @@ export default function TermsPage() {
 						<div className="legal-aside-actions">
 							<ProposalFormLink className="button primary" showArrow={false} />
 							<BookCallButton className="button secondary">
-								Book your slot <ArrowUpRight size={18} />
+								Book a free call <ArrowUpRight size={18} />
 							</BookCallButton>
 						</div>
 						<Link className="text-link legal-aside-link" to="/privacy">

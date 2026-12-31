@@ -96,7 +96,7 @@ export default function FreeWebsiteAuditPage() {
 								<Link className="button secondary" to="/services/seo-services">
 									SEO services
 								</Link>
-								<BookCallButton className="button primary">Book your slot <ArrowUpRight size={18} /></BookCallButton>
+								<BookCallButton className="button primary">Book a free call <ArrowUpRight size={18} /></BookCallButton>
 							</div>
 						</div>
 					) : null}

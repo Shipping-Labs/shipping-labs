@@ -137,7 +137,7 @@ export default function CloudCostSavingsPage() {
 								<Link className="button secondary" to="/services/cloud-cost-optimization">
 									Cloud cost optimisation
 								</Link>
-								<BookCallButton className="button primary">Book your slot <ArrowUpRight size={18} /></BookCallButton>
+								<BookCallButton className="button primary">Book a free call <ArrowUpRight size={18} /></BookCallButton>
 							</div>
 						</div>
 					) : null}

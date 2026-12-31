@@ -115,6 +115,9 @@ type Pages = {
   "/pricing": {
     params: {};
   };
+  "/start": {
+    params: {};
+  };
   "/contact": {
     params: {};
   };
@@ -152,7 +155,7 @@ type Pages = {
 type RouteFiles = {
   "root.tsx": | {
     id: "root";
-    page: "/" | "/about" | "/portfolio" | "/case-studies" | "/case-studies/:slug" | "/solutions" | "/solutions/:slug" | "/digital-transformation" | "/digital-transformation/:slug" | "/hire-developers" | "/hire-developers/:slug" | "/technologies" | "/technologies/:slug" | "/calculators" | "/app-cost-calculator" | "/calculators/mvp-timeline-estimator" | "/calculators/ai-roi-calculator" | "/calculators/cloud-cost-savings-calculator" | "/calculators/dev-team-cost-calculator" | "/free-website-audit" | "/archive/v1" | "/careers" | "/sitemap" | "/faq" | "/services" | "/services/:slug" | "/industries" | "/industries/:slug" | "/how-it-works" | "/pricing" | "/contact" | "/privacy" | "/privacy-policy" | "/terms" | "/terms-and-conditions" | "/refund-policy" | "/sitemap.xml" | "/robots.txt" | "/api/health" | "/api/*";
+    page: "/" | "/about" | "/portfolio" | "/case-studies" | "/case-studies/:slug" | "/solutions" | "/solutions/:slug" | "/digital-transformation" | "/digital-transformation/:slug" | "/hire-developers" | "/hire-developers/:slug" | "/technologies" | "/technologies/:slug" | "/calculators" | "/app-cost-calculator" | "/calculators/mvp-timeline-estimator" | "/calculators/ai-roi-calculator" | "/calculators/cloud-cost-savings-calculator" | "/calculators/dev-team-cost-calculator" | "/free-website-audit" | "/archive/v1" | "/careers" | "/sitemap" | "/faq" | "/services" | "/services/:slug" | "/industries" | "/industries/:slug" | "/how-it-works" | "/pricing" | "/start" | "/contact" | "/privacy" | "/privacy-policy" | "/terms" | "/terms-and-conditions" | "/refund-policy" | "/sitemap.xml" | "/robots.txt" | "/api/health" | "/api/*";
   };
   "routes/home.tsx": | {
     id: "routes/home";
@@ -278,6 +281,10 @@ type RouteFiles = {
     id: "routes/pricing";
     page: | "/pricing";
   };
+  "routes/start.tsx": | {
+    id: "routes/start";
+    page: | "/start";
+  };
   "routes/contact.tsx": | {
     id: "routes/contact";
     page: | "/contact";
@@ -353,6 +360,7 @@ type RouteModules = {
   "routes/industries.$slug": typeof import("./src/routes/industries.$slug.tsx");
   "routes/how-it-works": typeof import("./src/routes/how-it-works.tsx");
   "routes/pricing": typeof import("./src/routes/pricing.tsx");
+  "routes/start": typeof import("./src/routes/start.tsx");
   "routes/contact": typeof import("./src/routes/contact.tsx");
   "routes/privacy": typeof import("./src/routes/privacy.tsx");
   "routes/privacy-policy": typeof import("./src/routes/privacy-policy.tsx");

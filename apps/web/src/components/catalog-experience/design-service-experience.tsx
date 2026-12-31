@@ -144,7 +144,7 @@ export function DesignServiceExperience({
 				<h2>{config.finalCta.h2}</h2>
 				<p>{config.finalCta.p}</p>
 				<BookCallButton className="button primary">
-					Book your slot <ArrowUpRight size={18} />
+					Book a free call <ArrowUpRight size={18} />
 				</BookCallButton>
 			</section>
 		</div>

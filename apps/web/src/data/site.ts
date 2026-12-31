@@ -7,6 +7,7 @@ export const navigation = [
 
 /** Footer company + legal links (matches header-adjacent live IA). */
 export const liveFooterCompanyLinks = [
+  { label: "Start here", to: "/start" },
   { label: "How we work", to: "/how-it-works" },
   { label: "Pricing", to: "/pricing" },
   { label: "About", to: "/about" },
@@ -45,11 +46,14 @@ export const studioContact = {
  */
 export const studioBooking = {
   calendlySchedulingPath: "https://calendly.com/devs-vipul/discovery-call",
-  bookCtaLabel: "Book your slot",
-  bookCtaShortLabel: "Book a call",
-  /** Secondary CTA — scrolls to the proposal form on the home page. */
-  formCtaLabel: "Submit a proposal",
-  formSubmitLabel: "Send proposal",
+  bookCtaLabel: "Book a free call",
+  bookCtaShortLabel: "Book a free call",
+  /** Secondary CTA — scrolls to the quote form on the home page. */
+  formCtaLabel: "Get a fixed quote",
+  formSubmitLabel: "Request my quote",
+  /** Header secondary CTA — fixed-price entry offers. */
+  startCtaLabel: "Start here",
+  startPath: "/start",
 } as const;
 
 export type StudioSocialLink = {

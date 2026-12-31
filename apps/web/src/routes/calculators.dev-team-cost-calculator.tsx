@@ -126,7 +126,7 @@ export default function DevTeamCostPage() {
 								<Link className="button secondary" to="/hire-developers">
 									Hire developers
 								</Link>
-								<BookCallButton className="button primary">Book your slot <ArrowUpRight size={18} /></BookCallButton>
+								<BookCallButton className="button primary">Book a free call <ArrowUpRight size={18} /></BookCallButton>
 							</div>
 						</div>
 					) : null}

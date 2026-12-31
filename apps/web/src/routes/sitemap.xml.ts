@@ -14,6 +14,7 @@ const STATIC_PATHS = [
 	'/services',
 	'/how-it-works',
 	'/pricing',
+	'/start',
 	'/contact',
 	'/faq',
 	'/privacy',

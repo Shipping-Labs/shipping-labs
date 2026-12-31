@@ -33,7 +33,7 @@ export function CatalogLongForm({ sections }: { sections: CatalogContentSection[
 									) : null}
 								</div>
 								<BookCallButton className="button primary">
-									Book your slot <ArrowUpRight size={18} />
+									Book a free call <ArrowUpRight size={18} />
 								</BookCallButton>
 							</div>
 						</motion.section>

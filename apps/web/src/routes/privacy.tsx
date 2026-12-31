@@ -43,7 +43,7 @@ export default function PrivacyPage() {
 						</p>
 						<div className="legal-aside-actions">
 							<BookCallButton className="button primary">
-								Book your slot <ArrowUpRight size={18} />
+								Book a free call <ArrowUpRight size={18} />
 							</BookCallButton>
 							<ProposalFormLink className="button secondary" showArrow={false} />
 						</div>

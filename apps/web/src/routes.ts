@@ -35,6 +35,7 @@ export default [
 	route('industries/:slug', 'routes/industries.$slug.tsx'),
 	route('how-it-works', 'routes/how-it-works.tsx'),
 	route('pricing', 'routes/pricing.tsx'),
+	route('start', 'routes/start.tsx'),
 	route('contact', 'routes/contact.tsx'),
 	route('privacy', 'routes/privacy.tsx'),
 	route('privacy-policy', 'routes/privacy-policy.tsx'),

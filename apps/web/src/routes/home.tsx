@@ -6,6 +6,7 @@ import { ServiceList } from '@/components/services/service-list';
 import { StudioBentoSection } from '@/components/home/studio-bento-section';
 import { ProjectSteps } from '@/components/process/project-steps';
 import { HomeContactSection } from '@/components/home/home-contact-section';
+import { DemoBuildsSection } from '@/components/start/demo-builds-section';
 import { homeLandingSteps } from '@/data/home-landing';
 import { Reveal } from '@/components/home/reveal';
 import { MotionConfig } from 'framer-motion';
@@ -20,6 +21,9 @@ export default function HomePage() {
 				</Reveal>
 				<Reveal>
 					<StudioBentoSection />
+				</Reveal>
+				<Reveal>
+					<DemoBuildsSection showStartLink />
 				</Reveal>
 				<Reveal>
 					<ProjectSteps preview landing steps={[...homeLandingSteps]} />

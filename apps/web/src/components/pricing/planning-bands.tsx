@@ -31,7 +31,7 @@ export function PlanningBands({
 		<section className="section pricing-section">
 			<div className="section-heading">
 				<div>
-					<p className="eyebrow">{currency} PRICE RANGES</p>
+					<p className="eyebrow">{currency} PRICE RANGES · BIGGER BUILDS</p>
 					<h2>
 						Planning bands,
 						<br />
@@ -53,7 +53,7 @@ export function PlanningBands({
 			</div>
 			<p className="section-copy band-note">
 				These ranges are planning aids, not fixed packages.{' '}
-				<BookCallInlineLink>Book your slot</BookCallInlineLink>.
+				<BookCallInlineLink>Book a free call</BookCallInlineLink>.
 			</p>
 		</section>
 	);

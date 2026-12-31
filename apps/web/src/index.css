@@ -1142,3 +1142,37 @@ html { scroll-behavior: smooth; }
 }
 .contact-next-list { margin: 22px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .contact-next-list li { padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--subtle); font-size: 14px; line-height: 1.8; }
+
+/* Start here — fixed-price entry offers (start page + pricing) */
+.offer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.offer-card { border: 1px solid var(--line); background: var(--plane); padding: 26px; display: flex; flex-direction: column; gap: 20px; }
+.offer-card--featured { border-color: rgba(91, 108, 255, 0.55); background: linear-gradient(180deg, rgba(91, 108, 255, 0.08), var(--plane) 55%); }
+.offer-card .micro-label { margin-top: 0; }
+.offer-card--featured .micro-label { color: var(--indigo); }
+.offer-card h3 { font-size: 20px; font-weight: 500; letter-spacing: -0.4px; line-height: 1.3; margin-top: 12px; }
+.offer-price { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+.offer-price strong { font-size: 26px; font-weight: 600; letter-spacing: -0.6px; color: var(--white); }
+.offer-price span { font: 11px 'IBM Plex Mono', monospace; color: var(--subtle); letter-spacing: 0.4px; }
+.offer-body { color: var(--subtle); font-size: 13px; line-height: 1.75; margin-top: 12px; }
+.offer-includes { list-style: none; margin: 0; padding: 16px 0 0; border-top: 1px solid var(--line); display: grid; gap: 10px; }
+.offer-includes li { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: #c8ccd6; line-height: 1.5; }
+.offer-includes svg { color: var(--cyan); margin-top: 3px; flex-shrink: 0; }
+.offer-cta { margin-top: auto; }
+.offer-cta .button { width: 100%; justify-content: center; }
+.offer-ops { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: 16px; padding: 20px 26px; border: 1px dashed #2f3650; }
+.offer-ops strong { font-size: 15px; font-weight: 500; }
+.offer-ops p { color: var(--subtle); font-size: 13px; line-height: 1.7; margin-top: 4px; max-width: 620px; }
+.offer-ops-price { font-size: 17px; font-weight: 600; white-space: nowrap; }
+.offer-more, .demo-builds-more { margin-top: 28px; }
+
+/* Demo builds — reuses the catalog problem-demo layout */
+.demo-builds { color: var(--white); }
+.demo-builds-grid { margin-top: 0; }
+.demo-builds .cxp-problems-list button em.demo-builds-saves { display: block; margin-top: 8px; font-style: normal; font: 10px 'IBM Plex Mono', monospace; letter-spacing: 0.4px; color: var(--cyan); }
+.demo-builds .cxp-problems-panel { position: relative; }
+.demo-builds-badge { display: inline-block; margin-bottom: 14px; padding: 4px 10px; border: 1px solid #2f3650; border-radius: 999px; font: 10px 'IBM Plex Mono', monospace; letter-spacing: 0.6px; text-transform: uppercase; color: var(--subtle); }
+
+@media (max-width: 960px) {
+	.offer-grid { grid-template-columns: 1fr; }
+	.offer-ops { flex-direction: column; align-items: flex-start; }
+}

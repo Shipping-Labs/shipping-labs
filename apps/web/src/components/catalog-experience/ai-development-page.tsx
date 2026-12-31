@@ -95,7 +95,7 @@ export function AiDevelopmentExperience() {
 				<h2>Pick one workflow. We will show you what it saves.</h2>
 				<p>Tell us the job that eats your team&apos;s week. We will map the fastest way to automate it.</p>
 				<BookCallButton className="button primary">
-					Book your slot <ArrowUpRight size={18} />
+					Book a free call <ArrowUpRight size={18} />
 				</BookCallButton>
 			</section>
 		</div>

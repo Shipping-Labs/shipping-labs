@@ -1,9 +1,8 @@
 import { Link, NavLink } from 'react-router';
 import { BookCallButton } from '@/components/calendly/book-call-button';
-import { ProposalFormLink } from '@/components/contact/proposal-form-link';
 import { studioBooking } from '@/data/site';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Brand } from '@/components/brand';
 import { MegaMenuPanel, PANEL_MOTION } from '@/components/mega-menu-panel';
@@ -203,7 +202,9 @@ export function SiteHeader() {
 					</nav>
 
 					<div className="header-actions">
-						<ProposalFormLink className="button secondary header-nav-cta" onClick={closeMenus} />
+						<Link className="button secondary header-nav-cta" to={studioBooking.startPath} onClick={closeMenus}>
+							{studioBooking.startCtaLabel} <ArrowRight size={18} />
+						</Link>
 						<BookCallButton className="button primary header-nav-cta" onClick={closeMenus}>
 							{studioBooking.bookCtaLabel} <ArrowUpRight size={18} />
 						</BookCallButton>
@@ -291,11 +292,9 @@ export function SiteHeader() {
 							<BookCallButton className="mobile-nav-contact" onClick={menu.close}>
 								{studioBooking.bookCtaLabel}
 							</BookCallButton>
-							<ProposalFormLink
-								className="mobile-nav-proposal"
-								showArrow={false}
-								onClick={menu.close}
-							/>
+							<Link className="mobile-nav-proposal" to={studioBooking.startPath} onClick={menu.close}>
+								{studioBooking.startCtaLabel}
+							</Link>
 						</motion.nav>
 					) : null}
 				</AnimatePresence>

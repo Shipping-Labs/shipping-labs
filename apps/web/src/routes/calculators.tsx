@@ -74,7 +74,7 @@ export default function CalculatorsIndexPage() {
 					Use the results to prepare a consultation. Third-party fees (hosting, stores, model APIs) are extra.
 				</p>
 				<BookCallInlineLink className="text-link">
-					Book your slot <ArrowUpRight size={18} />
+					Book a free call <ArrowUpRight size={18} />
 				</BookCallInlineLink>
 			</section>
 			<ContactCallout />

@@ -14,7 +14,7 @@ export function ContactCallout() {
 				<p>A short note about your idea is enough. We’ll reply with clear next steps.</p>
 			</div>
 			<BookCallButton className="button primary">
-				Book your slot <ArrowUpRight size={18} />
+				Book a free call <ArrowUpRight size={18} />
 			</BookCallButton>
 		</section>
 	);

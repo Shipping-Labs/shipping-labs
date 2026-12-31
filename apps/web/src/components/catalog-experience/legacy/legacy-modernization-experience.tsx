@@ -317,7 +317,7 @@ export function LegacyModernizationExperience({ config }: { config: ServiceExper
 					afraid to touch, and we will outline a realistic next step.
 				</p>
 				<BookCallButton className="button primary">
-					Book your slot <ArrowUpRight size={18} />
+					Book a free call <ArrowUpRight size={18} />
 				</BookCallButton>
 			</section>
 		</div>

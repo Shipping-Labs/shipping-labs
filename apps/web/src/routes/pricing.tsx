@@ -5,6 +5,7 @@ import { seo } from '@/lib/seo';
 import { socialImage } from '@/data/site';
 import { PageIntro } from '@/components/page-intro';
 import { PlanningBands } from '@/components/pricing/planning-bands';
+import { EntryOffers } from '@/components/start/entry-offers';
 import { FaqList } from '@/components/catalog/faq-list';
 import { TrustBar } from '@/components/catalog/trust-bar';
 import { ContactCallout } from '@/components/contact-callout';
@@ -48,8 +49,8 @@ const models = [
 
 const faqs = [
 	{
-		q: 'Is this a quote?',
-		a: 'No. These ranges help frame an early conversation. Your proposal after the call is the real price.',
+		q: 'Are these prices fixed?',
+		a: 'The starter offers are fixed starting prices. The planning bands are ranges for bigger builds. Either way, you get one fixed price in writing before any work starts.',
 	},
 	{
 		q: 'Do you work in phases?',
@@ -83,8 +84,16 @@ export default function PricingPage({ loaderData }: Route.ComponentProps) {
 		<>
 			<PageIntro
 				label="PRICING"
-				title="Price ranges, not a quote."
-				description="Honest starting ranges; your real price comes in a clear proposal once we understand what the first version must do."
+				title="Clear prices before any work starts."
+				description="Fixed prices to start small, and honest ranges for bigger builds. Your exact price comes in a clear proposal after a free call."
+			/>
+			<EntryOffers
+				currency={currency}
+				compact
+				eyebrow="MOST CLIENTS START HERE"
+				title="Start with one workflow."
+				lede="Fixed prices for a first step. Bigger builds follow the planning bands below."
+				showMoreLink
 			/>
 			<PlanningBands currency={currency} />
 			<section className="section catalog-section">

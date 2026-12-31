@@ -201,8 +201,8 @@ export const trustPromises = [
  * Edit both columns together when prices change.
  */
 export const planningBands = [
-	{ range: '$2k–$6k', inr: '₹1.5L–₹5L', label: 'A focused first version' },
-	{ range: '$8k–$20k', inr: '₹7L–₹17L', label: 'A broader product' },
-	{ range: '$30k–$50k', inr: '₹25L–₹40L', label: 'A product with more than one surface' },
-	{ range: '$50k+', inr: '₹40L+', label: 'A phased platform' },
+	{ range: '$2k–$6k', inr: '₹1.5L–₹5L', label: 'A focused first version: a chatbot with workflows, a website or a small internal tool' },
+	{ range: '$8k–$20k', inr: '₹7L–₹17L', label: 'A broader product: a web app or MVP, or an app with its own backend' },
+	{ range: '$30k–$50k', inr: '₹25L–₹40L', label: 'More than one surface: web, mobile and admin, or an ERP/CRM build' },
+	{ range: '$50k+', inr: '₹40L+', label: 'A phased platform, priced one phase at a time' },
 ];

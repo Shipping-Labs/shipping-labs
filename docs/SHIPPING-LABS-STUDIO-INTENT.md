@@ -65,7 +65,9 @@ Shipping Labs helps businesses **get results in the real world**, not admire pro
 ## Live information architecture (production)
 
 **Header:** **Services** mega menu + **Pricing** (`NAV_SHOW_PRICING` on; `NAV_HIDDEN_MEGA_MENU_IDS` hides Industries/Technologies).  
-**Footer company links:** How we work · Pricing · About · Contact · FAQ.
+**Footer company links:** Start here · How we work · Pricing · About · Contact · FAQ.
+
+**CTAs:** header = “Start here” (→ `/start`, fixed-price entry offers) + “Book a free call” (Calendly). Elsewhere the secondary CTA is “Get a fixed quote” (inquiry form). Demo builds are always labelled “Demo build · sample data” — never presented as client work.
 
 **Live service clusters:** AI and Data · Software Engineering · ERP and CRM · Modernization · Mobile and Web.  
 **Archived clusters** (404 in prod unless `VITE_SHOW_ARCHIVED_SERVICE_CLUSTERS=true`): Design & experience, Digital growth — **do not** mention in live brand copy or home bento as active offers.

@@ -49,7 +49,7 @@ export function DetailView({
 				) : null}
 				<div className="button-row">
 					<BookCallButton className="button primary">
-						Book your slot <ArrowUpRight size={18} />
+						Book a free call <ArrowUpRight size={18} />
 					</BookCallButton>
 					<a className="button secondary" href={richContent ? '#page-body' : '#whats-included'}>
 						{richContent ? 'Read more' : 'What’s included'}
@@ -189,7 +189,7 @@ export function DetailView({
 						</p>
 					</div>
 					<BookCallButton className="button primary">
-						Book your slot <ArrowUpRight size={18} />
+						Book a free call <ArrowUpRight size={18} />
 					</BookCallButton>
 				</div>
 			</section>
@@ -198,7 +198,7 @@ export function DetailView({
 			<div className="sticky-cta">
 				<span>Questions about {page.navTitle.toLowerCase()}?</span>
 				<BookCallButton className="button primary">
-					Book your slot <ArrowUpRight size={16} />
+					Book a free call <ArrowUpRight size={16} />
 				</BookCallButton>
 			</div>
 		</>
