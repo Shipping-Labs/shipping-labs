@@ -59,17 +59,27 @@ export function ChatkeepWaitlistForm({ id }: { id?: string }) {
 			</div>
 			{form.fieldErrors.email ? <span className="field-error">{form.fieldErrors.email}</span> : null}
 			<fieldset className="ck-checks">
-				<legend>Which do you use?</legend>
-				{USES.map(use => (
-					<label key={use.value}>
-						<input type="checkbox" name="uses" value={use.value} /> {use.label}
-					</label>
-				))}
+				<legend>Which do you use? Tap all that apply.</legend>
+				<div className="ck-chips">
+					{USES.map(use => (
+						<label key={use.value} className="ck-chip">
+							<input type="checkbox" name="uses" value={use.value} />
+							<span>
+								<i className="ck-chip-tick" aria-hidden="true">
+									<Check size={12} strokeWidth={3} />
+								</i>
+								{use.label}
+							</span>
+						</label>
+					))}
+				</div>
 			</fieldset>
 			<label className="ck-pay">
 				<input type="checkbox" name="would_pay" value="yes" />
-				<span>
-					<strong>I’d pay $35 once</strong> for all three assistants, with all my past chats saved too.
+				<span className="ck-switch" aria-hidden="true" />
+				<span className="ck-pay-text">
+					<strong>I’d pay $35 once</strong>
+					<small>For all three assistants, with every past chat saved too.</small>
 				</span>
 			</label>
 			{form.isError ? (
