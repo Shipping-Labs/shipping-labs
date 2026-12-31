@@ -14,6 +14,8 @@ const STATIC_PATHS = [
 	'/services',
 	'/how-it-works',
 	'/pricing',
+	'/products/chatkeep-extension',
+	'/products/chatkeep-extension/privacy',
 	'/contact',
 	'/faq',
 	'/privacy',
